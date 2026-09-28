@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZOCheck — Paper Report — Dong Dai</title>
+  <meta name="description" content="ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every…">
+  <meta name="author" content="Dong Dai">
+  <link rel="canonical" href="https://daidong.github.io/papers/zocheck/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ZOCheck — Paper Report — Dong Dai">
+  <meta property="og:description" content="ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every…">
+  <meta property="og:url" content="https://daidong.github.io/papers/zocheck/">
+  <meta property="og:site_name" content="Dong Dai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZOCheck — Paper Report — Dong Dai">
+  <meta name="twitter:description" content="ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every…">
+  <meta property="og:image" content="https://daidong.github.io/papers/figs/zocheck/architecture.png">
+  <meta name="twitter:image" content="https://daidong.github.io/papers/figs/zocheck/architecture.png">
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/papers/report.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://daidong.github.io/papers/zocheck/#article",
+      "headline": "ZOCheck: CPU-Shadow Checkpointing for Zeroth-Order LLM Fine-Tuning",
+      "name": "ZOCheck: CPU-Shadow Checkpointing for Zeroth-Order LLM Fine-Tuning",
+      "description": "ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every zeroth-order step is fully determined by a random seed and one scalar, the GPU logs only a few tens of bytes per step while a CPU shadow process replays the log to keep a near-current copy of the model in host memory, snapshots it at clean step boundaries, and persists snapshots asynchronously — cutting checkpoint overhead by up to 219.7× and end-to-end wasted time by up to 21.3× compared with asynchronous full-state checkpointing, and recovering to a bitwise-identical training state.",
+      "abstract": "Zeroth-order (ZO) optimization is an attractive option for memory-efficient LLM fine-tuning, but its fault tolerance remains underexplored. Unlike first-order training, ZO progress can be represented by lightweight seed-and-scalar step logs, yet naive log-only recovery still incurs replay cost that grows with training progress, and shortcut replay does not preserve the executed floating-point trajectory. We present ZOCheck, a fault-tolerant ZO training system that exploits this replayable structure through a CPU shadow process that continuously replays logged updates, materializes consistent recovery images off the GPU critical path, and persists them asynchronously. ZOCheck therefore combines non-blocking checkpointing during training with fast recovery from a near-current state. We also develop a cost model for choosing the snapshot policy under realistic failure rates. Experiments show that ZOCheck reduces checkpoint overhead by up to 219.7× and recovery latency by 1.55× on average compared with asynchronous full-state checkpointing, translating into up to 21.3× lower end-to-end wasted time across the evaluated failure rates, while preserving exact recovery behavior.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Minqiu Sun",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "University of Delaware"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Xin Huang",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "RIKEN Center for Computational Science"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Luanzheng Guo",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Pacific Northwest National Laboratory"
+            },
+            {
+              "@type": "Organization",
+              "name": "University of Washington"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Nathan R. Tallent",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Pacific Northwest National Laboratory"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Kento Sato",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "RIKEN Center for Computational Science"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Dong Dai",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "University of Delaware"
+            }
+          ],
+          "@id": "https://daidong.github.io/#dongdai",
+          "sameAs": [
+            "https://scholar.google.com/citations?user=wGF_4JsAAAAJ&hl=en",
+            "https://github.com/daidong",
+            "https://github.com/DIR-LAB"
+          ]
+        }
+      ],
+      "datePublished": "2026",
+      "inLanguage": "en",
+      "url": "https://daidong.github.io/papers/zocheck/",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026"
+      },
+      "image": "https://daidong.github.io/papers/figs/zocheck/architecture.png",
+      "sameAs": [
+        "https://arxiv.org/abs/2609.27189",
+        "https://github.com/DIR-LAB/ZOCheck"
+      ],
+      "keywords": "checkpointing, zeroth-order optimization, MeZO, LLM fine-tuning, fault tolerance, CPU shadow replay, deterministic replay, memory-efficient fine-tuning, asynchronous persistence, Young–Daly checkpoint interval, ZO-SGD, ZO-Adam, Sparse-MeZO",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "A zeroth-order (forward-only) training step is fully determined by a random seed and one scalar, so its log entry is a few tens of bytes regardless of model size. But log-only recovery must replay every step from the start, and shortcut replay that skips MeZO's in-place perturbation sequence drifts from the executed floating-point trajectory."
+        },
+        {
+          "@type": "Thing",
+          "name": "ZOCheck keeps the unmodified training loop on the GPU and runs a CPU shadow process that replays the log — regenerating perturbations from seeds and doing only element-wise arithmetic, no forward passes — to maintain a near-current replica in host memory. The shadow snapshots the replica at clean step boundaries and persists snapshots asynchronously, so no model-sized copy ever touches the GPU critical path. A cost model picks the snapshot interval from measured GPU, replay, snapshot, and persistence times."
+        },
+        {
+          "@type": "Thing",
+          "name": "Across Qwen3, Llama3, and OPT models, ZOCheck cuts checkpoint overhead by up to 219.7× (0.48 s of logging over a whole run), recovers 1.55× faster on average than asynchronous full-state checkpointing at its most aggressive interval and 586× faster than log-only replay, and reduces end-to-end wasted time by 14.0–21.3× on Qwen3-8B. Recovered ZO-SGD runs match uninterrupted training bitwise after one and after three failures. The design depends on the CPU keeping pace: BF16/FP16, small batches, short sequences, or ZO-Adam can push it into a lag regime where recovery slows sharply."
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://daidong.github.io/papers/zocheck/",
+      "url": "https://daidong.github.io/papers/zocheck/",
+      "name": "ZOCheck — paper report",
+      "description": "ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every…",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://daidong.github.io/#website"
+      },
+      "about": {
+        "@id": "https://daidong.github.io/papers/zocheck/#article"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://daidong.github.io/#dongdai",
+        "name": "Dong Dai",
+        "url": "https://daidong.github.io/",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "University of Delaware"
+        }
+      },
+      "inLanguage": "en",
+      "wordCount": 3715,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Dong Dai",
+            "item": "https://daidong.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Paper reports",
+            "item": "https://daidong.github.io/papers/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ZOCheck",
+            "item": "https://daidong.github.io/papers/zocheck/"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="/">Dong Dai</a>
+    <div class="nav-right">
+      <ul class="nav-links"><li><a href="/">About</a></li><li><a href="/#publications">Papers</a></li><li><a href="/#teaching">Teaching</a></li><li><a href="/#students">Students</a></li><li><a href="/#projects">Projects</a></li><li><a href="/papers/" class="active">Reports</a></li><li><a href="/blog.html">Blog</a></li></ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <a class="back-link" href="/papers/">&larr; All paper reports</a>
+  <div id="report"><header class="hero"><div class="hero-venue">SC &#39;26</div><h1>ZOCheck: CPU-Shadow Checkpointing for Zeroth-Order LLM Fine-Tuning</h1><p class="hero-tagline">A zeroth-order training step is a seed and a scalar. Log those, let a CPU shadow replay them, and checkpointing costs almost nothing while recovery is bit-for-bit exact.</p><div class="hero-authors"><span class="author">Minqiu Sun<sup>1*</sup></span><span class="author">Xin Huang<sup>2</sup></span><span class="author">Luanzheng Guo<sup>3,4</sup></span><span class="author">Nathan R. Tallent<sup>3</sup></span><span class="author">Kento Sato<sup>2</sup></span><span class="author">Dong Dai<sup>1&#9993;</sup></span></div><div class="hero-affils"><sup>1</sup>&nbsp;University of Delaware<span class="sep">&middot;</span><sup>2</sup>&nbsp;RIKEN Center for Computational Science<span class="sep">&middot;</span><sup>3</sup>&nbsp;Pacific Northwest National Laboratory<span class="sep">&middot;</span><sup>4</sup>&nbsp;University of Washington</div><div class="hero-note">* Ph.D. student mentored &nbsp;&middot;&nbsp; &#9993; corresponding author</div><div class="hero-links"><a class="primary" href="/files/SC26_ZOCheck.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PDF</a><a href="https://arxiv.org/abs/2609.27189" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>arXiv</a><a href="https://github.com/DIR-LAB/ZOCheck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a><a href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>BibTeX</a></div></header>
+<section class="stats" aria-label="Key results"><div class="stat"><div class="stat-value">219.7×</div><div class="stat-label">lower checkpoint overhead than asynchronous full-state checkpointing</div></div><div class="stat"><div class="stat-value">21.3×</div><div class="stat-label">less end-to-end wasted time on Qwen3-8B across MTBFs of 3–15 h</div></div><div class="stat"><div class="stat-value">1.55×</div><div class="stat-label">faster recovery than async checkpointing every 7 steps; 586× vs. log-only</div></div><div class="stat"><div class="stat-value">0</div><div class="stat-label">parameter difference after recovery — bitwise identical to the uninterrupted run</div></div></section>
+<figure class="teaser"><a href="/papers/figs/zocheck/architecture.png" target="_blank" rel="noopener"><img src="/papers/figs/zocheck/architecture.png" alt="ZOCheck overview" width="1500" height="834" loading="lazy" decoding="async"></a><figcaption>Top: naive zeroth-order checkpointing pauses GPU training to write a full checkpoint and recovers it from disk. Bottom: ZOCheck&#39;s GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log.</figcaption></figure>
+<section class="overview"><div class="card tldr"><p class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Key findings</p><ul><li>A zeroth-order (forward-only) training step is fully determined by a random seed and one scalar, so its log entry is a few tens of bytes regardless of model size. But log-only recovery must replay every step from the start, and shortcut replay that skips MeZO's in-place perturbation sequence drifts from the executed floating-point trajectory.</li><li>ZOCheck keeps the unmodified training loop on the GPU and runs a CPU shadow process that replays the log — regenerating perturbations from seeds and doing only element-wise arithmetic, no forward passes — to maintain a near-current replica in host memory. The shadow snapshots the replica at clean step boundaries and persists snapshots asynchronously, so no model-sized copy ever touches the GPU critical path. A cost model picks the snapshot interval from measured GPU, replay, snapshot, and persistence times.</li><li>Across Qwen3, Llama3, and OPT models, ZOCheck cuts checkpoint overhead by up to 219.7× (0.48 s of logging over a whole run), recovers 1.55× faster on average than asynchronous full-state checkpointing at its most aggressive interval and 586× faster than log-only replay, and reduces end-to-end wasted time by 14.0–21.3× on Qwen3-8B. Recovered ZO-SGD runs match uninterrupted training bitwise after one and after three failures. The design depends on the CPU keeping pace: BF16/FP16, small batches, short sequences, or ZO-Adam can push it into a lag regime where recovery slows sharply.</li></ul></div><nav class="card" aria-label="Contents"><p class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</p><ol class="contents"><li><a href="#the-problem-checkpointing-a-job-whose-steps-are-almost-free-to-describe"><span class="num">1</span><span class="txt">The problem: checkpointing a job whose steps are almost free to describe</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#the-observation-a-zo-step-is-a-seed-and-a-scalar"><span class="num">2</span><span class="txt">The observation: a ZO step is a seed and a scalar</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#why-the-obvious-designs-fail"><span class="num">3</span><span class="txt">Why the obvious designs fail</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#how-zocheck-works"><span class="num">4</span><span class="txt">How ZOCheck works</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#keeping-the-cpu-in-step-with-the-gpu"><span class="num">5</span><span class="txt">Keeping the CPU in step with the GPU</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#choosing-the-snapshot-interval"><span class="num">6</span><span class="txt">Choosing the snapshot interval</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#how-fast-is-recovery"><span class="num">7</span><span class="txt">How fast is recovery?</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#what-it-costs-during-training"><span class="num">8</span><span class="txt">What it costs during training</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#end-to-end"><span class="num">9</span><span class="txt">End to end</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#is-recovery-exact"><span class="num">10</span><span class="txt">Is recovery exact?</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#where-the-design-stops-working"><span class="num">11</span><span class="txt">Where the design stops working</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#what-it-consumes"><span class="num">12</span><span class="txt">What it consumes</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#limits-and-what-comes-next"><span class="num">13</span><span class="txt">Limits, and what comes next</span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="#why-this-result-matters"><span class="num">14</span><span class="txt">Why this result matters</span><span class="arw" aria-hidden="true">→</span></a></li></ol></nav></section>
+<section class="abstract"><p class="card-title">Abstract</p><p>Zeroth-order (ZO) optimization is an attractive option for memory-efficient LLM fine-tuning, but its fault tolerance remains underexplored. Unlike first-order training, ZO progress can be represented by lightweight seed-and-scalar step logs, yet naive log-only recovery still incurs replay cost that grows with training progress, and shortcut replay does not preserve the executed floating-point trajectory. We present ZOCheck, a fault-tolerant ZO training system that exploits this replayable structure through a CPU shadow process that continuously replays logged updates, materializes consistent recovery images off the GPU critical path, and persists them asynchronously. ZOCheck therefore combines non-blocking checkpointing during training with fast recovery from a near-current state. We also develop a cost model for choosing the snapshot policy under realistic failure rates. Experiments show that ZOCheck reduces checkpoint overhead by up to 219.7× and recovery latency by 1.55× on average compared with asynchronous full-state checkpointing, translating into up to 21.3× lower end-to-end wasted time across the evaluated failure rates, while preserving exact recovery behavior.</p></section>
+<div class="prose"><h2 id="the-problem-checkpointing-a-job-whose-steps-are-almost-free-to-describe">The problem: checkpointing a job whose steps are almost free to describe</h2>
+<p>Fine-tuning is where a pre-trained language model becomes useful, and as models and runs grow, memory is the first wall a fine-tuning job hits. Zeroth-order (ZO) optimization is one way around it. Instead of backpropagation, a ZO method estimates the gradient from forward passes alone, so a model can be fine-tuned at close to inference-time memory. MeZO showed this can approach first-order quality, and a line of follow-up work has improved convergence, efficiency, and low-precision support since.</p>
+<p>Long runs fail, and ZO runs are no exception. During OPT-175B training, hardware failures caused at least 35 manual restarts and an estimated 70 or more automatic ones over two months. During BLOOM training, one GPU crash erased 7.3 hours of work. Post-training is not cheap either: a single OpenThinker3-7B fine-tuning run took 25,000 A100 GPU-hours. The standard defense is checkpoint/restart, and its standard cost is well documented: prior work reports checkpoint overheads averaging 12% of training time and reaching 43%.</p>
+<p>A decade of checkpointing systems has attacked that cost with asynchronous persistence, differential checkpoints, multi-level staging, and in-memory replicas. All of them are built for first-order training, where every step changes the whole model and the optimizer state, so the thing being saved is always model-sized. They make the copy cheaper. They cannot make it small.</p>
+<p><strong>ZOCheck starts from a property that first-order training does not have: a ZO step can be written down in a few tens of bytes.</strong> The paper builds a checkpointing system around that fact, and shows that the obvious ways to use it are wrong.</p>
+<h2 id="the-observation-a-zo-step-is-a-seed-and-a-scalar">The observation: a ZO step is a seed and a scalar</h2>
+<p>A ZO training step, as MeZO runs it, has three stages. First, a pseudorandom seed defines a random perturbation tensor <em>z</em> with the same shape as the model. Second, the same mini-batch is evaluated twice, once with the parameters nudged to <em>θ</em> + <em>εz</em> and once to <em>θ</em> − <em>εz</em>. The difference between the two losses, divided by 2<em>ε</em>, is a scalar that says whether to move along <em>z</em> or against it, and by how much. Third, the optimizer applies that scalar times <em>z</em> as the update.</p>
+<p>The middle stage, two full forward passes, dominates the cost of a step on the GPU. But the step's <em>outcome</em> depends only on the seed, the scalar, and the current parameters. Given those, anyone can regenerate <em>z</em> and reapply the update without touching the training data. The paper's log entry per step is exactly that: the seed, the projected-gradient scalar, and the step's learning rate and perturbation scale, a constant number of scalars regardless of model size.</p>
+<p>There is a catch, and the paper is careful about it. MeZO never stores <em>z</em>. It perturbs the live parameter buffer in place, adding +<em>εz</em>, then −2<em>εz</em>, then +<em>εz</em> to nominally return to where it started before applying the descent step. In exact arithmetic that sequence cancels. In floating point, each addition is rounded, so the "restored" buffer is not quite the original. The realized state transition is the ordered sequence of in-place operations, and any replay that skips or fuses them lands on a different floating-point trajectory.</p>
+<figure><a href="/papers/figs/zocheck/shortcut-replay-drift.png" target="_blank" rel="noopener"><img alt="Figure 1. What happens if replay takes the shortcut. Starting from the same state in FP16, one replay re-executes MeZO's in-place perturbation sequence before each update; the other applies only the final update. The maximum and mean per-parameter differences both grow with the number of replayed steps, from 0.1172 and 0.0241 at 200 steps to 0.2656 and 0.0491 at 800." src="/papers/figs/zocheck/shortcut-replay-drift.png"  width="1500" height="918" loading="lazy" decoding="async"></a><figcaption>Figure 1. What happens if replay takes the shortcut. Starting from the same state in FP16, one replay re-executes MeZO&#39;s in-place perturbation sequence before each update; the other applies only the final update. The maximum and mean per-parameter differences both grow with the number of replayed steps, from 0.1172 and 0.0241 at 200 steps to 0.2656 and 0.0491 at 800.</figcaption></figure>
+<p>The figure quantifies the consequence. Over 200 to 800 replayed steps in FP16, direct accumulation of the projected updates drifts steadily away from the state MeZO actually produced. Recovery therefore has to reconstruct the realized parameters, not an idealized update direction, and that constrains how the log can be used.</p>
+<h2 id="why-the-obvious-designs-fail">Why the obvious designs fail</h2>
+<p>The compact log leaves two natural checkpointing strategies, and the paper's overhead analysis shows that neither is good enough.</p>
+<p><strong>Log only.</strong> Record the per-step entries and take no full checkpoints. Checkpoint overhead is essentially zero, but after a failure the system must load the initial model and replay every logged step in order. Recovery cost grows linearly with training progress, and even under a uniform failure time it replays about half of the mean-time-between-failures window on average, a floor that does not shrink as hardware gets more reliable.</p>
+<p><strong>Log plus anchors.</strong> Take a full checkpoint (an anchor) every <em>K</em> steps while still logging, so recovery replays at most about <em>K</em> steps. This is the familiar Young–Daly trade-off with a square-root optimum, and it bounds replay, but each anchor is a blocking, model-sized copy on the GPU's critical path. Overlapping the disk write asynchronously helps, but the device-to-host copy still stalls training.</p>
+<p>There is also a ZO-specific reason full checkpoints are awkward. In first-order training, parameters sit unchanged for the whole forward and backward pass, a wide window in which a background thread can copy them. In MeZO the live buffer is perturbed during both forward evaluations. The only clean moment to snapshot is the narrow boundary after the descent update and before the next perturbation begins.</p>
+<p>So the design goal is specific: keep the compact log, bound replay after a failure, preserve the exact operation order, and get model-sized copies off the GPU entirely.</p>
+<h2 id="how-zocheck-works">How ZOCheck works</h2>
+<figure><a href="/papers/figs/zocheck/architecture.png" target="_blank" rel="noopener"><img alt="Figure 2. ZOCheck compared with periodic full-state ZO checkpointing. Top: a naive design pauses GPU training to write a checkpoint, and recovery reloads it from disk. Bottom: the GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log." src="/papers/figs/zocheck/architecture.png"  width="1500" height="834" loading="lazy" decoding="async"></a><figcaption>Figure 2. ZOCheck compared with periodic full-state ZO checkpointing. Top: a naive design pauses GPU training to write a checkpoint, and recovery reloads it from disk. Bottom: the GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log.</figcaption></figure>
+<p>The idea is to split the work between the two processors that a fine-tuning server already has. The GPU runs the unmodified ZO training loop and, after each completed step, publishes one log entry. A separate CPU process, the <em>shadow</em>, consumes the log and re-executes each step's parameter transition on a replica in host memory. Because the replica is on the CPU, it can be snapshotted and written to disk without the GPU noticing. Four stages implement this path.</p>
+<p><strong>Step log.</strong> After each step the GPU appends the entry (seed, projected gradient, learning rate, perturbation scale) to the update history and pushes it through a shared queue. The step index lets the shadow apply entries in order even when perturbation generation on the GPU is pipelined.</p>
+<p><strong>Replay.</strong> The shadow regenerates <em>z</em> from the seed and applies the same in-place sequence the GPU did: +<em>εz</em>, −2<em>εz</em>, +<em>εz</em>, then the descent update. It does not collapse the perturbations into a no-op, for the reason Figure 1 shows. What it also does not do is run a forward pass. CPU replay consists of random-tensor generation and element-wise arithmetic over the parameters, so its cost depends on the model's size and nothing else: not batch size, not sequence length, not the data. That is what makes it plausible for a CPU to keep up with a GPU.</p>
+<p><strong>Snapshot.</strong> Mid-replay, the replica is in a perturbed, half-updated state, just as the GPU's buffer is mid-step. Every <em>N</em> replayed steps the shadow pauses at a clean boundary and copies the replica into a second host-memory buffer. A valid snapshot carries parameters, any optimizer state, and the index of the last fully replayed entry, so that resume starts from exactly that boundary and replays a strict suffix of the log. Because the snapshot lives in a separate process's memory, it survives a crash of the training process and can be loaded straight back without going to disk.</p>
+<p><strong>Persistence.</strong> A background thread flushes the frozen snapshot buffer to durable storage, with at most one write in flight at a time so the newest durable image is always unambiguous after a crash. This is what protects against a host failure, and it is what bounds replay distance: recovery loads the latest durable snapshot and replays only what came after it.</p>
+<p>The two-buffer arrangement is why the shadow needs two copies of the state in host DRAM. The live replica keeps replaying while the frozen snapshot is being written; otherwise the asynchronous write could race with replay and persist a mixture of old and new parameters. For ZO-SGD, where the state is just the parameters, that is 2× model size in host memory. For ZO-Adam, which adds two moment tensors per parameter, it rises to 6×.</p>
+<p>The design keeps two invariants. The GPU path is unchanged: no extra replica, no replay worker, and no model-sized copy on the critical path, so ZOCheck adds no GPU memory. And recovery images come only from the shadow at clean post-update boundaries, which is what makes the resume point an exact floating-point boundary rather than an approximation of one.</p>
+<h2 id="keeping-the-cpu-in-step-with-the-gpu">Keeping the CPU in step with the GPU</h2>
+<p>Everything above rests on the shadow staying close to the GPU. If replay is slower than training, lag accumulates, and recovery has to replay a longer suffix. The paper treats replay throughput as a first-class systems target.</p>
+<p>Replay has two stages that can be pipelined: a <em>producer</em> that generates the perturbation tensor from the seed, and a <em>consumer</em> that applies the ordered in-place arithmetic to the replica. The arithmetic order within a tensor partition cannot be changed, but partitions are independent, so generation and update overlap across partitions and each partition is handed to the consumer as soon as it is ready.</p>
+<p>The remaining knob is how to split <em>P</em> CPU threads between the two stages. Replay time is set by the slower stage, so ZOCheck profiles a range of splits at startup and picks the minimum with a linear scan.</p>
+<figure><a href="/papers/figs/zocheck/thread-split.png" target="_blank" rel="noopener"><img alt="Figure 3. Profiling the producer/consumer thread split on Qwen3-8B. Each point is the measured CPU replay time for one allocation of consumer threads; the star marks the selected split of 68 generator and 59 consumer threads, at 6.586 s per step. The dashed line is the GPU step time of 8.650 s." src="/papers/figs/zocheck/thread-split.png"  width="1500" height="918" loading="lazy" decoding="async"></a><figcaption>Figure 3. Profiling the producer/consumer thread split on Qwen3-8B. Each point is the measured CPU replay time for one allocation of consumer threads; the star marks the selected split of 68 generator and 59 consumer threads, at 6.586 s per step. The dashed line is the GPU step time of 8.650 s.</figcaption></figure>
+<p>The scan on Qwen3-8B shows a broad flat minimum below the GPU budget, so the choice is not brittle to a single integer. Across the models in the main evaluation, replay stays under the GPU step time:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>CPU replay step (s)</th>
+<th>GPU training step (s)</th>
+<th>Keeps pace</th>
+<th>Snapshot interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-0.6B</td>
+<td>0.62</td>
+<td>0.63</td>
+<td>yes</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Qwen3-1.7B</td>
+<td>1.48</td>
+<td>1.61</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Qwen3-4B</td>
+<td>2.86</td>
+<td>4.21</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Qwen3-8B</td>
+<td>6.59</td>
+<td>8.65</td>
+<td>yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>OPT-6.7B</td>
+<td>3.43</td>
+<td>6.31</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Llama3.2-3B</td>
+<td>0.97</td>
+<td>3.66</td>
+<td>yes</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Llama3.1-8B</td>
+<td>2.48</td>
+<td>7.87</td>
+<td>yes</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The headroom is largest on the bigger models, because GPU time grows with two forward passes while CPU replay grows only with parameter count. The narrowest margin is Qwen3-0.6B, where replay and training are within a few milliseconds of each other. ZOCheck remains feasible there, but it has to choose a much longer snapshot interval to stay out of the lag regime.</p>
+<h2 id="choosing-the-snapshot-interval">Choosing the snapshot interval</h2>
+<p>The one policy decision left is <em>N</em>, how many replayed steps go between snapshots. Snapshot too often and the copy time slows replay; too rarely and recovery has more to replay. The paper's cost model resolves this with two hardware constraints and one objective.</p>
+<p><strong>Pacing.</strong> The shadow keeps pace only if one replay step plus its amortized share of a snapshot fits inside one GPU step. That puts a lower bound on <em>N</em>: the snapshot cost divided by the slack between GPU and CPU step time.</p>
+<p><strong>Persistence.</strong> Each asynchronous write must finish before the next snapshot is produced, or snapshots pile up and eventually stall the shadow. That is a second lower bound: the durable-write time divided by the replay time.</p>
+<p>The objective is expected wasted time per failure window, which combines the per-step logging cost with the expected recovery cost, and recovery cost depends on the expected replay distance. That distance has two regimes. When the shadow keeps pace, it is about 1 + <em>N</em>/2 steps. When it does not, it also includes the lag accumulated over the failure window, a term that grows with mean time between failures.</p>
+<p>The optimal <em>N</em> follows. In the keep-pace regime it is simply the smallest interval that satisfies both constraints, and it does not depend on the failure rate at all, which makes the configuration robust to a wrong MTBF estimate. In the lag regime, <em>N</em> balances the snapshot term against residual replay and recovers the same square-root scaling as the classical anchor interval. The workloads in the paper are almost all in the first regime. As a fallback when the CPU cannot keep up, ZOCheck can periodically resynchronize the shadow with one blocking device-to-host copy, capping lag at the resync interval.</p>
+<p>In deployment, all of this reduces to a short startup profile: measure the GPU step time, profile CPU replay to find the best thread split, measure snapshot and persistence cost, and compute <em>N</em>. The profile completes within tens of steps.</p>
+<h2 id="how-fast-is-recovery">How fast is recovery?</h2>
+<p>The experiments run on two servers: an NVIDIA L40S (48 GB) with an AMD EPYC 9554 (128 hardware threads, 1.5 TB of host memory), and an NVIDIA A100 (40 GB) with an EPYC 7763 (256 threads, 2 TB). Snapshots persist to SSD. Models are Qwen3 at 1.7B, 4B, and 8B, Llama-3.2-3B, Llama-3.1-8B, and OPT-6.7B, plus Qwen3-0.6B as a pacing microbenchmark. The default configuration is full-parameter FP32 fine-tuning on SST-2 with batch size 16 and sequence length 512, using ZO-SGD at a learning rate of 10⁻⁷.</p>
+<p>The baselines are the two designs from the overhead analysis. <em>MeZO (log only)</em> logs every step and replays from the initial model. <em>Log + anchor</em> writes a full checkpoint synchronously every <em>K</em> steps. <em>Log + asynchronous anchor</em> blocks training only for the device-to-host copy and persists to SSD in the background. Both anchor baselines are run at <em>K</em> = 7, 300, and 1000. Each recovery experiment trains for 20,000 steps and injects one failure at step 16,000, in one of two modes: a <em>software failure</em> that kills the training process but leaves the shadow alive, and a <em>host failure</em> in which only the latest durable snapshot survives.</p>
+<figure><a href="/papers/figs/zocheck/recovery-time.png" target="_blank" rel="noopener"><img alt="Figure 4. Recovery time after a single injected failure, on a log scale. &quot;From CPU&quot; is software recovery from the near-current shadow; &quot;From Disk&quot; is recovery from the latest durable snapshot. Synchronous and asynchronous anchors at the same K have identical recovery time, since the write strategy does not change the recovery point." src="/papers/figs/zocheck/recovery-time.png"  width="1500" height="934" loading="lazy" decoding="async"></a><figcaption>Figure 4. Recovery time after a single injected failure, on a log scale. &quot;From CPU&quot; is software recovery from the near-current shadow; &quot;From Disk&quot; is recovery from the latest durable snapshot. Synchronous and asynchronous anchors at the same K have identical recovery time, since the write strategy does not change the recovery point.</figcaption></figure>
+<p>ZOCheck recovers fastest on every model and in both failure modes. Averaged across them, it is 1.55× faster than asynchronous anchoring at the most aggressive interval tested (<em>K</em> = 7), and 586× faster than log-only replay. The comparison against <em>K</em> = 7 is the harsh one: that baseline checkpoints every seven steps to keep its recovery point fresh, and pays for it during training, which is the next result.</p>
+<h2 id="what-it-costs-during-training">What it costs during training</h2>
+<figure><a href="/papers/figs/zocheck/checkpoint-overhead.png" target="_blank" rel="noopener"><img alt="Figure 5. Cumulative checkpoint overhead over a failure-free run, on a log scale. Anchors at K = 7 cost the most because each one stalls the GPU; asynchronous persistence reduces but does not remove the stall. ZOCheck's cost is the logging alone." src="/papers/figs/zocheck/checkpoint-overhead.png"  width="1500" height="934" loading="lazy" decoding="async"></a><figcaption>Figure 5. Cumulative checkpoint overhead over a failure-free run, on a log scale. Anchors at K = 7 cost the most because each one stalls the GPU; asynchronous persistence reduces but does not remove the stall. ZOCheck&#39;s cost is the logging alone.</figcaption></figure>
+<p>Over a failure-free run, ZOCheck adds 0.48 s of cumulative logging overhead in total. Every anchor baseline is visibly above it, because each full checkpoint blocks the GPU for at least the device-to-host copy. Against asynchronous anchoring at its cheapest setting (<em>K</em> = 1000), ZOCheck reduces checkpoint overhead by up to 219.7×.</p>
+<p>That pairing is the paper's central point. The anchor baselines trade the two quantities against each other: fresh recovery points cost training time, and cheap training costs replay after a failure. ZOCheck sits at the fast-recovery end of one axis and the low-overhead end of the other, because the work that produces a fresh recovery point happens on a processor that was otherwise idle.</p>
+<h2 id="end-to-end">End to end</h2>
+<figure><a href="/papers/figs/zocheck/e2e-waste.png" target="_blank" rel="noopener"><img alt="Figure 6. End-to-end wasted time on Qwen3-8B, with failures at a mean time between failures of 3, 9, and 15 hours. Each bar stacks checkpoint stalls, load time, and replay. The boxed numbers are ZOCheck's totals in minutes: from disk and from CPU memory." src="/papers/figs/zocheck/e2e-waste.png"  width="1500" height="935" loading="lazy" decoding="async"></a><figcaption>Figure 6. End-to-end wasted time on Qwen3-8B, with failures at a mean time between failures of 3, 9, and 15 hours. Each bar stacks checkpoint stalls, load time, and replay. The boxed numbers are ZOCheck&#39;s totals in minutes: from disk and from CPU memory.</figcaption></figure>
+<p>Putting the two together on Qwen3-8B, across mean-time-between-failures values of 3 to 15 hours, ZOCheck reduces end-to-end wasted time by 14.0–21.3× relative to the lowest-waste asynchronous anchor baseline at each failure rate. After a host failure, where recovery has to start from disk, the reduction is still 6.5–10.0× over the same range. ZOCheck's own wasted time is under half a minute at every failure rate in the figure.</p>
+<h2 id="is-recovery-exact">Is recovery exact?</h2>
+<p>Speed would be beside the point if the resumed run were a different run. The paper checks this two ways.</p>
+<figure><a href="/papers/figs/zocheck/loss-under-failures.png" target="_blank" rel="noopener"><img alt="Figure 7. Training loss over a 1,000-step window with three injected failures and recoveries at steps 200, 400, and 600, for ZO-SGD and for Sparse-MeZO, each against its uninterrupted run. Recovered and uninterrupted curves lie on top of each other; the inset zooms on steps 1000–1060." src="/papers/figs/zocheck/loss-under-failures.png"  width="1500" height="913" loading="lazy" decoding="async"></a><figcaption>Figure 7. Training loss over a 1,000-step window with three injected failures and recoveries at steps 200, 400, and 600, for ZO-SGD and for Sparse-MeZO, each against its uninterrupted run. Recovered and uninterrupted curves lie on top of each other; the inset zooms on steps 1000–1060.</figcaption></figure>
+<p>The loss curves for the three-failure runs coincide with their uninterrupted counterparts through every recovery boundary. But overlapping loss curves are necessary, not sufficient: two nearby trajectories can look identical on a loss plot. So the paper hashes the full parameter tensor after every step and compares recovered runs against uninterrupted references. For ZO-SGD, both the single-failure and the triple-failure run match the reference bitwise over the entire run. The maximum element-wise parameter difference is exactly zero, and so is the loss difference. This is the payoff of replaying the in-place sequence faithfully: the recovered state is the same floating-point state, not a close one.</p>
+<p>The same experiment on Sparse-MeZO, a variant that perturbs and updates only a magnitude-selected subset of parameters each step, also recovers onto its uninterrupted trajectory. The architecture applies to any ZO optimizer whose step is determined by a seed, a scalar, and the current optimizer state, and the paper evaluates it on ZO-SGD, ZO-Adam, and Sparse-MeZO.</p>
+<h2 id="where-the-design-stops-working">Where the design stops working</h2>
+<p>The paper is direct about the boundary. ZOCheck's near-instant recovery holds while the CPU keeps pace, and the sensitivity study maps where that stops. All of these runs are on Qwen3-8B unless noted.</p>
+<p><strong>Faster GPUs.</strong> Lower precision speeds up both sides, but not equally:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>CPU replay step (s)</th>
+<th>GPU training step (s)</th>
+<th>Recovery time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32, L40S + EPYC 9554 (default)</td>
+<td>6.59</td>
+<td>8.65</td>
+<td>13.56</td>
+</tr>
+<tr>
+<td>BF16</td>
+<td>3.68</td>
+<td>2.85</td>
+<td>1364.08</td>
+</tr>
+<tr>
+<td>FP16</td>
+<td>3.62</td>
+<td>2.78</td>
+<td>1313.07</td>
+</tr>
+<tr>
+<td>FP32, A100 + EPYC 7763</td>
+<td>2.53</td>
+<td>9.99</td>
+<td>13.18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under BF16 and FP16 the GPU step drops by about 3× while CPU replay drops by less than 2×, replay falls behind, and recovery time jumps from 14 seconds to over 20 minutes even though training itself got faster. The A100 server moves the other way: replay speeds up more than training, so the margin widens and recovery stays at 13 seconds.</p>
+<p><strong>Smaller batches, shorter sequences.</strong> These shrink the GPU step but leave replay untouched, which is exactly the pacing model's prediction:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>GPU training step (s)</th>
+<th>Keeps pace</th>
+<th>Recovery time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch 16, sequence 512 (default)</td>
+<td>8.65</td>
+<td>yes</td>
+<td>13.56</td>
+</tr>
+<tr>
+<td>Batch 8</td>
+<td>4.58</td>
+<td>no</td>
+<td>2025.91</td>
+</tr>
+<tr>
+<td>Batch 32</td>
+<td>16.57</td>
+<td>yes</td>
+<td>11.56</td>
+</tr>
+<tr>
+<td>Sequence 256</td>
+<td>4.52</td>
+<td>no</td>
+<td>1988.39</td>
+</tr>
+<tr>
+<td>Sequence 1024</td>
+<td>16.94</td>
+<td>yes</td>
+<td>11.56</td>
+</tr>
+</tbody>
+</table></div>
+<p>Halving the batch or the sequence length pushes the system into the lag regime and recovery climbs past 30 minutes. Doubling either preserves pacing. Across six datasets (SQuAD, DROP, BoolQ, WSC, WiC, MultiRC) at the default batch and sequence length, GPU step time stays within 8.41–8.81 s and the shadow keeps pace on all of them.</p>
+<p><strong>Heavier optimizers.</strong> ZO-Adam adds moment-tensor arithmetic to every replayed step. On Qwen3-1.7B (the 8B model does not fit with Adam in this setup), replay goes from 1.48 s to 3.41 s per step while the GPU step barely changes (1.61 s to 1.70 s), and recovery time rises from 8.41 s to 241.07 s.</p>
+<p>In every one of these cases the fallback still applies: periodic resynchronization bounds the lag, and any replay progress the shadow makes still reduces recovery work relative to log-only replay.</p>
+<h2 id="what-it-consumes">What it consumes</h2>
+<p>ZOCheck moves checkpointing state off the GPU and onto host resources. On Qwen3-8B with the default configuration:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Peak VRAM (GB)</th>
+<th>Peak DRAM (GB)</th>
+<th>CPU peak utilization (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MeZO (log only)</td>
+<td>31.616</td>
+<td>36.854</td>
+<td>187.8</td>
+</tr>
+<tr>
+<td>Log + anchor</td>
+<td>31.794</td>
+<td>57.272</td>
+<td>205.7</td>
+</tr>
+<tr>
+<td><strong>ZOCheck</strong></td>
+<td><strong>31.94</strong></td>
+<td><strong>62.669</strong></td>
+<td><strong>12,772.6</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>GPU memory is essentially unchanged. Host memory rises for the replica and the snapshot buffer. CPU utilization is the number to notice: 12,772% is 127.72 cores' worth, and it is the whole point. The design spends abundant, otherwise idle CPU parallelism to take checkpoint work off the processor that is actually the bottleneck.</p>
+<h2 id="limits-and-what-comes-next">Limits, and what comes next</h2>
+<p>The evaluation is single-node and feasibility-focused, and the authors list what it does not cover. Distributed ZO training is future work. So are adaptive ZO optimizers whose updates cannot be reconstructed from lightweight metadata (the paper names DeepZero-style coordinate-wise schemes as needing case-specific extensions), and runtime policies that co-optimize replay lag, snapshot frequency, and storage placement across memory tiers. Several system-level issues are named but not evaluated: NUMA-aware placement and thread pinning, contention on the persistence path, crash consistency for the asynchronous log, and floating-point reproducibility across instruction-set architectures. Finally, specialized low-precision CPU replay kernels could close the BF16/FP16 gap that the sensitivity study exposed.</p>
+<h2 id="why-this-result-matters">Why this result matters</h2>
+<p>The reusable idea is that fault tolerance should follow the optimizer's execution semantics rather than a generic notion of "training state." First-order checkpointing systems have spent years making a model-sized copy cheaper because, for first-order training, there is nothing smaller to save. Zeroth-order training breaks that assumption: a step is a seed and a scalar, and the model-sized work of turning that into a recovery image can be done by a different processor at its own pace.</p>
+<p>Two details separate this from a trick. Replay must reproduce the executed floating-point path, not the idealized update, or the recovered run is a different run. And the CPU must actually keep up, which is a pacing condition the paper models, measures, and shows both sides of. Within that condition, ZOCheck turns checkpointing for ZO fine-tuning from a trade-off between overhead and recovery into something close to free on both counts, with a recovered state that is bit-for-bit the one training would have reached.</p></div>
+<section class="cite" id="cite"><div class="cite-head"><p class="card-title">Cite this paper</p><button class="copy-btn" id="copy-bibtex">Copy</button></div><p class="source-note" style="margin-top:0;margin-bottom:0.75rem">Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026</p><pre><code id="bibtex">@inproceedings{sun2026zocheck,
+  author    = {Minqiu Sun and Xin Huang and Luanzheng Guo and Nathan R.
+               Tallent and Kento Sato and Dong Dai},
+  title     = {{ZOCheck:} {CPU}-Shadow Checkpointing for Zeroth-Order {LLM}
+               Fine-Tuning},
+  booktitle = {Proceedings of the International Conference for High
+               Performance Computing, Networking, Storage and Analysis, {SC}
+               2026, Chicago, IL, USA, November 15-20, 2026},
+  publisher = {{ACM}},
+  year      = {2026},
+  note      = {To appear}
+}</code></pre><p class="source-note">This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper itself; figures are reproduced from it. For the full method and evaluation, read the original.</p></section></div>
+</main>
+
+<footer>&copy; 2025 Dong Dai. University of Delaware.</footer>
+
+<script>
+function toggleTheme() {
+  var html = document.documentElement;
+  var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  var frame = document.querySelector('iframe.giscus-frame');
+  if (frame) {
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+  }
+}
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+(function() {
+  var bar = document.getElementById('progress');
+  function update() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+(function() {
+  var btn = document.getElementById('copy-bibtex');
+  var src = document.getElementById('bibtex');
+  if (!btn || !src) return;
+  btn.addEventListener('click', function() {
+    navigator.clipboard.writeText(src.textContent).then(function() {
+      btn.textContent = 'Copied';
+      setTimeout(function() { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

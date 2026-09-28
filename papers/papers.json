@@ -1,5 +1,66 @@
 [
   {
+    "id": "zocheck",
+    "short": "ZOCheck",
+    "title": "ZOCheck: CPU-Shadow Checkpointing for Zeroth-Order LLM Fine-Tuning",
+    "venue": "SC '26",
+    "venueFull": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026",
+    "year": 2026,
+    "date": "2026-11-15",
+    "tagline": "A zeroth-order training step is a seed and a scalar. Log those, let a CPU shadow replay them, and checkpointing costs almost nothing while recovery is bit-for-bit exact.",
+    "definition": "ZOCheck is a fault-tolerant checkpointing system for zeroth-order (forward-only, backpropagation-free) fine-tuning of large language models: because every zeroth-order step is fully determined by a random seed and one scalar, the GPU logs only a few tens of bytes per step while a CPU shadow process replays the log to keep a near-current copy of the model in host memory, snapshots it at clean step boundaries, and persists snapshots asynchronously — cutting checkpoint overhead by up to 219.7× and end-to-end wasted time by up to 21.3× compared with asynchronous full-state checkpointing, and recovering to a bitwise-identical training state.",
+    "keywords": [
+      "checkpointing",
+      "zeroth-order optimization",
+      "MeZO",
+      "LLM fine-tuning",
+      "fault tolerance",
+      "CPU shadow replay",
+      "deterministic replay",
+      "memory-efficient fine-tuning",
+      "asynchronous persistence",
+      "Young–Daly checkpoint interval",
+      "ZO-SGD",
+      "ZO-Adam",
+      "Sparse-MeZO"
+    ],
+    "authors": [
+      { "name": "Minqiu Sun", "affil": [1], "mark": "*" },
+      { "name": "Xin Huang", "affil": [2] },
+      { "name": "Luanzheng Guo", "affil": [3, 4] },
+      { "name": "Nathan R. Tallent", "affil": [3] },
+      { "name": "Kento Sato", "affil": [2] },
+      { "name": "Dong Dai", "affil": [1], "corresponding": true }
+    ],
+    "affiliations": [
+      "University of Delaware",
+      "RIKEN Center for Computational Science",
+      "Pacific Northwest National Laboratory",
+      "University of Washington"
+    ],
+    "authorNote": "* Ph.D. student mentored",
+    "links": [
+      { "label": "PDF", "href": "/files/SC26_ZOCheck.pdf", "primary": true },
+      { "label": "arXiv", "href": "https://arxiv.org/abs/2609.27189" },
+      { "label": "Code", "href": "https://github.com/DIR-LAB/ZOCheck" }
+    ],
+    "teaser": "figs/zocheck/architecture.png",
+    "teaserCaption": "Top: naive zeroth-order checkpointing pauses GPU training to write a full checkpoint and recovers it from disk. Bottom: ZOCheck's GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log.",
+    "tldr": [
+      "A zeroth-order (forward-only) training step is fully determined by a random seed and one scalar, so its log entry is a few tens of bytes regardless of model size. But log-only recovery must replay every step from the start, and shortcut replay that skips MeZO's in-place perturbation sequence drifts from the executed floating-point trajectory.",
+      "ZOCheck keeps the unmodified training loop on the GPU and runs a CPU shadow process that replays the log — regenerating perturbations from seeds and doing only element-wise arithmetic, no forward passes — to maintain a near-current replica in host memory. The shadow snapshots the replica at clean step boundaries and persists snapshots asynchronously, so no model-sized copy ever touches the GPU critical path. A cost model picks the snapshot interval from measured GPU, replay, snapshot, and persistence times.",
+      "Across Qwen3, Llama3, and OPT models, ZOCheck cuts checkpoint overhead by up to 219.7× (0.48 s of logging over a whole run), recovers 1.55× faster on average than asynchronous full-state checkpointing at its most aggressive interval and 586× faster than log-only replay, and reduces end-to-end wasted time by 14.0–21.3× on Qwen3-8B. Recovered ZO-SGD runs match uninterrupted training bitwise after one and after three failures. The design depends on the CPU keeping pace: BF16/FP16, small batches, short sequences, or ZO-Adam can push it into a lag regime where recovery slows sharply."
+    ],
+    "highlights": [
+      { "value": "219.7×", "label": "lower checkpoint overhead than asynchronous full-state checkpointing" },
+      { "value": "21.3×", "label": "less end-to-end wasted time on Qwen3-8B across MTBFs of 3–15 h" },
+      { "value": "1.55×", "label": "faster recovery than async checkpointing every 7 steps; 586× vs. log-only" },
+      { "value": "0", "label": "parameter difference after recovery — bitwise identical to the uninterrupted run" }
+    ],
+    "abstract": "Zeroth-order (ZO) optimization is an attractive option for memory-efficient LLM fine-tuning, but its fault tolerance remains underexplored. Unlike first-order training, ZO progress can be represented by lightweight seed-and-scalar step logs, yet naive log-only recovery still incurs replay cost that grows with training progress, and shortcut replay does not preserve the executed floating-point trajectory. We present ZOCheck, a fault-tolerant ZO training system that exploits this replayable structure through a CPU shadow process that continuously replays logged updates, materializes consistent recovery images off the GPU critical path, and persists them asynchronously. ZOCheck therefore combines non-blocking checkpointing during training with fast recovery from a near-current state. We also develop a cost model for choosing the snapshot policy under realistic failure rates. Experiments show that ZOCheck reduces checkpoint overhead by up to 219.7× and recovery latency by 1.55× on average compared with asynchronous full-state checkpointing, translating into up to 21.3× lower end-to-end wasted time across the evaluated failure rates, while preserving exact recovery behavior.",
+    "bibtex": "@inproceedings{sun2026zocheck,\n  author    = {Minqiu Sun and Xin Huang and Luanzheng Guo and Nathan R.\n               Tallent and Kento Sato and Dong Dai},\n  title     = {{ZOCheck:} {CPU}-Shadow Checkpointing for Zeroth-Order {LLM}\n               Fine-Tuning},\n  booktitle = {Proceedings of the International Conference for High\n               Performance Computing, Networking, Storage and Analysis, {SC}\n               2026, Chicago, IL, USA, November 15-20, 2026},\n  publisher = {{ACM}},\n  year      = {2026},\n  note      = {To appear}\n}"
+  },
+  {
     "id": "layercheck",
     "short": "LayerCheck",
     "title": "LayerCheck: Adaptive Layer-wise Checkpointing for Large Language Model Post-training",
