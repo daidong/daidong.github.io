@@ -921,7 +921,7 @@ def posts_list_html(posts):
 # plus a canonical tag. Google treats an instant meta refresh as a permanent
 # redirect and consolidates the old URL into the target.
 
-CV_URL = "https://drive.google.com/file/d/1nN9x9hj9zsfwfYL7wmYkAWIU-8QG182U/view"
+CV_URL = SITE + "/files/dai_cv.pdf"
 
 REDIRECTS = {
     # old path (no leading slash)      -> destination
