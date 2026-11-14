@@ -239,3 +239,178 @@
       .prose h2 { font-size: 18px; }
       .prose p, .prose li { font-size: 14.5px; }
     }
+
+    /* ── Interactive figures (papers/js/figs/) ──
+       A figure is a .ifig container holding a static fallback (an <img> or plain
+       HTML). The script adds .is-live once its SVG is built, which hides the
+       fallback. Colours come from the theme variables so both themes work. */
+    :root, [data-theme="light"] {
+      --fam-direct: #4a90c2; --fam-plan: #3f8f74; --fam-review: #c98a1e; --fam-dsstar: #8c3a47;
+      --fam-other: #7a5ea8;
+    }
+    [data-theme="dark"] {
+      --fam-direct: #7db8e0; --fam-plan: #62b896; --fam-review: #e3ac4f; --fam-dsstar: #d77b89;
+      --fam-other: #b49ad8;
+    }
+    .ifig {
+      margin: var(--space-xl) 0; padding: var(--space-lg); border: 1px solid var(--sys-border-default);
+      border-radius: 10px; background: var(--sys-surface-panel);
+    }
+    .ifig figcaption { margin-top: var(--space-md); }
+    .ifig figcaption a { display: inline; color: var(--sys-accent-primary); text-decoration: none; border-bottom: 1px solid var(--sys-accent-soft-border); }
+    .ifig.is-live .ifig-fallback { display: none; }
+    .ifig-fallback img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--fig-bg); }
+    .ifig-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: var(--space-md); }
+    .ifig-toolbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md); }
+    .ifig-toolbar > .ifig-controls { margin-bottom: 0; }
+    .ifig button {
+      font: 600 12.5px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 7px 11px; border-radius: 999px;
+      border: 1px solid var(--sys-border-default); background: var(--sys-surface-canvas);
+      color: var(--sys-text-secondary); cursor: pointer;
+    }
+    .ifig button:hover { border-color: var(--sys-border-strong); color: var(--sys-text-primary); }
+    .ifig button[aria-selected="true"], .ifig button[aria-pressed="true"] {
+      background: var(--sys-text-primary); border-color: var(--sys-text-primary); color: var(--sys-surface-canvas);
+    }
+    .ifig button:focus-visible, .ifig svg :focus-visible, .ifig ol:focus-visible { outline: 2px solid var(--sys-accent-primary); outline-offset: 2px; }
+    .ifig button .n { font-weight: 400; opacity: 0.7; margin-left: 4px; }
+    .ifig-svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--sys-text-primary);
+      font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; touch-action: pan-y; }
+    .ifig-svg .grid line { stroke: var(--sys-border-default); stroke-width: 1; }
+    .ifig-svg .axis line, .ifig-svg .axis path { stroke: var(--sys-border-strong); }
+    .ifig-svg .tick { fill: var(--sys-text-muted); font-size: 11px; }
+    .ifig-svg .axis-title { fill: var(--sys-text-secondary); font-size: 12px; font-weight: 600; }
+    .ifig-svg .diag { stroke: var(--sys-text-muted); stroke-dasharray: 3 4; stroke-width: 1; }
+    .ifig-svg .diag-label { fill: var(--sys-text-muted); font-size: 11px; font-style: italic; }
+    .ifig-svg .pt path { stroke: var(--sys-surface-canvas); stroke-width: 1.2; transition: opacity .2s; }
+    .ifig-svg .pt { transition: transform .45s cubic-bezier(.3,.7,.3,1); cursor: pointer; outline: none; }
+    .ifig-svg .pt.dim path { opacity: 0.22; }
+    .ifig-svg .pt.is-focus path { stroke: var(--sys-text-primary); stroke-width: 2; }
+    .ifig-svg .pt-label { fill: var(--sys-text-primary); font-size: 11.5px; font-weight: 600; paint-order: stroke;
+      stroke: var(--sys-surface-panel); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+    .ifig-svg .note-line { stroke: var(--sys-text-primary); stroke-width: 1.4; fill: none; marker-end: url(#ifig-arrow); }
+    .ifig-svg .note-text { fill: var(--sys-text-primary); font-size: 12px; font-weight: 700; paint-order: stroke;
+      stroke: var(--sys-surface-panel); stroke-width: 4px; stroke-linejoin: round; }
+    .ifig-svg .series path.line { fill: none; stroke: var(--sys-border-strong); stroke-width: 1.5; transition: stroke .2s, opacity .2s; }
+    .ifig-svg .series.is-focus path.line { stroke-width: 3; }
+    .ifig-svg .series.mean path.line { stroke: var(--sys-text-primary); stroke-dasharray: 6 4; stroke-width: 2; }
+    .ifig-svg .series .dot { stroke: var(--sys-surface-panel); stroke-width: 1.5; }
+    .ifig-svg .series .val { font-size: 11.5px; font-weight: 700; fill: var(--sys-text-primary); paint-order: stroke;
+      stroke: var(--sys-surface-panel); stroke-width: 4px; stroke-linejoin: round; }
+    .ifig-svg .frontier { fill: none; stroke: var(--sys-text-muted); stroke-dasharray: 2 4; stroke-width: 1.5; }
+    .fam-direct { color: var(--fam-direct); } .fam-plan { color: var(--fam-plan); }
+    .fam-review { color: var(--fam-review); } .fam-dsstar { color: var(--fam-dsstar); } .fam-other { color: var(--fam-other); }
+    .ifig-svg .pt path, .ifig-svg .series .dot, .ifig-svg .series.is-focus path.line { fill: currentColor; }
+    .ifig-svg .series.is-focus path.line { fill: none; stroke: currentColor; }
+    .ifig-readout {
+      min-height: 3.3em; margin-top: var(--space-sm); padding: 8px 12px; border-radius: 8px;
+      background: var(--sys-surface-canvas); border: 1px solid var(--sys-border-subtle);
+      font: 13px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--sys-text-secondary);
+    }
+    .ifig-readout b { color: var(--sys-text-primary); }
+    .ifig-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: var(--space-sm);
+      font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--sys-text-muted); }
+    .ifig-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+    .ifig-legend .fam-direct .sw { background: var(--fam-direct); } .ifig-legend .fam-plan .sw { background: var(--fam-plan); }
+    .ifig-legend .fam-review .sw { background: var(--fam-review); } .ifig-legend .fam-dsstar .sw { background: var(--fam-dsstar); }
+    .ifig-legend button { padding: 4px 9px; font-weight: 500; }
+    .ifig-legend button span.lbl { color: var(--sys-text-secondary); }
+    .ifig-legend button[aria-pressed="true"] span.lbl { color: inherit; }
+    .ifig-hint { font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--sys-text-muted); margin-top: 6px; }
+
+    /* Step-through diagram: the <ol> of steps is the fallback and stays visible. */
+    .ifig .steps { margin: var(--space-md) 0 0; padding-left: 1.4rem; font-size: 14px; color: var(--sys-text-secondary); }
+    .ifig .steps li { margin-bottom: 4px; line-height: 1.6; padding: 2px 6px; border-radius: 6px; transition: background .2s, color .2s; }
+    .ifig.is-live .steps li { cursor: pointer; }
+    .ifig.is-live .steps li.is-on { background: var(--sys-accent-soft-bg); color: var(--sys-text-primary); box-shadow: inset 3px 0 0 var(--sys-accent-primary); }
+    .ifig .rung[hidden] { display: none; }
+    .ifig .rung h4 { font: 700 13px system-ui, -apple-system, 'Segoe UI', sans-serif; margin: var(--space-md) 0 0; color: var(--sys-text-primary); }
+    .ifig.is-live .rung h4 { display: none; }
+    .ifig-svg .node rect { fill: var(--sys-surface-canvas); stroke: var(--sys-border-default); stroke-width: 1.2; rx: 8; transition: fill .25s, stroke .25s, opacity .25s; }
+    .ifig-svg .node text { fill: var(--sys-text-muted); font-size: 12px; font-weight: 600; transition: fill .25s; }
+    .ifig-svg .node text.sub { font-size: 10.5px; font-weight: 400; }
+    .ifig-svg .node.off { opacity: 0.3; }
+    .ifig-svg .node.on rect { fill: var(--sys-accent-soft-bg); stroke: var(--sys-accent-primary); stroke-width: 2; }
+    .ifig-svg .node.on text { fill: var(--sys-text-primary); }
+    .ifig-svg .node.used text { fill: var(--sys-text-secondary); }
+    .ifig-svg .edge { fill: none; stroke: var(--sys-border-strong); stroke-width: 1.2; opacity: 0; transition: opacity .25s; }
+    .ifig-svg .edge.used { opacity: 0.6; }
+    .ifig-svg .edge.on { opacity: 1; stroke: var(--sys-accent-primary); stroke-width: 2.2; marker-end: url(#ifig-arrow-accent); }
+    .ifig-svg #ifig-arrow path { fill: var(--sys-text-primary); }
+    .ifig-svg #ifig-arrow-accent path { fill: var(--sys-accent-primary); }
+
+    /* Expandable details (static, no script). */
+    .prose details { margin: var(--space-md) 0; border: 1px solid var(--sys-border-default); border-radius: 8px; background: var(--sys-surface-panel); }
+    .prose details > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 14px; color: var(--sys-text-primary); }
+    .prose details > summary:focus-visible { outline: 2px solid var(--sys-accent-primary); outline-offset: 2px; border-radius: 8px; }
+    .prose details > div { padding: 0 14px 6px; }
+    .prose details[open] > summary { border-bottom: 1px solid var(--sys-border-subtle); margin-bottom: var(--space-md); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ifig-svg .pt, .ifig-svg .pt path, .ifig-svg .node rect, .ifig-svg .edge, .ifig .steps li { transition: none; }
+    }
+    @media print {
+      .ifig-toolbar, .ifig-controls, .ifig-hint, .ifig-legend button { display: none; }
+      .ifig.is-live .ifig-fallback { display: block; }
+      .ifig.is-live .ifig-svg, .ifig.is-live .ifig-readout { display: none; }
+      .prose details > div { display: block; }
+      .ifig .rung[hidden] { display: block; }
+      .ifig.is-live .rung h4 { display: block; }
+      .ifig.is-live .steps li.is-on { background: none; box-shadow: none; }
+    }
+
+    /* ── Contents rail ──
+       Wide screens: fixed in the left margin, the section being read is marked.
+       Narrow screens: a floating "Contents" button opens the same list. */
+    nav.toc-rail {                     /* undo the generic site-nav styles */
+      position: static; top: auto; z-index: 40; background: none; border: 0;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .toc-toggle { display: none; }
+    .toc-title {
+      margin: 0 0 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--sys-text-muted);
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+    .toc-list a {
+      display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border-radius: 6px;
+      border-left: 2px solid transparent; color: var(--sys-text-muted); text-decoration: none;
+      font-size: 13px; line-height: 1.4; transition: color .15s, background .15s, border-color .15s;
+    }
+    .toc-list a:hover { color: var(--sys-text-primary); background: var(--sys-surface-hover); }
+    .toc-list a.is-active { color: var(--sys-text-primary); border-left-color: var(--sys-accent-primary); background: var(--sys-accent-soft-bg); font-weight: 600; }
+    .toc-list .num { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sys-text-muted); }
+    .toc-list a.is-active .num { color: var(--sys-accent-primary); }
+    .toc-list .txt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .toc-top { display: block; margin: 10px 0 0 10px; font-size: 12px; color: var(--sys-text-muted); text-decoration: none; }
+    .toc-top:hover { color: var(--sys-accent-primary); }
+    .toc-rail a:focus-visible, .toc-toggle:focus-visible { outline: 2px solid var(--sys-accent-primary); outline-offset: 1px; }
+
+    @media (min-width: 1300px) {
+      nav.toc-rail {
+        position: fixed; top: 76px; width: 220px;
+        left: max(16px, calc(50% - var(--max-w) / 2 - 252px));
+      }
+      .toc-panel { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; }
+    }
+    @media (max-width: 1299px) {
+      nav.toc-rail { position: fixed; left: 16px; bottom: 16px; top: auto; }
+      .toc-toggle {
+        display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
+        font: 600 13px system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer;
+        color: var(--sys-text-primary); background: var(--sys-surface-canvas);
+        border: 1px solid var(--sys-border-strong); box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        opacity: 0; pointer-events: none; transition: opacity .2s;
+      }
+      .toc-toggle svg { width: 15px; height: 15px; }
+      .toc-rail.is-scrolled .toc-toggle, .toc-rail.is-open .toc-toggle { opacity: 1; pointer-events: auto; }
+      .toc-panel {
+        display: none; position: absolute; left: 0; bottom: calc(100% + 8px);
+        width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 520px); overflow-y: auto;
+        padding: 12px 6px; border-radius: 12px; background: var(--sys-surface-canvas);
+        border: 1px solid var(--sys-border-default); box-shadow: 0 10px 32px rgba(0,0,0,0.18);
+      }
+      .toc-rail.is-open .toc-panel { display: block; }
+    }
+    @media print { .toc-rail { display: none; } }

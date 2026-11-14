@@ -83,6 +83,41 @@ papers/
    `papers/<id>/index.html`, refreshes the listing, and updates `sitemap.xml`
    and `llms.txt`. Commit the generated files along with the sources.
 
+## Interactive figures (optional)
+
+A report can replace some static figures with small interactive ones, as
+`ciodi` does. The pattern stays static-site friendly:
+
+- **Data** is exported offline to `figs/<id>/*.json` by a script in `scripts/`
+  (for example `scripts/export_ciodi.py`). The same script renders the static
+  PNGs, so the fallback image and the interactive version come from one source.
+  The script also checks the extracted numbers against the paper's text; keep
+  its audit output out of the published tree.
+- **Markup** goes straight into `<id>.md` as raw HTML: a
+  `<figure class="ifig fig-…" data-src="/papers/figs/<id>/….json">` holding a
+  `.ifig-fallback` image (or, for a step-through diagram, a plain `<ol>`) and a
+  `<figcaption>`. Without JavaScript, when printing, or if the JSON fails to
+  load, the reader sees the fallback.
+- **Code**: `js/figs/figkit.js` is shared (fetch once, build on first view,
+  redraw on width change, axes, tabs, marker shapes); each report adds its own
+  file, such as `js/figs/ciodi.js`. List both in the report's `scripts` field
+  in `papers.json`; `build.py` adds them with `defer`.
+- **Style**: `report.css` has the `.ifig` rules. Colours come from theme
+  variables, so both themes work. Respect `prefers-reduced-motion`, give every
+  control a keyboard path, and only animate while the figure is on screen.
+
+To open the report with an interactive figure instead of the static teaser,
+put the figure's HTML in `papers/<id>.teaser.html` (see `ciodi.teaser.html`).
+The `teaser` image in `papers.json` is still used for the listing thumbnail,
+the homepage hover card and `og:image`.
+
+The `##` headings form a contents rail: fixed in the left margin on screens
+1300 px and wider, a floating "Contents" button on narrower ones. The section
+being read is highlighted.
+
+`sourceNote` in `papers.json` overrides the closing source note, which by
+default says the figures are reproduced from the paper.
+
 ## Local preview
 
 ```

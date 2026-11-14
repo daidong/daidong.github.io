@@ -45,20 +45,89 @@
       { "label": "Code", "href": "https://github.com/DIR-LAB/ZOCheck" }
     ],
     "teaser": "figs/zocheck/architecture.png",
+    "scripts": ["/papers/js/figs/figkit.js", "/papers/js/figs/zocheck.js"],
+    "sourceNote": "This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper. The interactive figures redraw the paper's result figures from values read out of its vector figures (see \"About the numbers\"); the static images are reproduced from the paper. For the full method and evaluation, read the original.",
     "teaserCaption": "Top: naive zeroth-order checkpointing pauses GPU training to write a full checkpoint and recovers it from disk. Bottom: ZOCheck's GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log.",
     "tldr": [
       "A zeroth-order (forward-only) training step is fully determined by a random seed and one scalar, so its log entry is a few tens of bytes regardless of model size. But log-only recovery must replay every step from the start, and shortcut replay that skips MeZO's in-place perturbation sequence drifts from the executed floating-point trajectory.",
       "ZOCheck keeps the unmodified training loop on the GPU and runs a CPU shadow process that replays the log — regenerating perturbations from seeds and doing only element-wise arithmetic, no forward passes — to maintain a near-current replica in host memory. The shadow snapshots the replica at clean step boundaries and persists snapshots asynchronously, so no model-sized copy ever touches the GPU critical path. A cost model picks the snapshot interval from measured GPU, replay, snapshot, and persistence times.",
-      "Across Qwen3, Llama3, and OPT models, ZOCheck cuts checkpoint overhead by up to 219.7× (0.48 s of logging over a whole run), recovers 1.55× faster on average than asynchronous full-state checkpointing at its most aggressive interval and 586× faster than log-only replay, and reduces end-to-end wasted time by 14.0–21.3× on Qwen3-8B. Recovered ZO-SGD runs match uninterrupted training bitwise after one and after three failures. The design depends on the CPU keeping pace: BF16/FP16, small batches, short sequences, or ZO-Adam can push it into a lag regime where recovery slows sharply."
+      "Across Qwen3, Llama3, and OPT models, ZOCheck cuts checkpoint overhead by up to 219.7× (0.48 s of logging over a whole run), recovers 1.55× faster on average after a software failure than asynchronous full-state checkpointing at its most aggressive interval and 586× faster than log-only replay, and reduces end-to-end wasted time by 14.0–21.3× on Qwen3-8B. Recovered ZO-SGD runs match uninterrupted training bitwise after one and after three failures. The design depends on the CPU keeping pace: BF16/FP16, small batches, short sequences, or ZO-Adam can push it into a lag regime where recovery slows sharply."
     ],
     "highlights": [
       { "value": "219.7×", "label": "lower checkpoint overhead than asynchronous full-state checkpointing" },
       { "value": "21.3×", "label": "less end-to-end wasted time on Qwen3-8B across MTBFs of 3–15 h" },
-      { "value": "1.55×", "label": "faster recovery than async checkpointing every 7 steps; 586× vs. log-only" },
+      { "value": "1.55×", "label": "faster recovery after a software failure than async checkpointing every 7 steps; 586× vs. log-only" },
       { "value": "0", "label": "parameter difference after recovery — bitwise identical to the uninterrupted run" }
     ],
     "abstract": "Zeroth-order (ZO) optimization is an attractive option for memory-efficient LLM fine-tuning, but its fault tolerance remains underexplored. Unlike first-order training, ZO progress can be represented by lightweight seed-and-scalar step logs, yet naive log-only recovery still incurs replay cost that grows with training progress, and shortcut replay does not preserve the executed floating-point trajectory. We present ZOCheck, a fault-tolerant ZO training system that exploits this replayable structure through a CPU shadow process that continuously replays logged updates, materializes consistent recovery images off the GPU critical path, and persists them asynchronously. ZOCheck therefore combines non-blocking checkpointing during training with fast recovery from a near-current state. We also develop a cost model for choosing the snapshot policy under realistic failure rates. Experiments show that ZOCheck reduces checkpoint overhead by up to 219.7× and recovery latency by 1.55× on average compared with asynchronous full-state checkpointing, translating into up to 21.3× lower end-to-end wasted time across the evaluated failure rates, while preserving exact recovery behavior.",
     "bibtex": "@inproceedings{sun2026zocheck,\n  author    = {Minqiu Sun and Xin Huang and Luanzheng Guo and Nathan R.\n               Tallent and Kento Sato and Dong Dai},\n  title     = {{ZOCheck:} {CPU}-Shadow Checkpointing for Zeroth-Order {LLM}\n               Fine-Tuning},\n  booktitle = {Proceedings of the International Conference for High\n               Performance Computing, Networking, Storage and Analysis, {SC}\n               2026, Chicago, IL, USA, November 15-20, 2026},\n  publisher = {{ACM}},\n  year      = {2026},\n  note      = {To appear}\n}"
+  },
+  {
+    "id": "ciodi",
+    "short": "CIODI-Bench",
+    "title": "Understanding Reliability Bottlenecks in LLM Agents for HPC I/O Telemetry Analysis",
+    "venue": "SC '26",
+    "venueFull": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026",
+    "year": 2026,
+    "date": "2026-11-15",
+    "tagline": "We gave LLM agents 49 real I/O questions about the Polaris supercomputer, three tries each. What makes them reliable depends on the question: curated context for extraction, a reviewer for checkable analysis, and still an expert for the hard, open-ended ones.",
+    "definition": "CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne's Polaris supercomputer (scheduler records, machine-status logs and Darshan I/O profiles in one PostgreSQL database), used in an SC '26 measurement study of tool-using LLM agents which finds that the main reliability bottleneck shifts with task structure: curated schema context lifts extraction accuracy from 73.0% to 93.5%, a process-aware reviewer adds 13.2 points on categorical analysis tasks but not on open-ended insight tasks, and on hard tasks no configuration or newer model gets past about 36%, while one targeted expert clarification per task lifts the Direct agent to 80.7%.",
+    "keywords": [
+      "LLM agents",
+      "tool-using agents",
+      "HPC I/O",
+      "telemetry analysis",
+      "Darshan",
+      "Polaris",
+      "benchmark",
+      "CIODI-Bench",
+      "agent reliability",
+      "agent orchestration",
+      "text-to-SQL",
+      "data analysis agents",
+      "DS-STAR",
+      "expert in the loop",
+      "GPT-5"
+    ],
+    "authors": [
+      { "name": "Chris Egersdoerfer", "affil": [1], "mark": "*" },
+      { "name": "Orcun Yildiz", "affil": [2] },
+      { "name": "Kevin Harms", "affil": [2] },
+      { "name": "Robert Latham", "affil": [2] },
+      { "name": "Robert Ross", "affil": [2] },
+      { "name": "Dong Dai", "affil": [1], "corresponding": true }
+    ],
+    "affiliations": [
+      "University of Delaware",
+      "Argonne National Laboratory"
+    ],
+    "authorNote": "* Ph.D. student mentored",
+    "links": [
+      { "label": "PDF", "href": "/files/SC26_COIDI.pdf", "primary": true },
+      { "label": "Artifact & code (Trovi)", "href": "https://trovi.chameleoncloud.org/dashboard/artifacts/5adfe437-b7df-4866-b21d-030fbe9568f8" },
+      { "label": "Artifact DOI", "href": "https://doi.org/10.5281/zenodo.21828641" },
+      { "label": "Benchmark database", "href": "https://doi.org/10.5281/zenodo.21479108" }
+    ],
+    "teaser": "figs/ciodi/overview.png",
+    "teaserCaption": "How CIODI-Bench works. Experts' questions become tasks with a prompt and a required CSV format; the agent answers them with a read-only SQL tool over Polaris scheduler and Darshan data, a Python sandbox and a submit tool; each task is run three times and graded against a reference CSV, reported as average-of-3 and best-of-3.",
+    "tldr": [
+      "CIODI-Bench poses 49 expert-curated questions over production Polaris telemetry (scheduler records, machine-status logs, Darshan I/O profiles), ranging from table extraction to open-ended explanation to questions the data cannot answer. Every agent configuration solves each task three times with the same tools and grader.",
+      "The main limit depends on the task. On extraction, curated schema context matters most: 93.5% vs. 73.0% when the agent discovers the schema itself. On analysis tasks whose answer is one of a few labels, a reviewer that sees the full trace adds 13.2 points; on open-ended insight tasks the same reviewer helps nothing and plain Direct is best at 45.7%.",
+      "Hard tasks stay low for every configuration and for newer models; the limit is choosing the right analysis, not executing it. One targeted expert clarification per task lifts the Direct agent to 80.7% on them. Heavier orchestration is not free: process-aware review costs 2.3× Direct's output tokens, DS-STAR 5.4–8.1×."
+    ],
+    "highlights": [
+      { "value": "49", "label": "expert-curated tasks over 2+ years of Polaris telemetry" },
+      { "value": "73.0 → 93.5%", "label": "extraction score with curated schema context" },
+      { "value": "+13.2 pts", "label": "from a process-aware reviewer on analysis tasks" },
+      { "value": "80.7%", "label": "on hard tasks after one expert clarification each" }
+    ],
+    "abstract": "High-performance computing (HPC) facilities collect extensive I/O telemetry, but turning that data into operator-relevant insight remains a manual, expert-driven process. Tool-using LLM agents offer a promising interface for automating this workflow, yet it remains unclear how reliable they are on realistic telemetry-analysis tasks and which design choices materially improve that reliability. To answer this question, we conduct a controlled measurement study using CIODI-Bench, a set of 49 expert-curated tasks built from more than two years of public production telemetry from the Polaris supercomputer. We use CIODI-Bench as an evaluation basis, enabling controlled comparisons of tool-using agents for HPC I/O telemetry analysis. Our central finding is that the dominant reliability bottleneck shifts with task structure: on constrained extraction tasks, curated semantic grounding raises average-of-3 performance from 73.0% to 93.5% (a 20.5-point gain); on data-analysis tasks, additional process-aware review steps improve the average-of-3 performance by 13.2 points over the corresponding baseline, whereas on insight-generation tasks the same added LLM agent orchestration does not improve performance. However, the more elaborate orchestration increases output cost by almost 3×. These results clarify the reliability limits of current agentic approaches in this domain and provide practical guidance for building more trustworthy telemetry-analysis agents.",
+    "scripts": [
+      "/papers/js/figs/figkit.js",
+      "/papers/js/figs/ciodi.js"
+    ],
+    "sourceNote": "This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper. The interactive figures redraw the paper's result figures from values read out of its vector figures (see \"About the numbers\"); the static images are rendered from the same files. For the full method and evaluation, read the original.",
+    "bibtex": "@inproceedings{egersdoerfer2026reliability,\n  author    = {Chris Egersdoerfer and Orcun Yildiz and Kevin Harms and\n               Robert Latham and Robert B. Ross and Dong Dai},\n  title     = {Understanding Reliability Bottlenecks in {LLM} Agents for\n               {HPC} {I/O} Telemetry Analysis},\n  booktitle = {Proceedings of the International Conference for High\n               Performance Computing, Networking, Storage and Analysis, {SC}\n               2026, Chicago, IL, USA, November 15-20, 2026},\n  publisher = {{ACM}},\n  year      = {2026},\n  note      = {To appear}\n}"
   },
   {
     "id": "layercheck",

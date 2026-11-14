@@ -58,7 +58,10 @@ Replay has two stages that can be pipelined: a *producer* that generates the per
 
 The remaining knob is how to split *P* CPU threads between the two stages. Replay time is set by the slower stage, so ZOCheck profiles a range of splits at startup and picks the minimum with a linear scan.
 
-![Figure 3. Profiling the producer/consumer thread split on Qwen3-8B. Each point is the measured CPU replay time for one allocation of consumer threads; the star marks the selected split of 68 generator and 59 consumer threads, at 6.586 s per step. The dashed line is the GPU step time of 8.650 s.](figs/zocheck/thread-split.png)
+<figure class="ifig fig-threads" data-src="/papers/figs/zocheck/results.json" aria-label="CPU replay time for each producer/consumer thread split on Qwen3-8B">
+<div class="ifig-fallback"><img src="/papers/figs/zocheck/thread-split.png" alt="Line chart of CPU replay time per step against the number of consumer threads on Qwen3-8B, with the GPU step time as a dashed line."></div>
+<figcaption>Figure 3. Profiling the producer/consumer thread split on Qwen3-8B. Each point is the measured CPU replay time for one allocation of consumer threads; the marked point is the selected split of 68 generator and 59 consumer threads, at 6.586 s per step. The dashed line is the GPU step time of 8.650 s.</figcaption>
+</figure>
 
 The scan on Qwen3-8B shows a broad flat minimum below the GPU budget, so the choice is not brittle to a single integer. Across the models in the main evaluation, replay stays under the GPU step time:
 
@@ -96,19 +99,25 @@ The baselines are the two designs from the overhead analysis. *MeZO (log only)* 
 
 ![Figure 4. Recovery time after a single injected failure, on a log scale. "From CPU" is software recovery from the near-current shadow; "From Disk" is recovery from the latest durable snapshot. Synchronous and asynchronous anchors at the same K have identical recovery time, since the write strategy does not change the recovery point.](figs/zocheck/recovery-time.png)
 
-ZOCheck recovers fastest on every model and in both failure modes. Averaged across them, it is 1.55× faster than asynchronous anchoring at the most aggressive interval tested (*K* = 7), and 586× faster than log-only replay. The comparison against *K* = 7 is the harsh one: that baseline checkpoints every seven steps to keep its recovery point fresh, and pays for it during training, which is the next result.
+After a software failure, when the CPU shadow is still alive, ZOCheck recovers fastest on every model. Averaged over the six models it is 1.55× faster than asynchronous anchoring at the most aggressive interval tested (*K* = 7), and 586× faster than log-only replay. After a host failure, ZOCheck has to start from its latest durable snapshot, and there it is about as fast as an anchor written every seven steps but not faster: 5–15% slower on every model in the figure. The *K* = 7 baseline buys that fresh recovery point by checkpointing every seven steps, and pays for it during training, which is the next result.
 
 ## What it costs during training
 
-![Figure 5. Cumulative checkpoint overhead over a failure-free run, on a log scale. Anchors at K = 7 cost the most because each one stalls the GPU; asynchronous persistence reduces but does not remove the stall. ZOCheck's cost is the logging alone.](figs/zocheck/checkpoint-overhead.png)
+<figure class="ifig fig-tradeoff" data-src="/papers/figs/zocheck/results.json" aria-label="Checkpoint overhead against recovery time for each strategy, per model">
+<div class="ifig-fallback"><img src="/papers/figs/zocheck/tradeoff.png" alt="Two log-scale bar charts per model: recovery time after a failure, and cumulative checkpoint overhead during failure-free training, for log-only, synchronous and asynchronous anchors at K = 7, 300 and 1000, and ZOCheck."></div>
+<figcaption>Figure 5. The two costs every checkpointing scheme trades, together: checkpoint overhead over a failure-free run (x) and recovery time after one injected failure (y), both on log scales. The anchor baselines move along a curve as K changes; ZOCheck sits in the corner that no anchor interval reaches. This combines the paper's two panels of Figure 4 (recovery time and cumulative checkpoint overhead); pick a model with the tabs.</figcaption>
+</figure>
 
-Over a failure-free run, ZOCheck adds 0.48 s of cumulative logging overhead in total. Every anchor baseline is visibly above it, because each full checkpoint blocks the GPU for at least the device-to-host copy. Against asynchronous anchoring at its cheapest setting (*K* = 1000), ZOCheck reduces checkpoint overhead by up to 219.7×.
+Over a failure-free run, ZOCheck adds 0.48 s of cumulative logging overhead in total. Every anchor baseline is visibly above it, because each full checkpoint blocks the GPU for at least the device-to-host copy. Against asynchronous anchoring at its cheapest setting (*K* = 1000), the paper reports that ZOCheck reduces checkpoint overhead by up to 219.7×. (Read from the paper's figure, the largest ratio is about 165×, on Qwen3-8B; see the note at the end.)
 
 That pairing is the paper's central point. The anchor baselines trade the two quantities against each other: fresh recovery points cost training time, and cheap training costs replay after a failure. ZOCheck sits at the fast-recovery end of one axis and the low-overhead end of the other, because the work that produces a fresh recovery point happens on a processor that was otherwise idle.
 
 ## End to end
 
-![Figure 6. End-to-end wasted time on Qwen3-8B, with failures at a mean time between failures of 3, 9, and 15 hours. Each bar stacks checkpoint stalls, load time, and replay. The boxed numbers are ZOCheck's totals in minutes: from disk and from CPU memory.](figs/zocheck/e2e-waste.png)
+<figure class="ifig fig-e2e" data-src="/papers/figs/zocheck/results.json" aria-label="End-to-end wasted time on Qwen3-8B for each strategy, by mean time between failures">
+<div class="ifig-fallback"><img src="/papers/figs/zocheck/e2e-waste.png" alt="Grouped stacked bar chart of end-to-end wasted time on Qwen3-8B at MTBFs of 3, 9 and 15 hours for each checkpointing strategy."></div>
+<figcaption>Figure 6. End-to-end wasted time on Qwen3-8B, with failures at a mean time between failures (MTBF) of 3, 9, and 15 hours. Each bar stacks checkpoint stalls, checkpoint load time, and replay.</figcaption>
+</figure>
 
 Putting the two together on Qwen3-8B, across mean-time-between-failures values of 3 to 15 hours, ZOCheck reduces end-to-end wasted time by 14.0–21.3× relative to the lowest-waste asynchronous anchor baseline at each failure rate. After a host failure, where recovery has to start from disk, the reduction is still 6.5–10.0× over the same range. ZOCheck's own wasted time is under half a minute at every failure rate in the figure.
 
@@ -116,9 +125,9 @@ Putting the two together on Qwen3-8B, across mean-time-between-failures values o
 
 Speed would be beside the point if the resumed run were a different run. The paper checks this two ways.
 
-![Figure 7. Training loss over a 1,000-step window with three injected failures and recoveries at steps 200, 400, and 600, for ZO-SGD and for Sparse-MeZO, each against its uninterrupted run. Recovered and uninterrupted curves lie on top of each other; the inset zooms on steps 1000–1060.](figs/zocheck/loss-under-failures.png)
+![Figure 7. Training loss over a 1,000-step window with three injected failures and recoveries at steps 200, 400, and 600. For Sparse-MeZO, the recovered run (red) lies exactly on the uninterrupted one (green). For ZO-SGD, the figure draws the three-failure run (orange); the legend also lists the uninterrupted ZO-SGD run, but its line is not drawn in the published figure, so the bitwise check below is the evidence for ZO-SGD. The inset zooms on steps 1000–1060.](figs/zocheck/loss-under-failures.png)
 
-The loss curves for the three-failure runs coincide with their uninterrupted counterparts through every recovery boundary. But overlapping loss curves are necessary, not sufficient: two nearby trajectories can look identical on a loss plot. So the paper hashes the full parameter tensor after every step and compares recovered runs against uninterrupted references. For ZO-SGD, both the single-failure and the triple-failure run match the reference bitwise over the entire run. The maximum element-wise parameter difference is exactly zero, and so is the loss difference. This is the payoff of replaying the in-place sequence faithfully: the recovered state is the same floating-point state, not a close one.
+For Sparse-MeZO, the three-failure curve coincides with the uninterrupted one through every recovery boundary. But overlapping loss curves are necessary, not sufficient: two nearby trajectories can look identical on a loss plot. So the paper hashes the full parameter tensor after every step and compares recovered runs against uninterrupted references. For ZO-SGD, both the single-failure and the triple-failure run match the reference bitwise over the entire run. The maximum element-wise parameter difference is exactly zero, and so is the loss difference. This is the payoff of replaying the in-place sequence faithfully: the recovered state is the same floating-point state, not a close one.
 
 The same experiment on Sparse-MeZO, a variant that perturbs and updates only a magnitude-selected subset of parameters each step, also recovers onto its uninterrupted trajectory. The architecture applies to any ZO optimizer whose step is determined by a seed, a scalar, and the current optimizer state, and the paper evaluates it on ZO-SGD, ZO-Adam, and Sparse-MeZO.
 
@@ -174,3 +183,16 @@ The evaluation is single-node and feasibility-focused, and the authors list what
 The reusable idea is that fault tolerance should follow the optimizer's execution semantics rather than a generic notion of "training state." First-order checkpointing systems have spent years making a model-sized copy cheaper because, for first-order training, there is nothing smaller to save. Zeroth-order training breaks that assumption: a step is a seed and a scalar, and the model-sized work of turning that into a recovery image can be done by a different processor at its own pace.
 
 Two details separate this from a trick. Replay must reproduce the executed floating-point path, not the idealized update, or the recovered run is a different run. And the CPU must actually keep up, which is a pacing condition the paper models, measures, and shows both sides of. Within that condition, ZOCheck turns checkpointing for ZO fine-tuning from a trade-off between overhead and recovery into something close to free on both counts, with a recovered state that is bit-for-bit the one training would have reached.
+
+## About the numbers and figures on this page
+
+The interactive figures redraw the paper's own result figures. The camera-ready source does not ship the measurements behind them, so `papers/scripts/export_zocheck.py` reads every bar, marker and line out of the paper's vector (PDF) figures and converts it to seconds or minutes using the axis ticks. The same script renders the static images shown without JavaScript and checks the extracted values against the paper's text. The end-to-end reductions (14.0–21.3× after a software failure, 6.5–10.0× after a host failure), the 0.48 s of logging overhead, and the thread-scan values (59 consumer threads, 6.586 s against 8.650 s) all match.
+
+Three statements do not match the figures as published:
+
+- **Recovery ratios cover software failures only.** The paper says the 1.55× (against asynchronous anchors at *K* = 7) and 586× (against log-only) averages hold "across the evaluated models and failure modes." Both numbers are reproduced by the software-failure bars alone (1.55× and 586×). Including host failures gives about 1.23× and 461×, because recovery from disk is slightly slower than the *K* = 7 anchor on every model.
+- **219.7× is larger than the figure shows.** ZOCheck's overhead bar is 0.48 s on every model, and the largest asynchronous *K* = 1000 bar is 79.1 s (Qwen3-8B), a ratio of about 165×. A 219.7× ratio would need about 0.36 s of overhead.
+- **One loss curve is missing.** The loss figure's legend lists the uninterrupted ZO-SGD run, but the PDF draws no line for it, so the figure itself cannot show the ZO-SGD overlap the text describes. The hash-based check is what establishes exactness for ZO-SGD.
+
+None of these changes the direction of a result. They change how strongly two of the headline numbers should be quoted.
+

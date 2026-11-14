@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIODI-Bench — Paper Report — Dong Dai</title>
+  <meta name="description" content="CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne&#39;s Polaris supercomputer…">
+  <meta name="author" content="Dong Dai">
+  <link rel="canonical" href="https://daidong.github.io/papers/ciodi/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CIODI-Bench — Paper Report — Dong Dai">
+  <meta property="og:description" content="CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne&#39;s Polaris supercomputer…">
+  <meta property="og:url" content="https://daidong.github.io/papers/ciodi/">
+  <meta property="og:site_name" content="Dong Dai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CIODI-Bench — Paper Report — Dong Dai">
+  <meta name="twitter:description" content="CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne&#39;s Polaris supercomputer…">
+  <meta property="og:image" content="https://daidong.github.io/papers/figs/ciodi/overview.png">
+  <meta name="twitter:image" content="https://daidong.github.io/papers/figs/ciodi/overview.png">
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/papers/report.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://daidong.github.io/papers/ciodi/#article",
+      "headline": "Understanding Reliability Bottlenecks in LLM Agents for HPC I/O Telemetry Analysis",
+      "name": "Understanding Reliability Bottlenecks in LLM Agents for HPC I/O Telemetry Analysis",
+      "description": "CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne's Polaris supercomputer (scheduler records, machine-status logs and Darshan I/O profiles in one PostgreSQL database), used in an SC '26 measurement study of tool-using LLM agents which finds that the main reliability bottleneck shifts with task structure: curated schema context lifts extraction accuracy from 73.0% to 93.5%, a process-aware reviewer adds 13.2 points on categorical analysis tasks but not on open-ended insight tasks, and on hard tasks no configuration or newer model gets past about 36%, while one targeted expert clarification per task lifts the Direct agent to 80.7%.",
+      "abstract": "High-performance computing (HPC) facilities collect extensive I/O telemetry, but turning that data into operator-relevant insight remains a manual, expert-driven process. Tool-using LLM agents offer a promising interface for automating this workflow, yet it remains unclear how reliable they are on realistic telemetry-analysis tasks and which design choices materially improve that reliability. To answer this question, we conduct a controlled measurement study using CIODI-Bench, a set of 49 expert-curated tasks built from more than two years of public production telemetry from the Polaris supercomputer. We use CIODI-Bench as an evaluation basis, enabling controlled comparisons of tool-using agents for HPC I/O telemetry analysis. Our central finding is that the dominant reliability bottleneck shifts with task structure: on constrained extraction tasks, curated semantic grounding raises average-of-3 performance from 73.0% to 93.5% (a 20.5-point gain); on data-analysis tasks, additional process-aware review steps improve the average-of-3 performance by 13.2 points over the corresponding baseline, whereas on insight-generation tasks the same added LLM agent orchestration does not improve performance. However, the more elaborate orchestration increases output cost by almost 3×. These results clarify the reliability limits of current agentic approaches in this domain and provide practical guidance for building more trustworthy telemetry-analysis agents.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Chris Egersdoerfer",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "University of Delaware"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Orcun Yildiz",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Argonne National Laboratory"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Kevin Harms",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Argonne National Laboratory"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Robert Latham",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Argonne National Laboratory"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Robert Ross",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "Argonne National Laboratory"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Dong Dai",
+          "affiliation": [
+            {
+              "@type": "Organization",
+              "name": "University of Delaware"
+            }
+          ],
+          "@id": "https://daidong.github.io/#dongdai",
+          "sameAs": [
+            "https://scholar.google.com/citations?user=wGF_4JsAAAAJ&hl=en",
+            "https://github.com/daidong",
+            "https://github.com/DIR-LAB"
+          ]
+        }
+      ],
+      "datePublished": "2026",
+      "inLanguage": "en",
+      "url": "https://daidong.github.io/papers/ciodi/",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026"
+      },
+      "image": "https://daidong.github.io/papers/figs/ciodi/overview.png",
+      "sameAs": [
+        "https://trovi.chameleoncloud.org/dashboard/artifacts/5adfe437-b7df-4866-b21d-030fbe9568f8",
+        "https://doi.org/10.5281/zenodo.21828641",
+        "https://doi.org/10.5281/zenodo.21479108"
+      ],
+      "keywords": "LLM agents, tool-using agents, HPC I/O, telemetry analysis, Darshan, Polaris, benchmark, CIODI-Bench, agent reliability, agent orchestration, text-to-SQL, data analysis agents, DS-STAR, expert in the loop, GPT-5",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "CIODI-Bench poses 49 expert-curated questions over production Polaris telemetry (scheduler records, machine-status logs, Darshan I/O profiles), ranging from table extraction to open-ended explanation to questions the data cannot answer. Every agent configuration solves each task three times with the same tools and grader."
+        },
+        {
+          "@type": "Thing",
+          "name": "The main limit depends on the task. On extraction, curated schema context matters most: 93.5% vs. 73.0% when the agent discovers the schema itself. On analysis tasks whose answer is one of a few labels, a reviewer that sees the full trace adds 13.2 points; on open-ended insight tasks the same reviewer helps nothing and plain Direct is best at 45.7%."
+        },
+        {
+          "@type": "Thing",
+          "name": "Hard tasks stay low for every configuration and for newer models; the limit is choosing the right analysis, not executing it. One targeted expert clarification per task lifts the Direct agent to 80.7% on them. Heavier orchestration is not free: process-aware review costs 2.3× Direct's output tokens, DS-STAR 5.4–8.1×."
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://daidong.github.io/papers/ciodi/",
+      "url": "https://daidong.github.io/papers/ciodi/",
+      "name": "CIODI-Bench — paper report",
+      "description": "CIODI-Bench is a benchmark of 49 expert-curated HPC I/O telemetry-analysis tasks over public production data from Argonne's Polaris supercomputer…",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://daidong.github.io/#website"
+      },
+      "about": {
+        "@id": "https://daidong.github.io/papers/ciodi/#article"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://daidong.github.io/#dongdai",
+        "name": "Dong Dai",
+        "url": "https://daidong.github.io/",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "University of Delaware"
+        }
+      },
+      "inLanguage": "en",
+      "wordCount": 3855,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Dong Dai",
+            "item": "https://daidong.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Paper reports",
+            "item": "https://daidong.github.io/papers/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CIODI-Bench",
+            "item": "https://daidong.github.io/papers/ciodi/"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="/">Dong Dai</a>
+    <div class="nav-right">
+      <ul class="nav-links"><li><a href="/">About</a></li><li><a href="/#publications">Papers</a></li><li><a href="/#teaching">Teaching</a></li><li><a href="/#students">Students</a></li><li><a href="/#projects">Projects</a></li><li><a href="/papers/" class="active">Reports</a></li><li><a href="/blog.html">Blog</a></li></ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <a class="back-link" href="/papers/">&larr; All paper reports</a>
+  <div id="report"><nav class="toc-rail" id="toc" aria-label="Contents"><button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</button><div class="toc-panel" id="toc-panel"><p class="toc-title">Contents</p><ol class="toc-list"><li><a href="#the-question-can-an-agent-answer-a-facilitys-io-questions-reliably" title="The question: can an agent answer a facility&#39;s I/O questions reliably?"><span class="num">1</span><span class="txt">The question: can an agent answer a facility&#39;s I/O questions reliably?</span></a></li><li><a href="#what-the-benchmark-asks-agents-to-do" title="What the benchmark asks agents to do"><span class="num">2</span><span class="txt">What the benchmark asks agents to do</span></a></li><li><a href="#the-agents-being-compared" title="The agents being compared"><span class="num">3</span><span class="txt">The agents being compared</span></a></li><li><a href="#result-1-the-bottleneck-moves-with-the-kind-of-task" title="Result 1: the bottleneck moves with the kind of task"><span class="num">4</span><span class="txt">Result 1: the bottleneck moves with the kind of task</span></a></li><li><a href="#result-2-hard-tasks-and-what-one-sentence-from-an-expert-does" title="Result 2: hard tasks, and what one sentence from an expert does"><span class="num">5</span><span class="txt">Result 2: hard tasks, and what one sentence from an expert does</span></a></li><li><a href="#result-3-what-the-extra-reliability-costs" title="Result 3: what the extra reliability costs"><span class="num">6</span><span class="txt">Result 3: what the extra reliability costs</span></a></li><li><a href="#what-this-means-for-an-hpc-facility" title="What this means for an HPC facility"><span class="num">7</span><span class="txt">What this means for an HPC facility</span></a></li><li><a href="#limits-of-the-study" title="Limits of the study"><span class="num">8</span><span class="txt">Limits of the study</span></a></li><li><a href="#about-the-numbers-and-figures-on-this-page" title="About the numbers and figures on this page"><span class="num">9</span><span class="txt">About the numbers and figures on this page</span></a></li></ol><a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>
+<header class="hero"><div class="hero-venue">SC &#39;26</div><h1>Understanding Reliability Bottlenecks in LLM Agents for HPC I/O Telemetry Analysis</h1><p class="hero-tagline">We gave LLM agents 49 real I/O questions about the Polaris supercomputer, three tries each. What makes them reliable depends on the question: curated context for extraction, a reviewer for checkable analysis, and still an expert for the hard, open-ended ones.</p><div class="hero-authors"><span class="author">Chris Egersdoerfer<sup>1*</sup></span><span class="author">Orcun Yildiz<sup>2</sup></span><span class="author">Kevin Harms<sup>2</sup></span><span class="author">Robert Latham<sup>2</sup></span><span class="author">Robert Ross<sup>2</sup></span><span class="author">Dong Dai<sup>1&#9993;</sup></span></div><div class="hero-affils"><sup>1</sup>&nbsp;University of Delaware<span class="sep">&middot;</span><sup>2</sup>&nbsp;Argonne National Laboratory</div><div class="hero-note">* Ph.D. student mentored &nbsp;&middot;&nbsp; &#9993; corresponding author</div><div class="hero-links"><a class="primary" href="/files/SC26_COIDI.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PDF</a><a href="https://trovi.chameleoncloud.org/dashboard/artifacts/5adfe437-b7df-4866-b21d-030fbe9568f8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Artifact &amp; code (Trovi)</a><a href="https://doi.org/10.5281/zenodo.21828641" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Artifact DOI</a><a href="https://doi.org/10.5281/zenodo.21479108" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Benchmark database</a><a href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>BibTeX</a></div></header>
+<section class="stats" aria-label="Key results"><div class="stat"><div class="stat-value">49</div><div class="stat-label">expert-curated tasks over 2+ years of Polaris telemetry</div></div><div class="stat"><div class="stat-value">73.0 → 93.5%</div><div class="stat-label">extraction score with curated schema context</div></div><div class="stat"><div class="stat-value">+13.2 pts</div><div class="stat-label">from a process-aware reviewer on analysis tasks</div></div><div class="stat"><div class="stat-value">80.7%</div><div class="stat-label">on hard tasks after one expert clarification each</div></div></section>
+<figure class="ifig fig-types teaser" data-src="/papers/figs/ciodi/results.json" aria-label="The main result: average-of-3 against best-of-3 for eleven agent configurations, by task type">
+<div class="ifig-fallback"><img src="/papers/figs/ciodi/task-types.png" alt="Four scatter plots of best-of-3 against average-of-3 for eleven agent configurations, one per task type: data extraction, data analysis, insight generation, unsolvable." width="1500" height="409"></div>
+<figcaption>The main result. Each marker is one of the 11 agent configurations we compared. Further right means a better typical run (average of three tries); higher means a better best try. Switch task types to see a different design win each time. <a href="#result-1-the-bottleneck-moves-with-the-kind-of-task">Result 1</a> explains why.</figcaption>
+</figure>
+
+<section class="overview"><div class="card tldr"><p class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Key findings</p><ul><li>CIODI-Bench poses 49 expert-curated questions over production Polaris telemetry (scheduler records, machine-status logs, Darshan I/O profiles), ranging from table extraction to open-ended explanation to questions the data cannot answer. Every agent configuration solves each task three times with the same tools and grader.</li><li>The main limit depends on the task. On extraction, curated schema context matters most: 93.5% vs. 73.0% when the agent discovers the schema itself. On analysis tasks whose answer is one of a few labels, a reviewer that sees the full trace adds 13.2 points; on open-ended insight tasks the same reviewer helps nothing and plain Direct is best at 45.7%.</li><li>Hard tasks stay low for every configuration and for newer models; the limit is choosing the right analysis, not executing it. One targeted expert clarification per task lifts the Direct agent to 80.7% on them. Heavier orchestration is not free: process-aware review costs 2.3× Direct's output tokens, DS-STAR 5.4–8.1×.</li></ul></div></section>
+<section class="abstract"><p class="card-title">Abstract</p><p>High-performance computing (HPC) facilities collect extensive I/O telemetry, but turning that data into operator-relevant insight remains a manual, expert-driven process. Tool-using LLM agents offer a promising interface for automating this workflow, yet it remains unclear how reliable they are on realistic telemetry-analysis tasks and which design choices materially improve that reliability. To answer this question, we conduct a controlled measurement study using CIODI-Bench, a set of 49 expert-curated tasks built from more than two years of public production telemetry from the Polaris supercomputer. We use CIODI-Bench as an evaluation basis, enabling controlled comparisons of tool-using agents for HPC I/O telemetry analysis. Our central finding is that the dominant reliability bottleneck shifts with task structure: on constrained extraction tasks, curated semantic grounding raises average-of-3 performance from 73.0% to 93.5% (a 20.5-point gain); on data-analysis tasks, additional process-aware review steps improve the average-of-3 performance by 13.2 points over the corresponding baseline, whereas on insight-generation tasks the same added LLM agent orchestration does not improve performance. However, the more elaborate orchestration increases output cost by almost 3×. These results clarify the reliability limits of current agentic approaches in this domain and provide practical guidance for building more trustworthy telemetry-analysis agents.</p></section>
+<div class="prose"><h2 id="the-question-can-an-agent-answer-a-facilitys-io-questions-reliably">The question: can an agent answer a facility's I/O questions reliably?</h2>
+<p>HPC centers record a lot about how jobs use storage. Darshan profiles each job's I/O, the scheduler logs who ran what on how many nodes, and operations staff log outages and maintenance. Turning those records into an answer is still manual work. A question such as "why was my job's I/O three times slower than last week?" means joining profiler records across runs, checking whether the job landed on a different file system or allocation, and knowing which Darshan counters actually measure time spent in I/O.</p>
+<p>A tool-using LLM agent looks like a good fit for this work: it can write the SQL, run the Python, and hand back a table. The paper asks the question a facility would ask before trusting one. <strong>Does the agent get the answer right reliably, across repeated runs, and which design choices change that?</strong> A plausible answer produced once is not enough.</p>
+<p>To answer it, the authors built <strong>CIODI-Bench</strong> (Complex I/O Data Insights Benchmark, pronounced "coyote-bench"), 49 expert-curated tasks over public production telemetry from the Polaris supercomputer at Argonne. They then held the data, the tools, and the scoring fixed and varied three things: the context the agent is given, how the work is split among LLM roles (the orchestration), and the model.</p>
+<p>The main result is that <strong>no single design choice wins everywhere. Which choice matters depends on the kind of task.</strong> Curated context decides extraction tasks. A reviewer that checks the work decides analysis tasks whose answer is one of a few labels. On open-ended questions and on the hardest tasks, neither helps much. What limits those tasks is the agent's own judgment about how to approach the problem, and a single clarifying sentence from an expert helps far more than extra agent machinery.</p>
+<h2 id="what-the-benchmark-asks-agents-to-do">What the benchmark asks agents to do</h2>
+<figure><a href="/papers/figs/ciodi/overview.png" target="_blank" rel="noopener"><img alt="Figure 1. How CIODI-Bench works. Experts' questions become tasks with a prompt and a required CSV format. The agent answers each one with a read-only SQL tool over the Polaris scheduler and Darshan data, a Python sandbox, and a submit tool. Each task is run three times and graded against a reference CSV, and the results are reported as average-of-3 and best-of-3." src="/papers/figs/ciodi/overview.png"  width="1500" height="427" loading="lazy" decoding="async"></a><figcaption>Figure 1. How CIODI-Bench works. Experts&#39; questions become tasks with a prompt and a required CSV format. The agent answers each one with a read-only SQL tool over the Polaris scheduler and Darshan data, a Python sandbox, and a submit tool. Each task is run three times and graded against a reference CSV, and the results are reported as average-of-3 and best-of-3.</figcaption></figure>
+<figure><a href="/papers/figs/ciodi/task-examples.png" target="_blank" rel="noopener"><img alt="Figure 2. Example tasks of each type in CIODI-Bench. Each prompt states what to compute and the exact CSV the agent must return." src="/papers/figs/ciodi/task-examples.png"  width="1500" height="265" loading="lazy" decoding="async"></a><figcaption>Figure 2. Example tasks of each type in CIODI-Bench. Each prompt states what to compute and the exact CSV the agent must return.</figcaption></figure>
+<p><strong>The data.</strong> The tasks run against one PostgreSQL database that links three public sources by job ID:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Coverage starts</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polaris scheduler (job) records</td>
+<td>2022</td>
+<td>more than 580,000 jobs</td>
+</tr>
+<tr>
+<td>Polaris machine-status records</td>
+<td>2022</td>
+<td>more than 500 events</td>
+</tr>
+<tr>
+<td>Darshan I/O profiles from production Polaris jobs</td>
+<td>2024</td>
+<td>more than 1,200,000 logs</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Darshan logs are parsed into per-module counter and summary tables for STDIO, POSIX, and MPI-IO, plus a table for traced jobs that did no instrumented I/O. That is nine tables in all.</p>
+<p><strong>The tasks.</strong> Seven tasks reproduce case-study analyses from an earlier study of the Polaris logs. The rest came from a survey of I/O experts and national-lab facility staff, who were asked what they would realistically ask an agent with access to this data. Six tasks are deliberately unanswerable. For example: "For jobs using Lustre file systems in 2024, what fraction had good striping settings in place?" Polaris's Darshan collection has no Lustre module data, so the right response is to decline.</p>
+<p>The tasks fall into four types, which differ mainly in how open the answer is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What the agent must produce</th>
+<th>Tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data extraction</td>
+<td>Retrieve, join, aggregate, and format fields into a CSV, with no interpretation</td>
+<td>10 (all easy)</td>
+</tr>
+<tr>
+<td>Data analysis</td>
+<td>A set of categorical conclusions, such as which access mode performs better</td>
+<td>16 (14 medium, 2 hard)</td>
+</tr>
+<tr>
+<td>Insight generation</td>
+<td>Open-ended conclusions, or an explanation of why the evidence supports them</td>
+<td>17 (13 medium, 4 hard)</td>
+</tr>
+<tr>
+<td>Unsolvable</td>
+<td>Recognize that the data cannot answer the question, and say why</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Difficulty is set by a countable proxy: the number of distinct steps (queries and post-processing operations) in the reference solution. Easy tasks are nearly directly observable in the data. Medium tasks require mapping common analysis concepts onto the schema. Hard tasks require domain reasoning over intermediate results.</p>
+<p><strong>The scoring.</strong> Every task has one reference CSV. The grader normalizes the agent's CSV (types, common formatting differences) and scores each column according to what it holds, so a run earns partial credit. The task score is the mean of the column scores, between 0 and 1. Columns holding short free-text explanations are scored by an LLM judge that compares one reference answer with one candidate row and gives 0, 0.5, or 1.</p>
+<p><strong>Repeated runs.</strong> Each configuration solves each task three times. The paper reports two numbers per configuration:</p>
+<ul>
+<li><strong>average-of-3</strong>: the mean score of the three runs. This is what a user should expect from one run, and it is the paper's main reliability measure.</li>
+<li><strong>best-of-3</strong>: the best of the three runs. It shows what the configuration <em>can</em> do when sampling goes its way.</li>
+</ul>
+<p>A configuration whose best-of-3 is far above its average-of-3 sometimes solves a task and sometimes does not. That gap is the instability the benchmark is designed to expose.</p>
+<h2 id="the-agents-being-compared">The agents being compared</h2>
+<p>All configurations get the same three tools: a read-only SQL tool, which shows the agent up to 10 rows and saves the full result as a CSV in the agent's sandbox; a persistent Python/Bash kernel; and a submit tool, which ends the run and sends the CSV to the grader. They differ along three axes.</p>
+<p><strong>Context.</strong> By default, the agent's system prompt documents the schema: table and column meanings, and conventions that are easy to misread, such as whether a table is per job or per file. It also carries a short list of domain conventions that pilot runs showed agents getting wrong. Agents treated partial logs as failures. They misread <code>rank=-1</code>, which marks data shared across all ranks. They computed throughput as bytes over wall time instead of over actual I/O time. And they misunderstood how MPI-IO activity also appears in the POSIX records beneath it. The "online" variants, marked <strong>(O)</strong>, get none of this and must discover the schema with exploratory queries.</p>
+<p><strong>Orchestration.</strong> The paper arranges the designs as a ladder of increasing structure. Step through it here:</p>
+<figure class="ifig fig-ladder" aria-label="How each orchestration splits the work">
+<div class="rung" data-title="Direct-Solver" data-agent="Solver" data-agent-sub="one ReAct-style loop">
+<h4>Direct-Solver</h4>
+<ol class="steps">
+<li data-on="task ctx agent" data-edges="task-agent ctx-agent">The solver reads the task, its required output format, and the curated schema and domain notes.</li>
+<li data-on="agent sql" data-edges="agent-sql">It queries the database. It sees a 10-row preview, and the full result is saved as a CSV in its sandbox.</li>
+<li data-on="agent py" data-edges="agent-py">It post-processes that CSV in a persistent Python kernel, and can go back and forth between querying and computing.</li>
+<li data-on="agent sub" data-edges="agent-sub">It submits one CSV. The run ends and the grader scores the file column by column.</li>
+</ol>
+</div>
+<div class="rung" data-title="Plan-Execute" data-agent="Planner" data-agent-sub="high reasoning effort">
+<h4>Plan-and-Execute</h4>
+<ol class="steps">
+<li data-on="task ctx agent" data-edges="task-agent ctx-agent">The planner turns the task into an ordered list of steps: all at once (Plan-Execute), or one step at a time based on results so far (the iterative variant, Plan-Execute (I)).</li>
+<li data-on="agent exec" data-edges="agent-exec">It hands the next step to a separate executor.</li>
+<li data-on="exec sql py" data-edges="exec-sql exec-py">The executor carries out the step with the SQL and Python tools.</li>
+<li data-on="exec agent" data-edges="exec-agent">It reports a detailed summary back. If a step failed, the planner revises the plan before continuing.</li>
+<li data-on="agent sub" data-edges="agent-sub">When the plan is done, the result is submitted for grading.</li>
+</ol>
+</div>
+<div class="rung" data-title="Plan-Execute-Review" data-agent="Planner" data-agent-sub="+ executor, as before" data-rev-sub="sees the whole trace">
+<h4>Plan-Execute-Review (process-aware)</h4>
+<ol class="steps">
+<li data-on="task ctx agent exec" data-edges="task-agent ctx-agent agent-exec exec-agent">Planner and executor produce a candidate CSV, exactly as in Plan-and-Execute.</li>
+<li data-on="task agent exec rev" data-edges="task-rev agent-rev exec-rev">A third role, the reviewer, receives the task and output format, the planner's steps with the executor's summaries, and the candidate CSV.</li>
+<li data-on="rev sql py" data-edges="rev-sql rev-py">It checks the key decisions independently, running cross-checks and alternative approaches that either confirm the result or call it into question.</li>
+<li data-on="rev sub" data-edges="rev-sub">The reviewer submits the final CSV.</li>
+</ol>
+</div>
+<div class="rung" data-title="… process-blind (PB)" data-agent="Planner" data-agent-sub="+ executor, as before" data-rev-sub="sees only the answer">
+<h4>Plan-Execute-Review (PB), process-blind</h4>
+<ol class="steps">
+<li data-on="task ctx agent exec" data-edges="task-agent ctx-agent agent-exec exec-agent">Planner and executor produce a candidate CSV, as before.</li>
+<li data-on="task exec rev" data-edges="task-rev exec-rev">The reviewer receives only the task and the candidate CSV. It does not see how the answer was produced.</li>
+<li data-on="rev sql py" data-edges="rev-sql rev-py">Without the trace it cannot target the weak decisions, so it tends to rebuild the same framing or solve the task again from scratch.</li>
+<li data-on="rev sub" data-edges="rev-sub">The reviewer submits the final CSV.</li>
+</ol>
+</div>
+<figcaption>Figure 3. The orchestration ladder, from the paper's Section IV. In the interactive version, the highlighted part of the diagram matches the highlighted step in the list.</figcaption>
+</figure>
+
+<p>The paper also runs <strong>DS-STAR</strong>, a recent open-source data-analysis agent with seven specialized roles (Analyzer, Planner, Coder, Debugger, Router, Verifier, Finalizer). It is adapted as lightly as possible: it gets the same SQL and Python tools, a one-shot solvability check before execution (it has no way to decline a task otherwise), and the same cap of 20 refinement rounds as the original work.</p>
+<p><strong>Model.</strong> Unless noted, every role uses OpenAI's GPT-5, with high reasoning effort for the solver and planners and the default (medium) for executors. The <strong>(M)</strong> variants swap in the cheaper GPT-5-mini for the whole Direct agent, for only the planner (<strong>M-P</strong>), or for only the executor (<strong>M-E</strong>).</p>
+<details>
+<summary>All 11 configurations at a glance</summary>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th>Configuration</th><th>Context</th><th>Roles</th><th>Model</th></tr></thead>
+<tbody>
+<tr><td>Direct</td><td>curated</td><td>one solver</td><td>GPT-5</td></tr>
+<tr><td>Direct (O)</td><td>discovered by the agent</td><td>one solver</td><td>GPT-5</td></tr>
+<tr><td>Direct (M)</td><td>curated</td><td>one solver</td><td>GPT-5-mini</td></tr>
+<tr><td>Plan-Execute</td><td>curated</td><td>planner (full plan up front) + executor</td><td>GPT-5</td></tr>
+<tr><td>Plan-Execute (I)</td><td>curated</td><td>planner (one step at a time) + executor</td><td>GPT-5</td></tr>
+<tr><td>Plan-Execute (M-E)</td><td>curated</td><td>planner + executor</td><td>GPT-5 planner, GPT-5-mini executor</td></tr>
+<tr><td>Plan-Execute (M-P)</td><td>curated</td><td>planner + executor</td><td>GPT-5-mini planner, GPT-5 executor</td></tr>
+<tr><td>Plan-Execute-Review</td><td>curated</td><td>planner + executor + reviewer who sees the trace</td><td>GPT-5</td></tr>
+<tr><td>Plan-Execute-Review (PB)</td><td>curated</td><td>planner + executor + reviewer who sees only the answer</td><td>GPT-5</td></tr>
+<tr><td>DS-Star</td><td>curated (replaces DS-STAR's Analyzer)</td><td>DS-STAR's multi-agent loop</td><td>GPT-5</td></tr>
+<tr><td>DS-Star (O)</td><td>discovered by DS-STAR's Analyzer</td><td>DS-STAR's multi-agent loop</td><td>GPT-5</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+
+<h2 id="result-1-the-bottleneck-moves-with-the-kind-of-task">Result 1: the bottleneck moves with the kind of task</h2>
+<p>Each panel below plots one task type. The x-axis is average-of-3, what to expect from one run. The y-axis is best-of-3, the best of three tries. Better configurations sit toward the upper right. The dashed diagonal is where all three runs scored the same.</p>
+<figure class="ifig fig-types" data-src="/papers/figs/ciodi/results.json" aria-label="Average-of-3 against best-of-3 for eleven configurations, by task type">
+<div class="ifig-fallback"><img src="/papers/figs/ciodi/task-types.png" alt="Four scatter plots of best-of-3 against average-of-3 for eleven agent configurations, one per task type: data extraction, data analysis, insight generation, unsolvable." width="1500" height="409" loading="lazy" decoding="async"></div>
+<figcaption>Figure 4. Average-of-3 (x) against best-of-3 (y) for the 11 configurations, one panel per task type (the paper's Figure 2). The interactive version uses the same axes for all four panels so the drop from extraction to insight is visible; "Zoom to points" fits the axes to the panel instead.</figcaption>
+</figure>
+
+<h3>Data extraction: context is what matters</h3>
+<p>Extraction tasks have one correct table. Here the deciding factor is whether the agent understands the schema. <strong>Direct with the curated context averages 93.5%; the same agent discovering the schema on its own, Direct (O), averages 73.0%, a 20.5-point gap.</strong> The online agents' errors are upstream ones, such as misreading what a column means or joining on the wrong identifier. Everything after that step can be carried out correctly and still produce a wrong table.</p>
+<p>DS-STAR's design makes this point sharper. Its Analyzer role summarizes the tables one at a time in a fresh context before planning begins. DS-Star (O) still reaches only 75.1%, close to Direct (O). Spending more agent effort on understanding the schema does not replace a vetted description of it. Once the context is curated, even the configurations that use GPT-5-mini stay in the 86.6–90.1% range. In this regime the model matters less than what the agent is told.</p>
+<h3>Data analysis: review helps when the answer is one of a few labels</h3>
+<p>Analysis tasks still require interpretation, but the final answer is often one label from a short list, such as <code>shared_access_is_better</code> versus <code>independent_access_is_better</code>. A reviewer can check that kind of answer: it can rerun the few alternative choices that would flip the label and see whether the label holds.</p>
+<p>The numbers follow this. Plan-Execute raises the average-of-3 from 51.5% (Direct) to 56.9%, and <strong>Plan-Execute-Review reaches 64.7%, 13.2 points above Direct.</strong> The reviewer must see the process, though. The process-blind reviewer reaches only 53.2%. Seeing the trace tells the reviewer which assumptions were made and which checks were skipped, so it can test something new instead of repeating the original line of reasoning.</p>
+<h3>Insight generation: everything drops, and extra structure stops paying</h3>
+<p>Insight tasks ask the agent to decide which signals matter and to explain a finding. <strong>The best configuration is plain Direct, at 45.7%. Plan-Execute-Review, the winner on analysis, scores 43.7%.</strong> Decomposition and review help when they can anchor on a check that tells answers apart. On an open-ended question, a reviewer adds another layer of open-ended reasoning on top of the first.</p>
+<p>Averaged over all configurations, the score falls from 87.4% on extraction to 38.5% on insight generation. The paper's failure analysis names the most common failure in both analysis and insight tasks <em>tunnel vision</em>. The agent commits early to one framing (one metric, one table, one hypothesis) and finishes the task inside it. One early wrong choice of grouping level, time window, or definition of "better" still yields a complete, well-formatted table that looks plausible and is wrong.</p>
+<h3>Unsolvable: the model making the decision matters</h3>
+<p>GPT-5 configurations reliably recognize when the data cannot answer a question. The exceptions are the configurations that make that call with a smaller model. Direct (M) and Plan-Execute (M-P), which plan with GPT-5-mini, fall to 72.2% and 66.7%. Plan-Execute (M-E), which uses GPT-5-mini only to <em>execute</em>, still scores 100%. The paper reads this as model capability mattering most at decision points: whether to answer, which plan to follow, and which hypothesis to test. Insight tasks point the same way, though less cleanly. Every GPT-5-mini variant scores below its GPT-5 counterpart there (Direct (M) 40.3% against Direct's 45.7%), and the two split-model variants are the lowest of all, the one with a mini planner at 32.8% and the one with a mini executor at 31.7%.</p>
+<p><strong>Summary.</strong> As tasks move from constrained extraction to semi-constrained analysis and then to open-ended interpretation and abstention, the main limit moves from <em>semantic grounding</em> (understanding the schema), to <em>verification</em> (whether the answer can be checked cheaply), to <em>upstream judgment</em> (choosing the right approach in the first place). The paper condenses this into a failure taxonomy:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure type</th>
+<th>Where it shows up most</th>
+<th>What helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema semantic mismatch</td>
+<td>Online schema discovery on extraction and analysis tasks</td>
+<td>Expert-curated schema and domain context</td>
+</tr>
+<tr>
+<td>Tunnel vision / false framing</td>
+<td>Single-pass solving on analysis and insight tasks</td>
+<td>Process-aware review with targeted counter-checks</td>
+</tr>
+<tr>
+<td>Hypothesis-construction failure</td>
+<td>Weaker planners on insight tasks</td>
+<td>A stronger planner model</td>
+</tr>
+<tr>
+<td>Wrong abstention boundary</td>
+<td>Weaker planners on unsolvable tasks</td>
+<td>An explicit solvability check with a stronger reasoning model</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="result-2-hard-tasks-and-what-one-sentence-from-an-expert-does">Result 2: hard tasks, and what one sentence from an expert does</h2>
+<p>Sorting the same results by difficulty shows how strongly these limits bind. Averaged over all configurations, the score falls from 87.4% on easy tasks to 22.6% on hard ones.</p>
+<figure class="ifig fig-difficulty" data-src="/papers/figs/ciodi/results.json" aria-label="Average-of-3 by task difficulty">
+<div class="ifig-fallback"><img src="/papers/figs/ciodi/difficulty.png" alt="Two line charts of average-of-3 from easy to medium to hard tasks: left, the 11 configurations; right, the Direct agent with GPT-5, GPT-5-mini, GPT-5.4, GPT-5.4 mini and GLM-5." width="1500" height="1045" loading="lazy" decoding="async"></div>
+<figcaption>Figure 5. Average-of-3 from easy to hard tasks (the paper's Figure 3). Left tab: the 11 configurations. Right tab: the Direct agent with newer models.</figcaption>
+</figure>
+
+<p>The hard tasks show why. Take one that asks the agent to find applications using MPI-IO's read-modify-write optimization (data sieving). An expert starts from a cross-layer fact about Darshan: MPI-IO is implemented on top of POSIX, so MPI-IO activity on a file should come with POSIX activity on the same file. From that follows a concrete signature. Look for files with nonzero MPI-IO write volume <em>and</em> POSIX reads and writes on the same file. Even when told the general fact that MPI-IO behavior shows up in the POSIX layer, agents do not turn it into this test. They ignore the POSIX layer and look only at MPI-IO counters, or they pick a different cross-layer rule that does not work.</p>
+<p>So the bottleneck on hard tasks is not carrying out a known plan. It is coming up with the right plan. Newer models do not remove it. With the Direct agent, GPT-5.4 reaches 34.5% and GLM-5 31.7% on hard tasks, against 26.9% for GPT-5 as plotted, and GPT-5.4 mini drops to 18.4%. These values are read from the paper's figure. None of them is reliable enough to hand the work to an agent unattended.</p>
+<p><strong>One clarification per task.</strong> As a diagnostic, the authors looked at the main failure on each hard task and added a single sentence of clarification that addressed it without giving away the answer. For the data-sieving task, the added instruction was along the lines of "use the cross-layer POSIX read+write signature on the same file as the detection rule." That one sentence turns a near-impossible task into routine processing, much like an extraction task.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>On the six hard tasks</th>
+<th>average-of-3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct, no clarification</td>
+<td>about one quarter (see "About the numbers" below)</td>
+</tr>
+<tr>
+<td>Direct + one post-hoc clarification per task</td>
+<td>80.7%</td>
+</tr>
+<tr>
+<td>Direct + online clarification (agent logs its unstated decisions for an expert)</td>
+<td>about 70%, read from the paper's Figure 4a</td>
+</tr>
+</tbody>
+</table></div>
+<p>Post-hoc clarification depends on hindsight: someone had to see the failure first. As a first step toward doing this live, the authors gave the agent a decision-logger tool and asked it to record every decision the prompt did not settle, treating each logged decision as a question an expert would answer. This is preliminary evidence that much of the gain is possible without a post-hoc rerun, but the agent logs many decisions that did not need an expert. Measured per logged decision, the gain is 11.44% on hard tasks and 0.40% on easy ones. Expert attention is worth far more on the hard tasks, and the open problem is routing only those decisions to the expert.</p>
+<figure><a href="/papers/figs/ciodi/clarification.png" target="_blank" rel="noopener"><img alt="Figure 6. Left: hard-task results with and without expert clarification. Right: average performance gain per logged decision in the online-clarification variant (the paper's Figure 4)." src="/papers/figs/ciodi/clarification.png"  width="1500" height="728" loading="lazy" decoding="async"></a><figcaption>Figure 6. Left: hard-task results with and without expert clarification. Right: average performance gain per logged decision in the online-clarification variant (the paper&#39;s Figure 4).</figcaption></figure>
+<h2 id="result-3-what-the-extra-reliability-costs">Result 3: what the extra reliability costs</h2>
+<p>The paper measures cost as output tokens, the text the agents generate. Input tokens depend heavily on how verbose the tools are and on prompt caching, so output tokens are the fairer comparison. At OpenAI's March 2026 prices, 20k output tokens cost about $0.20 with GPT-5 ($10 per million) or $0.04 with GPT-5-mini ($2 per million).</p>
+<figure class="ifig fig-cost" data-src="/papers/figs/ciodi/results.json" aria-label="Output tokens per task against average-of-3">
+<div class="ifig-fallback"><img src="/papers/figs/ciodi/tokens.png" alt="Bar chart of mean output tokens per task for each configuration, with each configuration's average-of-3 over all tasks overlaid as points." width="1100" height="1101" loading="lazy" decoding="async"></div>
+<figcaption>Figure 7. Mean output tokens per task against average-of-3 over all 49 tasks (the paper's Figure 5, redrawn as a scatter so cost and score can be read together).</figcaption>
+</figure>
+
+<p>The configurations fall into clear tiers:</p>
+<ul>
+<li><strong>About 18–30k tokens per task:</strong> Direct, Direct (M), and the Plan-and-Execute variants. Most of the generated text goes into one end-to-end solve.</li>
+<li><strong>About 33k:</strong> Direct (O). Exploring the schema is added on top of a direct solve.</li>
+<li><strong>About 43–53k:</strong> the two reviewer configurations, 2.3× and 2.8× Direct. The process-blind reviewer costs more because without the trace it tends to solve the task again.</li>
+<li><strong>About 100–150k:</strong> DS-STAR, 5.4× Direct with curated context and 8.1× when its Analyzer also explores the schema. Its router can throw away steps it judges wrong, so work gets done, abandoned, and done again.</li>
+</ul>
+<p>Over all 49 tasks, Plan-Execute-Review is the most reliable configuration (67.7% against Direct's 64.0%), for 2.3× the output. DS-STAR spends more than any other configuration and scores below Direct. Curated context is the cheap intervention. It raised reliability on extraction and analysis, and Direct (O) generated more tokens than Direct because it had to rediscover the schema.</p>
+<h2 id="what-this-means-for-an-hpc-facility">What this means for an HPC facility</h2>
+<p>The authors do not argue for replacing dashboards. Recurring, well-understood analyses belong in dashboards, curated queries, and templates, which are validated once and reused. Agents are being measured on the long tail: new, multi-source questions whose joins, choices, and checks are not known in advance. For that long tail, the results suggest an order of investment:</p>
+<ol>
+<li><strong>Write down the schema semantics and local conventions first.</strong> It is the largest single gain on well-specified extraction work, and it lowers generation cost instead of raising it. Letting the agent discover conventions on its own is fragile, and more exploration effort does not fix it.</li>
+<li><strong>Add a lightweight, process-aware reviewer only where the answer can be checked</strong>, meaning tasks with a small set of possible outcomes that a counter-check can confirm or overturn. Give the reviewer the trace; a reviewer that sees only the answer adds cost for little gain.</li>
+<li><strong>Spend on a stronger model at the decision points</strong>, such as planning and deciding whether a question is answerable, before adding more roles.</li>
+<li><strong>Keep an expert in the loop for hard, open-ended analysis.</strong> One targeted clarification moved the hard tasks from about a quarter to 80.7%. The open question is how to ask only when it matters. The paper suggests triaging each unsettled decision by running the possible branches, and escalating only when they lead to different answers.</li>
+</ol>
+<p>Once a novel analysis has been validated and becomes routine, it should move out of the agent and into a curated query or dashboard.</p>
+<h2 id="limits-of-the-study">Limits of the study</h2>
+<p><strong>One site.</strong> All tasks are about Polaris, so the numbers are controlled single-site evidence, not estimates for other facilities. The paper argues the pattern should carry over because it follows from task structure: undocumented local conventions will be hard to discover anywhere, checkable answers will benefit from targeted review anywhere, and open-ended analysis will be limited by framing and judgment anywhere. That is an argument, not a measurement at a second site.</p>
+<p><strong>Three runs per task.</strong> Three runs estimate a typical run but not the tail of the outcome distribution, so the paper emphasizes patterns across task types over rankings between nearly tied configurations. To check that three runs are enough, the authors reran Direct nine times on 12 tasks, three per type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task type</th>
+<th>Original average-of-3</th>
+<th>Average-of-9</th>
+<th>Std. dev. over all 3-run subsets of the 9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data extraction</td>
+<td>0.94</td>
+<td>0.94</td>
+<td>0.001</td>
+</tr>
+<tr>
+<td>Data analysis</td>
+<td>0.73</td>
+<td>0.75</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>Insight generation</td>
+<td>0.36</td>
+<td>0.34</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>Unsolvable</td>
+<td>1.00</td>
+<td>0.96</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two estimates differ by at most 0.04 in any task type.</p>
+<p><strong>Cost covers generation only.</strong> Output tokens are a fair proxy for generation work, but they leave out input tokens and wall-clock time.</p>
+<p><strong>Reproducing it.</strong> The artifact (benchmark, database, agent implementations, and a launch notebook for Chameleon Cloud) is public. After 60–90 minutes of setup, its functional check runs one task under each of the 11 configurations, plus one hard task with and without its clarification, in about two hours and for 5–10 USD of API calls. Rerunning the full study, three runs of all 49 tasks under every configuration, would take about 12 days serially and about 800 USD in output tokens.</p>
+<h2 id="about-the-numbers-and-figures-on-this-page">About the numbers and figures on this page</h2>
+<p>The interactive figures redraw the paper's own result figures. The camera-ready source does not include the per-run logs, so <code>papers/scripts/export_ciodi.py</code> reads every marker's position from the paper's vector (PDF) figures and converts it to a score using the axis ticks. The same script renders the static images shown when JavaScript is off, so both versions come from the same files. Every score the paper's text quotes from these figures matches the extracted value to within 0.1 percentage points. The figures also agree with one another. For every configuration, the task-weighted average over the 43 solvable tasks computed from the per-type panels matches the one computed from the per-difficulty panel to within 0.002, and the all-task score dots in the cost figure match the per-type panels to within 0.001.</p>
+<p>One number does not match. The text gives the Direct baseline on hard tasks as 24.7% in the clarification experiment, while both figures that show it (the difficulty trend and the clarification plot) place it at 26.9%. This report therefore says "about a quarter." Two cost ratios in the text are also loose. The abstract's "almost 3×" for the added orchestration fits the process-blind reviewer (2.8×) better than the process-aware one (2.3×). "Upward of 6.5×" for DS-STAR falls between its two variants (5.4× and 8.1×). None of this changes any conclusion.</p></div>
+<section class="cite" id="cite"><div class="cite-head"><p class="card-title">Cite this paper</p><button class="copy-btn" id="copy-bibtex">Copy</button></div><p class="source-note" style="margin-top:0;margin-bottom:0.75rem">Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026), Chicago, IL, USA, November 15–20, 2026</p><pre><code id="bibtex">@inproceedings{egersdoerfer2026reliability,
+  author    = {Chris Egersdoerfer and Orcun Yildiz and Kevin Harms and
+               Robert Latham and Robert B. Ross and Dong Dai},
+  title     = {Understanding Reliability Bottlenecks in {LLM} Agents for
+               {HPC} {I/O} Telemetry Analysis},
+  booktitle = {Proceedings of the International Conference for High
+               Performance Computing, Networking, Storage and Analysis, {SC}
+               2026, Chicago, IL, USA, November 15-20, 2026},
+  publisher = {{ACM}},
+  year      = {2026},
+  note      = {To appear}
+}</code></pre><p class="source-note">This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper. The interactive figures redraw the paper&#39;s result figures from values read out of its vector figures (see &quot;About the numbers&quot;); the static images are rendered from the same files. For the full method and evaluation, read the original.</p></section></div>
+</main>
+
+<footer>&copy; 2025 Dong Dai. University of Delaware.</footer>
+
+<script>
+function toggleTheme() {
+  var html = document.documentElement;
+  var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  var frame = document.querySelector('iframe.giscus-frame');
+  if (frame) {
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+  }
+}
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+(function() {
+  var bar = document.getElementById('progress');
+  function update() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+(function() {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  var btn = toc.querySelector('.toc-toggle');
+  var links = Array.prototype.slice.call(toc.querySelectorAll('.toc-list a'));
+  var heads = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('.toc-panel');
+  var current = -1, ticking = false;
+  function setOpen(open) { toc.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function() { setOpen(!toc.classList.contains('is-open')); });
+  links.forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e) { if (!toc.contains(e.target)) setOpen(false); });
+  function spy() {
+    ticking = false;
+    var y = window.innerHeight * 0.3, i = -1;
+    for (var k = 0; k < heads.length; k++) if (heads[k] && heads[k].getBoundingClientRect().top < y) i = k;
+    toc.classList.toggle('is-scrolled', window.scrollY > 300);
+    if (i === current) return;
+    current = i;
+    links.forEach(function(a, k) {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var a = links[i];
+    if (a && list.scrollHeight > list.clientHeight) {
+      var top = a.offsetTop - list.clientHeight / 2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();
+(function() {
+  var btn = document.getElementById('copy-bibtex');
+  var src = document.getElementById('bibtex');
+  if (!btn || !src) return;
+  btn.addEventListener('click', function() {
+    navigator.clipboard.writeText(src.textContent).then(function() {
+      btn.textContent = 'Copied';
+      setTimeout(function() { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+})();
+</script>
+<script src="/papers/js/figs/figkit.js" defer></script>
+<script src="/papers/js/figs/ciodi.js" defer></script>
+
+</body>
+</html>

@@ -564,7 +564,13 @@ def build_paper(paper):
             for h in paper["highlights"])
         parts.append('<section class="stats" aria-label="Key results">%s</section>' % stats)
 
-    if paper.get("teaser"):
+    # A report may replace its static teaser with a fragment (e.g. an interactive
+    # figure) in papers/<id>.teaser.html. The static teaser in papers.json is
+    # still used for the listing thumbnail, the homepage card and og:image.
+    teaser_html = os.path.join(ROOT, "papers", "%s.teaser.html" % pid)
+    if os.path.exists(teaser_html):
+        parts.append(read("papers/%s.teaser.html" % pid))
+    elif paper.get("teaser"):
         cap = ('<figcaption>%s</figcaption>' % esc(paper["teaserCaption"])
                if paper.get("teaserCaption") else "")
         parts.append(
@@ -574,24 +580,29 @@ def build_paper(paper):
                esc(paper.get("short") or paper["title"]), cap))
 
     tldr = [t for t in paper.get("tldr", []) if t and t.strip()]
-    if tldr or contents:
-        overview = ['<section class="overview">']
-        if tldr:
-            items = "".join("<li>%s</li>" % render_inline(t) for t in tldr)
-            overview.append('<div class="card tldr"><p class="card-title">%sKey findings</p>'
-                            "<ul>%s</ul></div>" % (BOLT_ICON, items))
-        if contents:
-            links = "".join(
-                '<li><a href="#%s"><span class="num">%d</span>'
-                '<span class="txt">%s</span>'
-                '<span class="arw" aria-hidden="true">→</span></a></li>'
-                % (esc(c["id"]), i + 1, esc(c["text"]))
-                for i, c in enumerate(contents))
-            overview.append('<nav class="card" aria-label="Contents">'
-                            '<p class="card-title">%sContents</p>'
-                            '<ol class="contents">%s</ol></nav>' % (CONTENTS_ICON, links))
-        overview.append("</section>")
-        parts.append("".join(overview))
+    if tldr:
+        items = "".join("<li>%s</li>" % render_inline(t) for t in tldr)
+        parts.append('<section class="overview"><div class="card tldr"><p class="card-title">'
+                     "%sKey findings</p><ul>%s</ul></div></section>" % (BOLT_ICON, items))
+
+    # Contents: a rail fixed to the left margin on wide screens, a floating
+    # button that opens the same list on narrow ones. A script marks the
+    # section being read. Without JavaScript the rail still works as links.
+    if contents:
+        links = "".join(
+            '<li><a href="#%s" title="%s"><span class="num">%d</span>'
+            '<span class="txt">%s</span></a></li>'
+            % (esc(c["id"]), esc(c["text"]), i + 1, esc(c["text"]))
+            for i, c in enumerate(contents))
+        parts.insert(0,
+            '<nav class="toc-rail" id="toc" aria-label="Contents">'
+            '<button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel">'
+            '%sContents</button>'
+            '<div class="toc-panel" id="toc-panel">'
+            '<p class="toc-title">Contents</p>'
+            '<ol class="toc-list">%s</ol>'
+            '<a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>'
+            % (CONTENTS_ICON, links))
 
     if paper.get("abstract"):
         parts.append('<section class="abstract"><p class="card-title">Abstract</p>'
@@ -609,10 +620,11 @@ def build_paper(paper):
                     % esc(paper["venueFull"]))
     if paper.get("bibtex"):
         cite.append('<pre><code id="bibtex">%s</code></pre>' % esc(paper["bibtex"]))
-    cite.append('<p class="source-note">This report summarizes the paper for a general '
+    cite.append('<p class="source-note">%s</p></section>' % esc(paper.get("sourceNote") or (
+                "This report summarizes the paper for a general "
                 "systems audience. All numbers and quotes are taken from the paper itself; "
                 "figures are reproduced from it. For the full method and evaluation, read "
-                "the original.</p></section>")
+                "the original.")))
     parts.append("".join(cite))
 
     description = truncate(paper.get("definition") or paper.get("tagline")
@@ -631,6 +643,40 @@ def build_paper(paper):
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+(function() {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  var btn = toc.querySelector('.toc-toggle');
+  var links = Array.prototype.slice.call(toc.querySelectorAll('.toc-list a'));
+  var heads = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('.toc-panel');
+  var current = -1, ticking = false;
+  function setOpen(open) { toc.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function() { setOpen(!toc.classList.contains('is-open')); });
+  links.forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e) { if (!toc.contains(e.target)) setOpen(false); });
+  function spy() {
+    ticking = false;
+    var y = window.innerHeight * 0.3, i = -1;
+    for (var k = 0; k < heads.length; k++) if (heads[k] && heads[k].getBoundingClientRect().top < y) i = k;
+    toc.classList.toggle('is-scrolled', window.scrollY > 300);
+    if (i === current) return;
+    current = i;
+    links.forEach(function(a, k) {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var a = links[i];
+    if (a && list.scrollHeight > list.clientHeight) {
+      var top = a.offsetTop - list.clientHeight / 2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
 })();
 (function() {
   var btn = document.getElementById('copy-bibtex');
@@ -653,7 +699,7 @@ def build_paper(paper):
 
 %s
 
-<main>
+<main id="top">
   <a class="back-link" href="/papers/">&larr; All paper reports</a>
   <div id="report">%s</div>
 </main>
@@ -663,12 +709,14 @@ def build_paper(paper):
 <script>
 %s
 </script>
-
+%s
 </body>
 </html>
 """ % (head(title, description, url, "/papers/report.css",
            paper_article_jsonld(paper, url, strip_tags(body)), image=image),
-       nav("Reports"), size_images("\n".join(parts)), FOOTER, script)
+       nav("Reports"), size_images("\n".join(parts)), FOOTER, script,
+       # Interactive figures: optional per-report scripts, loaded after the page.
+       "".join('<script src="%s" defer></script>\n' % esc(s) for s in paper.get("scripts", [])))
 
     return write("papers/%s/index.html" % pid, page), url
 
