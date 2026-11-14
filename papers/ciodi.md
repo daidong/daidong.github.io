@@ -178,7 +178,7 @@ So the bottleneck on hard tasks is not carrying out a known plan. It is coming u
 
 | On the six hard tasks | average-of-3 |
 | --- | --- |
-| Direct, no clarification | about one quarter (see "About the numbers" below) |
+| Direct, no clarification | about one quarter (24.7% in the paper's text, 26.9% in its figures) |
 | Direct + one post-hoc clarification per task | 80.7% |
 | Direct + online clarification (agent logs its unstated decisions for an expert) | about 70%, read from the paper's Figure 4a |
 
@@ -233,9 +233,3 @@ The two estimates differ by at most 0.04 in any task type.
 **Cost covers generation only.** Output tokens are a fair proxy for generation work, but they leave out input tokens and wall-clock time.
 
 **Reproducing it.** The artifact (benchmark, database, agent implementations, and a launch notebook for Chameleon Cloud) is public. After 60–90 minutes of setup, its functional check runs one task under each of the 11 configurations, plus one hard task with and without its clarification, in about two hours and for 5–10 USD of API calls. Rerunning the full study, three runs of all 49 tasks under every configuration, would take about 12 days serially and about 800 USD in output tokens.
-
-## About the numbers and figures on this page
-
-The interactive figures redraw the paper's own result figures. The camera-ready source does not include the per-run logs, so `papers/scripts/export_ciodi.py` reads every marker's position from the paper's vector (PDF) figures and converts it to a score using the axis ticks. The same script renders the static images shown when JavaScript is off, so both versions come from the same files. Every score the paper's text quotes from these figures matches the extracted value to within 0.1 percentage points. The figures also agree with one another. For every configuration, the task-weighted average over the 43 solvable tasks computed from the per-type panels matches the one computed from the per-difficulty panel to within 0.002, and the all-task score dots in the cost figure match the per-type panels to within 0.001.
-
-One number does not match. The text gives the Direct baseline on hard tasks as 24.7% in the clarification experiment, while both figures that show it (the difficulty trend and the clarification plot) place it at 26.9%. This report therefore says "about a quarter." Two cost ratios in the text are also loose. The abstract's "almost 3×" for the added orchestration fits the process-blind reviewer (2.8×) better than the process-aware one (2.3×). "Upward of 6.5×" for DS-STAR falls between its two variants (5.4× and 8.1×). None of this changes any conclusion.

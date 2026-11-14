@@ -108,7 +108,7 @@ After a software failure, when the CPU shadow is still alive, ZOCheck recovers f
 <figcaption>Figure 5. The two costs every checkpointing scheme trades, together: checkpoint overhead over a failure-free run (x) and recovery time after one injected failure (y), both on log scales. The anchor baselines move along a curve as K changes; ZOCheck sits in the corner that no anchor interval reaches. This combines the paper's two panels of Figure 4 (recovery time and cumulative checkpoint overhead); pick a model with the tabs.</figcaption>
 </figure>
 
-Over a failure-free run, ZOCheck adds 0.48 s of cumulative logging overhead in total. Every anchor baseline is visibly above it, because each full checkpoint blocks the GPU for at least the device-to-host copy. Against asynchronous anchoring at its cheapest setting (*K* = 1000), the paper reports that ZOCheck reduces checkpoint overhead by up to 219.7×. (Read from the paper's figure, the largest ratio is about 165×, on Qwen3-8B; see the note at the end.)
+Over a failure-free run, ZOCheck adds 0.48 s of cumulative logging overhead in total. Every anchor baseline is visibly above it, because each full checkpoint blocks the GPU for at least the device-to-host copy. Against asynchronous anchoring at its cheapest setting (*K* = 1000), the paper reports that ZOCheck reduces checkpoint overhead by up to 219.7×. (Read from the paper's figure, the largest ratio is about 165×, on Qwen3-8B.)
 
 That pairing is the paper's central point. The anchor baselines trade the two quantities against each other: fresh recovery points cost training time, and cheap training costs replay after a failure. ZOCheck sits at the fast-recovery end of one axis and the low-overhead end of the other, because the work that produces a fresh recovery point happens on a processor that was otherwise idle.
 
@@ -183,16 +183,3 @@ The evaluation is single-node and feasibility-focused, and the authors list what
 The reusable idea is that fault tolerance should follow the optimizer's execution semantics rather than a generic notion of "training state." First-order checkpointing systems have spent years making a model-sized copy cheaper because, for first-order training, there is nothing smaller to save. Zeroth-order training breaks that assumption: a step is a seed and a scalar, and the model-sized work of turning that into a recovery image can be done by a different processor at its own pace.
 
 Two details separate this from a trick. Replay must reproduce the executed floating-point path, not the idealized update, or the recovered run is a different run. And the CPU must actually keep up, which is a pacing condition the paper models, measures, and shows both sides of. Within that condition, ZOCheck turns checkpointing for ZO fine-tuning from a trade-off between overhead and recovery into something close to free on both counts, with a recovered state that is bit-for-bit the one training would have reached.
-
-## About the numbers and figures on this page
-
-The interactive figures redraw the paper's own result figures. The camera-ready source does not ship the measurements behind them, so `papers/scripts/export_zocheck.py` reads every bar, marker and line out of the paper's vector (PDF) figures and converts it to seconds or minutes using the axis ticks. The same script renders the static images shown without JavaScript and checks the extracted values against the paper's text. The end-to-end reductions (14.0–21.3× after a software failure, 6.5–10.0× after a host failure), the 0.48 s of logging overhead, and the thread-scan values (59 consumer threads, 6.586 s against 8.650 s) all match.
-
-Three statements do not match the figures as published:
-
-- **Recovery ratios cover software failures only.** The paper says the 1.55× (against asynchronous anchors at *K* = 7) and 586× (against log-only) averages hold "across the evaluated models and failure modes." Both numbers are reproduced by the software-failure bars alone (1.55× and 586×). Including host failures gives about 1.23× and 461×, because recovery from disk is slightly slower than the *K* = 7 anchor on every model.
-- **219.7× is larger than the figure shows.** ZOCheck's overhead bar is 0.48 s on every model, and the largest asynchronous *K* = 1000 bar is 79.1 s (Qwen3-8B), a ratio of about 165×. A 219.7× ratio would need about 0.36 s of overhead.
-- **One loss curve is missing.** The loss figure's legend lists the uninterrupted ZO-SGD run, but the PDF draws no line for it, so the figure itself cannot show the ZO-SGD overlap the text describes. The hash-based check is what establishes exactness for ZO-SGD.
-
-None of these changes the direction of a result. They change how strongly two of the headline numbers should be quoted.
-
