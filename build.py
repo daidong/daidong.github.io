@@ -620,11 +620,7 @@ def build_paper(paper):
                     % esc(paper["venueFull"]))
     if paper.get("bibtex"):
         cite.append('<pre><code id="bibtex">%s</code></pre>' % esc(paper["bibtex"]))
-    cite.append('<p class="source-note">%s</p></section>' % esc(paper.get("sourceNote") or (
-                "This report summarizes the paper for a general "
-                "systems audience. All numbers and quotes are taken from the paper itself; "
-                "figures are reproduced from it. For the full method and evaluation, read "
-                "the original.")))
+    cite.append("</section>")
     parts.append("".join(cite))
 
     description = truncate(paper.get("definition") or paper.get("tagline")

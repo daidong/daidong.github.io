@@ -115,8 +115,6 @@ The `##` headings form a contents rail: fixed in the left margin on screens
 1300 px and wider, a floating "Contents" button on narrower ones. The section
 being read is highlighted.
 
-`sourceNote` in `papers.json` overrides the closing source note, which by
-default says the figures are reproduced from the paper.
 
 ## Local preview
 

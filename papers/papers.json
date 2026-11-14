@@ -46,7 +46,6 @@
     ],
     "teaser": "figs/zocheck/architecture.png",
     "scripts": ["/papers/js/figs/figkit.js", "/papers/js/figs/zocheck.js"],
-    "sourceNote": "This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper. The interactive figures redraw the paper's result figures from values read out of its vector figures; the static images are reproduced from the paper. For the full method and evaluation, read the original.",
     "teaserCaption": "Top: naive zeroth-order checkpointing pauses GPU training to write a full checkpoint and recovers it from disk. Bottom: ZOCheck's GPU emits only a seed and a scalar per step; a CPU shadow replays each step to maintain a replica, snapshots it at clean boundaries, and persists snapshots asynchronously. After a failure, training resumes from the freshest CPU-side image and replays only a short suffix of the log.",
     "tldr": [
       "A zeroth-order (forward-only) training step is fully determined by a random seed and one scalar, so its log entry is a few tens of bytes regardless of model size. But log-only recovery must replay every step from the start, and shortcut replay that skips MeZO's in-place perturbation sequence drifts from the executed floating-point trajectory.",
@@ -126,7 +125,6 @@
       "/papers/js/figs/figkit.js",
       "/papers/js/figs/ciodi.js"
     ],
-    "sourceNote": "This report summarizes the paper for a general systems audience. All numbers and quotes are taken from the paper. The interactive figures redraw the paper's result figures from values read out of its vector figures; the static images are rendered from the same files. For the full method and evaluation, read the original.",
     "bibtex": "@inproceedings{egersdoerfer2026reliability,\n  author    = {Chris Egersdoerfer and Orcun Yildiz and Kevin Harms and\n               Robert Latham and Robert B. Ross and Dong Dai},\n  title     = {Understanding Reliability Bottlenecks in {LLM} Agents for\n               {HPC} {I/O} Telemetry Analysis},\n  booktitle = {Proceedings of the International Conference for High\n               Performance Computing, Networking, Storage and Analysis, {SC}\n               2026, Chicago, IL, USA, November 15-20, 2026},\n  publisher = {{ACM}},\n  year      = {2026},\n  note      = {To appear}\n}"
   },
   {
