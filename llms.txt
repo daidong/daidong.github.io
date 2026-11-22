@@ -17,6 +17,7 @@ Plain-language walkthroughs of the group's papers. Each page carries the verbati
 
 Notes on systems research, agentic LLM systems, and academic life.
 
+- [The Bottleneck Isn't Reasoning: Agents in Data Infrastructure](https://daidong.github.io/blog/agents-in-data-infrastructure-pdsw26/) (2026-11-22): Notes and slides from my PDSW'26 invited talk: why agents in storage depend less on model reasoning than on telemetry meaning, trustworthy rewards, and human experts.
 - [Agent Memory: Accuracy, Cost, and Gaps.](https://daidong.github.io/blog/long-context-didnt-kill-agent-memory/) (2026-06-23): With 1M-token context windows, agent memory no longer wins by beating full context on short histories. Its clear value today is cost; persistence and learning remain open problems.
 - [Agent Reliability Is a Systems Problem: Checking Claims Against the Work Record](https://daidong.github.io/blog/provcheck-claude-agent-reliability/) (2026-06-18): A follow-up on agent-system reliability: why checking whether an agent's claims are supported by its own trace, files, and git state is different from checking whether the work is correct.
 - [Black-box Characterization of LLM Serving Caches: Contracts, Asymmetries, and Prompt Design](https://daidong.github.io/blog/black-box-llm-serving-caches/) (2026-06-06): A black-box measurement of DeepSeek, OpenAI, and Anthropic prompt caches: why prefix identity matters, where provider contracts differ, and how prompt layout becomes a systems interface.

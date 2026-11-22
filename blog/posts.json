@@ -1,5 +1,16 @@
 [
   {
+    "slug": "agents-in-data-infrastructure-pdsw26",
+    "title": "The Bottleneck Isn't Reasoning: Agents in Data Infrastructure",
+    "date": "2026-11-22",
+    "excerpt": "Notes and slides from my PDSW'26 invited talk: why agents in storage depend less on model reasoning than on telemetry meaning, trustworthy rewards, and human experts.",
+    "tldr": [
+      "On well-defined telemetry questions, agents already do well; on hard ones, stronger models and heavier orchestration barely help, while one targeted sentence from an expert can turn a near-impossible task into routine extraction.",
+      "The core failure is that agents do not know what context they lack and do not ask. Running the alternative choices and asking an expert only when the results differ is one way to make that loop efficient.",
+      "For optimization, wider actions demand stronger verifiers, real-application trials are slow and noisy, and LLM optimizers tend to lock onto their first guess, making a trustworthy, affordable reward signal the central open problem. Our community's knowledge decides how well these agents work."
+    ]
+  },
+  {
     "slug": "long-context-didnt-kill-agent-memory",
     "title": "Agent Memory: Accuracy, Cost, and Gaps.",
     "date": "2026-06-23",
