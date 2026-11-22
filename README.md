@@ -53,6 +53,11 @@ Images go in `images/` and are referenced with a path relative to the site root
 fills in each image's real pixel size so the page does not reflow while it
 loads.
 
+Blog links show a hover preview card automatically: internal `/blog/…/` and
+`/papers/…/` links pull from `posts.json` and `papers.json`, local `.pdf` files
+pick up their size on disk, and optional titles/summaries/thumbnails for
+external papers and PDFs live in `blog/link-previews.json`.
+
 ## Adding a paper report
 
 See `papers/README.md`.

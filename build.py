@@ -717,6 +717,358 @@ def build_paper(paper):
     return write("papers/%s/index.html" % pid, page), url
 
 
+TOC_SCRIPT = """(function() {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  var btn = toc.querySelector('.toc-toggle');
+  var links = Array.prototype.slice.call(toc.querySelectorAll('.toc-list a'));
+  var heads = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('.toc-panel');
+  var current = -1, ticking = false;
+  function setOpen(open) { toc.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function() { setOpen(!toc.classList.contains('is-open')); });
+  links.forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e) { if (!toc.contains(e.target)) setOpen(false); });
+  function spy() {
+    ticking = false;
+    var y = window.innerHeight * 0.3, i = -1;
+    for (var k = 0; k < heads.length; k++) if (heads[k] && heads[k].getBoundingClientRect().top < y) i = k;
+    toc.classList.toggle('is-scrolled', window.scrollY > 300);
+    if (i === current) return;
+    current = i;
+    links.forEach(function(a, k) {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var a = links[i];
+    if (a && list.scrollHeight > list.clientHeight) {
+      var top = a.offsetTop - list.clientHeight / 2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();"""
+
+
+LINK_PREVIEW_SCRIPT = r"""(function() {
+  var dataEl = document.getElementById('link-previews');
+  var root = document.getElementById('post-content');
+  if (!dataEl || !root) return;
+  var map;
+  try { map = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
+  if (!map || !Object.keys(map).length) return;
+
+  var ICONS = {
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  };
+
+  var card = document.createElement('aside');
+  card.className = 'link-preview';
+  card.setAttribute('role', 'tooltip');
+  card.setAttribute('aria-hidden', 'true');
+  card.innerHTML =
+    '<div class="lp-head"><span class="lp-badge"></span><span class="lp-detail"></span></div>' +
+    '<div class="lp-thumb" hidden><img alt="" decoding="async"></div>' +
+    '<div class="lp-body"><a class="lp-title"></a><div class="lp-meta" hidden></div><p class="lp-summary" hidden></p></div>' +
+    '<a class="lp-foot"><span class="lp-url"></span><span class="lp-open"></span></a>';
+  document.body.appendChild(card);
+
+  var elBadge = card.querySelector('.lp-badge');
+  var elDetail = card.querySelector('.lp-detail');
+  var elThumb = card.querySelector('.lp-thumb');
+  var elImg = elThumb.querySelector('img');
+  var elTitle = card.querySelector('.lp-title');
+  var elMeta = card.querySelector('.lp-meta');
+  var elSummary = card.querySelector('.lp-summary');
+  var elFoot = card.querySelector('.lp-foot');
+  var elUrl = card.querySelector('.lp-url');
+  var elOpen = card.querySelector('.lp-open');
+
+  var activeLink = null, showTimer = null, hideTimer = null, lastPoint = null;
+  var openScrollY = 0, enterScrollY = 0;
+  var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+
+  function clearTimers() {
+    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+
+  function pickRect(link, pt) {
+    var rects = link.getClientRects();
+    if (!rects.length) return link.getBoundingClientRect();
+    if (pt) {
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i];
+        if (pt.x >= r.left - 4 && pt.x <= r.right + 4 && pt.y >= r.top - 4 && pt.y <= r.bottom + 4) return r;
+      }
+    }
+    return rects[0];
+  }
+
+  function positionCard(link, pt) {
+    var r = pickRect(link, pt);
+    var cw = card.offsetWidth || 360;
+    var ch = card.offsetHeight || 200;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(12, Math.min(r.left, vw - cw - 12));
+    var top = r.bottom + 8;
+    if (top + ch > vh - 12 && r.top - ch - 8 >= 12) {
+      top = r.top - ch - 8;
+    } else if (top + ch > vh - 12) {
+      top = Math.max(12, vh - ch - 12);
+    }
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+  }
+
+  function render(link, info, pt) {
+    var href = link.getAttribute('href');
+    var ext = /^https?:/.test(href) || /\.pdf($|\?)/i.test(href);
+    var kind = info.kind || 'web';
+    elBadge.setAttribute('data-kind', kind);
+    elBadge.innerHTML = (ICONS[kind] || ICONS.web) + '<span></span>';
+    elBadge.querySelector('span').textContent = info.badge || kind;
+    elDetail.textContent = info.detail || '';
+
+    if (info.image) {
+      elThumb.hidden = false;
+      if (elImg.getAttribute('src') !== info.image) {
+        elImg.onload = function() { if (activeLink === link) positionCard(link, lastPoint); };
+        elImg.setAttribute('src', info.image);
+      }
+    } else {
+      elThumb.hidden = true;
+      elImg.removeAttribute('src');
+    }
+
+    elTitle.textContent = info.title || link.textContent.trim() || href;
+    elTitle.setAttribute('href', href);
+    elFoot.setAttribute('href', href);
+    if (ext) {
+      elTitle.setAttribute('target', '_blank'); elTitle.setAttribute('rel', 'noopener');
+      elFoot.setAttribute('target', '_blank'); elFoot.setAttribute('rel', 'noopener');
+    } else {
+      elTitle.removeAttribute('target'); elTitle.removeAttribute('rel');
+      elFoot.removeAttribute('target'); elFoot.removeAttribute('rel');
+    }
+
+    if (info.meta) { elMeta.hidden = false; elMeta.textContent = info.meta; }
+    else { elMeta.hidden = true; elMeta.textContent = ''; }
+
+    if (info.summary) { elSummary.hidden = false; elSummary.textContent = info.summary; }
+    else { elSummary.hidden = true; elSummary.textContent = ''; }
+
+    elUrl.textContent = info.foot || href;
+    elOpen.textContent = ext ? 'Open \u2197' : 'Read \u2192';
+
+    activeLink = link;
+    openScrollY = window.scrollY;
+    card.classList.add('is-open');
+    card.setAttribute('aria-hidden', 'false');
+    positionCard(link, pt);
+  }
+
+  function hideNow() {
+    clearTimers();
+    activeLink = null;
+    card.classList.remove('is-open');
+    card.setAttribute('aria-hidden', 'true');
+  }
+
+  function scheduleHide() {
+    clearTimers();
+    hideTimer = setTimeout(hideNow, 180);
+  }
+
+  var links = root.querySelectorAll('.prose a[href], .post-tldr a[href]');
+  Array.prototype.forEach.call(links, function(link) {
+    var href = link.getAttribute('href');
+    var info = href && map[href];
+    if (!info) return;
+    if (canHover) {
+      link.addEventListener('mouseenter', function(e) {
+        lastPoint = { x: e.clientX, y: e.clientY };
+        enterScrollY = window.scrollY;
+        clearTimers();
+        if (activeLink === link) return;
+        showTimer = setTimeout(function() { render(link, info, lastPoint); }, 140);
+      });
+      link.addEventListener('mousemove', function(e) {
+        if (!activeLink) lastPoint = { x: e.clientX, y: e.clientY };
+      });
+      link.addEventListener('mouseleave', scheduleHide);
+    }
+    link.addEventListener('focus', function() {
+      if (link.matches && !link.matches(':focus-visible')) return;
+      clearTimers();
+      render(link, info, null);
+    });
+    link.addEventListener('blur', scheduleHide);
+  });
+
+  card.addEventListener('mouseenter', clearTimers);
+  card.addEventListener('mouseleave', scheduleHide);
+  window.addEventListener('scroll', function() {
+    if (showTimer && Math.abs(window.scrollY - enterScrollY) > 40) {
+      clearTimeout(showTimer); showTimer = null;
+    }
+    if (activeLink) {
+      if (Math.abs(window.scrollY - openScrollY) > 60) hideNow();
+      else positionCard(activeLink, null);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function() { if (activeLink) hideNow(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && activeLink) hideNow(); });
+})();"""
+
+
+def human_bytes(size):
+    if size >= 1024 * 1024:
+        return "%.1f MB" % (size / (1024.0 * 1024.0))
+    return "%d KB" % max(1, round(size / 1024.0))
+
+
+def build_preview_index(papers, posts, ext_previews):
+    papers_by_id = {p["id"]: p for p in papers}
+    posts_by_slug = {}
+    for p in posts:
+        md_path = "blog/%s.md" % p["slug"]
+        rt = read_time(read(md_path)) if os.path.exists(os.path.join(ROOT, md_path)) else ""
+        posts_by_slug[p["slug"]] = (p, rt)
+    return {"papers": papers_by_id, "posts": posts_by_slug, "ext": ext_previews or {}}
+
+
+def resolve_one_preview(href, link_text, preview_ctx):
+    if not preview_ctx or not href or href.startswith(("#", "mailto:", "javascript:")):
+        return None
+
+    # 1. Internal blog post
+    m = re.match(r"^(?:%s)?/blog/([^/?#]+)/?$" % re.escape(SITE), href)
+    if m and m.group(1) in preview_ctx["posts"]:
+        p, rt = preview_ctx["posts"][m.group(1)]
+        detail = " · ".join(x for x in [format_date(p["date"]), rt] if x)
+        return {
+            "kind": "blog",
+            "badge": "Blog post",
+            "detail": detail,
+            "title": p["title"],
+            "summary": p.get("excerpt") or (p.get("tldr") or [""])[0],
+            "foot": "daidong.github.io/blog/%s/" % m.group(1),
+        }
+
+    # 2. Internal paper report
+    m = re.match(r"^(?:%s)?/papers/([^/?#]+)/?$" % re.escape(SITE), href)
+    if m and m.group(1) in preview_ctx["papers"]:
+        p = preview_ctx["papers"][m.group(1)]
+        names = [a["name"] for a in p.get("authors", []) if isinstance(a, dict) and a.get("name")]
+        meta = ", ".join(names) if len(names) <= 4 else "%s, %s, et al., %s" % (names[0], names[1], names[-1])
+        out = {
+            "kind": "report",
+            "badge": "Paper report",
+            "detail": p.get("venue", ""),
+            "title": p["title"],
+            "meta": meta,
+            "summary": p.get("tagline") or truncate(p.get("definition") or p.get("abstract", ""), 220),
+            "foot": "daidong.github.io/papers/%s/" % m.group(1),
+        }
+        if p.get("teaser"):
+            out["image"] = "/papers/%s" % p["teaser"]
+        return out
+
+    # 3. Curated external / local-PDF entry
+    ext = preview_ctx["ext"]
+    norm = re.sub(r"(arxiv\.org/abs/[0-9]+\.[0-9]+)v\d+$", r"\1", href)
+    if href in ext or norm in ext:
+        entry = dict(ext.get(href) or ext[norm])
+        if href.startswith("/") and href.lower().endswith(".pdf"):
+            local = os.path.join(ROOT, href.lstrip("/"))
+            if os.path.exists(local):
+                sz = human_bytes(os.path.getsize(local))
+                if sz not in entry.get("detail", ""):
+                    entry["detail"] = ("%s · %s" % (entry.get("detail", ""), sz)).strip(" ·")
+            entry.setdefault("foot", "daidong.github.io" + href)
+        else:
+            entry.setdefault("foot", re.sub(r"^https?://(?:www\.)?", "", href).rstrip("/"))
+        return entry
+
+    # 4. Automatic fallback for future uncurated links
+    clean_txt = " ".join((link_text or "").split())
+    if href.lower().endswith(".pdf"):
+        local = os.path.join(ROOT, href.lstrip("/")) if href.startswith("/") else None
+        sz = human_bytes(os.path.getsize(local)) if local and os.path.exists(local) else "PDF"
+        fname = href.rsplit("/", 1)[-1]
+        return {
+            "kind": "pdf",
+            "badge": "PDF document",
+            "detail": sz,
+            "title": clean_txt if clean_txt and clean_txt.lower() != "pdf" else fname,
+            "foot": ("daidong.github.io" + href) if href.startswith("/") else re.sub(r"^https?://", "", href),
+        }
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]+\.[0-9]+)", href)
+    if m:
+        return {
+            "kind": "paper",
+            "badge": "arXiv",
+            "detail": "arXiv:%s" % m.group(1),
+            "title": clean_txt or ("arXiv:%s" % m.group(1)),
+            "foot": "arxiv.org/abs/%s" % m.group(1),
+        }
+    m = re.search(r"doi\.org/(10\.[^?#\s]+)", href)
+    if m:
+        return {
+            "kind": "paper",
+            "badge": "Paper",
+            "detail": "DOI " + m.group(1),
+            "title": clean_txt or ("DOI " + m.group(1)),
+            "foot": "doi.org/" + m.group(1),
+        }
+    m = re.search(r"github\.com/([^/?#]+/[^/?#]+)", href)
+    if m:
+        return {
+            "kind": "code",
+            "badge": "GitHub",
+            "detail": m.group(1),
+            "title": clean_txt or m.group(1),
+            "foot": re.sub(r"^https?://", "", href).rstrip("/"),
+        }
+    if re.match(r"^https?://", href):
+        host = re.sub(r"^https?://(?:www\.)?", "", href).split("/")[0]
+        return {
+            "kind": "web",
+            "badge": "External link",
+            "detail": host,
+            "title": clean_txt or host,
+            "foot": re.sub(r"^https?://(?:www\.)?", "", href).rstrip("/"),
+        }
+    return None
+
+
+def collect_post_previews(html_fragment, preview_ctx):
+    if not preview_ctx:
+        return {}
+    out = {}
+    for m in re.finditer(r'<a\b([^>]*)href="([^"]+)"([^>]*)>(.*?)</a>', html_fragment, re.S):
+        attrs = m.group(1) + " " + m.group(3)
+        if "toc-" in attrs:
+            continue
+        href = html.unescape(m.group(2))
+        if href in out:
+            continue
+        txt = strip_tags(m.group(4))
+        info = resolve_one_preview(href, txt, preview_ctx)
+        if info:
+            out[href] = info
+    return out
+
+
 def render_inline(text):
     """Inline-only Markdown, matching marked.parseInline() for TL;DR bullets."""
     out = render_markdown(text).strip()
@@ -787,7 +1139,7 @@ def post_jsonld(post, url, body_text):
     }
 
 
-def build_post(post):
+def build_post(post, preview_ctx=None):
     slug = post["slug"]
     url = "%s/blog/%s/" % (SITE, slug)
     md_text = read("blog/%s.md" % slug)
@@ -813,33 +1165,40 @@ def build_post(post):
     if not tldr and post.get("excerpt"):
         tldr = [post["excerpt"]]
 
-    if tldr or contents:
-        overview = ['<section class="post-overview" aria-label="Post overview">']
-        if tldr:
-            items = "".join("<li>%s</li>" % render_inline(t) for t in tldr)
-            overview.append('<div class="post-overview-card post-tldr-card">'
-                            '<p class="post-overview-title">TL;DR</p>'
-                            '<ul class="post-tldr">%s</ul></div>' % items)
-        if contents:
-            links = "".join(
-                '<li class="post-contents-level-%d">'
-                '<a class="post-contents-link" href="#%s">'
-                '<span class="post-contents-number">%d</span>'
-                '<span class="post-contents-text">%s</span>'
-                '<span class="post-contents-arrow" aria-hidden="true">→</span></a></li>'
-                % (c["level"], esc(c["id"]), i + 1,
-                   esc(re.sub(r"^\s*\d+\s*[.)]\s*", "", c["text"]).strip()))
-                for i, c in enumerate(contents))
-            overview.append('<nav class="post-overview-card post-contents-card" '
-                            'aria-label="Table of contents">'
-                            '<p class="post-overview-title">%sContents</p>'
-                            '<ol class="post-contents">%s</ol></nav>'
-                            % (CONTENTS_ICON.replace('<svg ', '<svg class="post-overview-icon" '),
-                               links))
-        overview.append("</section>")
-        parts.append("".join(overview))
+    if tldr:
+        items = "".join("<li>%s</li>" % render_inline(t) for t in tldr)
+        parts.append('<section class="post-overview" aria-label="Post overview">'
+                     '<div class="post-overview-card post-tldr-card">'
+                     '<p class="post-overview-title">TL;DR</p>'
+                     '<ul class="post-tldr">%s</ul></div></section>' % items)
+
+    if contents:
+        links = "".join(
+            '<li><a href="#%s" title="%s"><span class="num">%d</span>'
+            '<span class="txt">%s</span></a></li>'
+            % (esc(c["id"]),
+               esc(re.sub(r"^\s*\d+\s*[.)]\s*", "", c["text"]).strip()),
+               i + 1,
+               esc(re.sub(r"^\s*\d+\s*[.)]\s*", "", c["text"]).strip()))
+            for i, c in enumerate(contents))
+        parts.insert(0,
+            '<nav class="toc-rail" id="toc" aria-label="Contents">'
+            '<button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel">'
+            '%sContents</button>'
+            '<div class="toc-panel" id="toc-panel">'
+            '<p class="toc-title">Contents</p>'
+            '<ol class="toc-list">%s</ol>'
+            '<a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>'
+            % (CONTENTS_ICON, links))
 
     parts.append('<div class="prose">%s</div>' % body)
+
+    rendered_parts = size_images("\n".join(parts))
+    previews = collect_post_previews(rendered_parts, preview_ctx)
+    preview_json_tag = ""
+    if previews:
+        raw_json = json.dumps(previews, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        preview_json_tag = '\n<script type="application/json" id="link-previews">%s</script>' % raw_json
 
     description = truncate(post.get("excerpt") or strip_tags(body))
     page = """<!DOCTYPE html>
@@ -849,7 +1208,7 @@ def build_post(post):
 
 %s
 
-<main>
+<main id="top">
   <a class="post-back" href="/blog.html">&larr; All posts</a>
   <div id="post-content">%s</div>
 </main>
@@ -858,9 +1217,11 @@ def build_post(post):
   <div id="giscus-container"></div>
 </div>
 
-%s
+%s%s
 
 <script>
+%s
+%s
 %s
 %s
 </script>
@@ -869,8 +1230,8 @@ def build_post(post):
 </html>
 """ % (head("%s — Dong Dai" % post["title"], description, url, "/post.css",
            post_jsonld(post, url, strip_tags(body)), og_type="article"),
-       nav("Blog"), size_images("\n".join(parts)), FOOTER, THEME_SCRIPT,
-       GISCUS % json.dumps(slug))
+       nav("Blog"), rendered_parts, FOOTER, preview_json_tag, THEME_SCRIPT,
+       TOC_SCRIPT, LINK_PREVIEW_SCRIPT, GISCUS % json.dumps(slug))
 
     return write("blog/%s/index.html" % slug, page), url
 
@@ -1137,9 +1498,13 @@ def write_llms(papers, posts):
 def main():
     papers = json.loads(read("papers/papers.json"))
     posts = json.loads(read("blog/posts.json"))
+    ext_previews = (json.loads(read("blog/link-previews.json"))
+                    if os.path.exists(os.path.join(ROOT, "blog/link-previews.json"))
+                    else {})
 
     papers.sort(key=lambda p: (int(p.get("year", 0)), str(p.get("date", ""))), reverse=True)
     posts.sort(key=lambda p: p["date"], reverse=True)
+    preview_ctx = build_preview_index(papers, posts, ext_previews)
 
     changed = []
     entries = [
@@ -1158,7 +1523,7 @@ def main():
                                            "papers/papers.json"), "yearly", "0.9"))
 
     for post in posts:
-        touched, url = build_post(post)
+        touched, url = build_post(post, preview_ctx)
         if touched:
             changed.append(url)
         entries.append((url, last_modified("blog/%s.md" % post["slug"]),

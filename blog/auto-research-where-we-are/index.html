@@ -126,10 +126,11 @@
   </div>
 </nav>
 
-<main>
+<main id="top">
   <a class="post-back" href="/blog.html">&larr; All posts</a>
-  <div id="post-content"><div class="post-header"><h1>Auto Research Is Real. It&#39;s Just Not What People Think.</h1><div class="post-meta">11 Apr, 2026 &middot; 9 min read</div></div>
-<section class="post-overview" aria-label="Post overview"><div class="post-overview-card post-tldr-card"><p class="post-overview-title">TL;DR</p><ul class="post-tldr"><li>Auto-research agents can move through the workflow, but they are still execution-fragile: polished papers, plots, and summaries can hide broken environments or experiments that never really ran.</li><li>The bottleneck is verification. Code has compilers and tests; research has sparse, delayed feedback, so errors can survive across literature review, implementation, experiments, and writing.</li><li>AI compresses the middle of research. Humans still own the ends: choosing worthwhile problems, judging evidence, spotting failure, and training taste.</li></ul></div><nav class="post-overview-card post-contents-card" aria-label="Table of contents"><p class="post-overview-title"><svg class="post-overview-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</p><ol class="post-contents"><li class="post-contents-level-2"><a class="post-contents-link" href="#workflow-capable-execution-fragile"><span class="post-contents-number">1</span><span class="post-contents-text">Workflow-capable, execution-fragile</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#the-real-bottleneck-is-verification"><span class="post-contents-number">2</span><span class="post-contents-text">The real bottleneck is verification</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#research-labor-is-being-reshaped"><span class="post-contents-number">3</span><span class="post-contents-text">Research labor is being reshaped</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#ai-compresses-the-middle-humans-own-the-ends"><span class="post-contents-number">4</span><span class="post-contents-text">AI compresses the middle. Humans own the ends.</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#lessons-from-building-these-systems"><span class="post-contents-number">5</span><span class="post-contents-text">Lessons from building these systems</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#where-this-goes"><span class="post-contents-number">6</span><span class="post-contents-text">Where this goes</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li></ol></nav></section>
+  <div id="post-content"><nav class="toc-rail" id="toc" aria-label="Contents"><button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</button><div class="toc-panel" id="toc-panel"><p class="toc-title">Contents</p><ol class="toc-list"><li><a href="#workflow-capable-execution-fragile" title="Workflow-capable, execution-fragile"><span class="num">1</span><span class="txt">Workflow-capable, execution-fragile</span></a></li><li><a href="#the-real-bottleneck-is-verification" title="The real bottleneck is verification"><span class="num">2</span><span class="txt">The real bottleneck is verification</span></a></li><li><a href="#research-labor-is-being-reshaped" title="Research labor is being reshaped"><span class="num">3</span><span class="txt">Research labor is being reshaped</span></a></li><li><a href="#ai-compresses-the-middle-humans-own-the-ends" title="AI compresses the middle. Humans own the ends."><span class="num">4</span><span class="txt">AI compresses the middle. Humans own the ends.</span></a></li><li><a href="#lessons-from-building-these-systems" title="Lessons from building these systems"><span class="num">5</span><span class="txt">Lessons from building these systems</span></a></li><li><a href="#where-this-goes" title="Where this goes"><span class="num">6</span><span class="txt">Where this goes</span></a></li></ol><a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>
+<div class="post-header"><h1>Auto Research Is Real. It&#39;s Just Not What People Think.</h1><div class="post-meta">11 Apr, 2026 &middot; 9 min read</div></div>
+<section class="post-overview" aria-label="Post overview"><div class="post-overview-card post-tldr-card"><p class="post-overview-title">TL;DR</p><ul class="post-tldr"><li>Auto-research agents can move through the workflow, but they are still execution-fragile: polished papers, plots, and summaries can hide broken environments or experiments that never really ran.</li><li>The bottleneck is verification. Code has compilers and tests; research has sparse, delayed feedback, so errors can survive across literature review, implementation, experiments, and writing.</li><li>AI compresses the middle of research. Humans still own the ends: choosing worthwhile problems, judging evidence, spotting failure, and training taste.</li></ul></div></section>
 <div class="prose"><p><em>Slides from my recent talk at the ASB East conference: </em><em><a href="/blog/files/auto-research-slides.pdf">auto-research-slides.pdf</a></em><em>.</em></p>
 <p>Over the past few months, I've spent most of my time building and using autonomous research agents: systems that search the literature, write code, run experiments, and draft papers with surprisingly little human help. I've read a lot of the recent work in this area, and I've also spent enough API money to learn, firsthand, <strong>where the demos end and the real problems begin</strong>. BTW, two systems we built: <strong><a href="/blog/introducing-research-copilot/">Research Copilot</a></strong> and <strong><a href="/blog/introducing-ram-desktop/">Research Assistant Mode</a></strong></p>
 <p>The short version is simple. Auto research is real, and it is getting better fast. But it is not replacing researchers. It is changing where human effort matters.</p>
@@ -221,6 +222,7 @@
 </div>
 
 <footer>&copy; 2025 Dong Dai. University of Delaware.</footer>
+<script type="application/json" id="link-previews">{"/blog/files/auto-research-slides.pdf":{"kind":"pdf","badge":"PDF slides","detail":"29 slides · ASB East · 929 KB","title":"Auto Research: Where We Are","meta":"Dong Dai · Talk slides at the ASB East conference","summary":"Slide deck accompanying 'Auto Research Is Real. It's Just Not What People Think.' on autonomous research workflows, verification bottlenecks, and scientific judgment.","image":"/blog/images/previews/auto-research-slides-p1.png","foot":"daidong.github.io/blog/files/auto-research-slides.pdf"},"/blog/introducing-research-copilot/":{"kind":"blog","badge":"Blog post","detail":"11 Apr, 2026 · 4 min read","title":"Introducing Research Copilot — An AI Lab Partner for Academics","summary":"Research Copilot is an open-source AI desktop app built for PhD students, postdocs, and faculty — it searches literature across four databases, writes papers with verified citations, runs data analysis, and helps draft grant proposals, all in one place.","foot":"daidong.github.io/blog/introducing-research-copilot/"},"/blog/introducing-ram-desktop/":{"kind":"blog","badge":"Blog post","detail":"14 Mar, 2026 · 4 min read","title":"Introducing RAM Desktop — A Research Assistant That Works With You","summary":"RAM Desktop is a macOS research assistant that breaks your question into tasks, collects evidence, and advances the work round by round — pausing at key checkpoints for your review.","foot":"daidong.github.io/blog/introducing-ram-desktop/"},"https://arxiv.org/abs/2408.06292":{"kind":"paper","badge":"arXiv","detail":"arXiv:2408.06292 · 2024","title":"The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery","meta":"Chris Lu, Cong Lu, Robert Tjarko Lange, et al.","summary":"One of the grand challenges of artificial general intelligence is developing agents capable of conducting scientific research and discovering new knowledge.","foot":"arxiv.org/abs/2408.06292"},"https://arxiv.org/abs/2501.04227":{"kind":"paper","badge":"arXiv","detail":"arXiv:2501.04227 · 2025","title":"Agent Laboratory: Using LLM Agents as Research Assistants","meta":"Samuel Schmidgall, Yusheng Su, Ze Wang, et al.","summary":"Historically, scientific discovery has been a lengthy and costly process, demanding substantial time and resources from initial conception to final results.","foot":"arxiv.org/abs/2501.04227"},"https://arxiv.org/abs/2603.08127":{"kind":"paper","badge":"arXiv","detail":"arXiv:2603.08127 · 2026","title":"EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery","meta":"Yougang Lyu, Xi Zhang, Yuyue Zhao, et al.","summary":"The increasing adoption of Large Language Models (LLMs) has enabled AI scientists to perform complex end-to-end scientific discovery tasks requiring coordination of specialized roles, including idea generation and experimental…","foot":"arxiv.org/abs/2603.08127"},"https://arxiv.org/abs/2409.11363":{"kind":"paper","badge":"arXiv","detail":"arXiv:2409.11363 · 2024","title":"CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark","meta":"Zachary S. Siegel, Sayash Kapoor, Nitya Nadgir, et al.","summary":"AI agents have the potential to aid users on a variety of consequential tasks, including conducting scientific research.","foot":"arxiv.org/abs/2409.11363"},"https://arxiv.org/abs/2505.24785":{"kind":"paper","badge":"arXiv","detail":"arXiv:2505.24785 · 2025","title":"EXP-Bench: Can AI Conduct AI Research Experiments?","meta":"Patrick Tser Jern Kon, Jiachen Liu, Xinyi Zhu, et al.","summary":"Automating AI research holds immense potential for accelerating scientific progress, yet current AI agents struggle with the complexities of rigorous, end-to-end experimentation.","foot":"arxiv.org/abs/2505.24785"},"https://arxiv.org/abs/2603.06739":{"kind":"paper","badge":"arXiv","detail":"arXiv:2603.06739 · 2026","title":"ResearchEnvBench: Benchmarking Agents on Environment Synthesis for Research Code Execution","meta":"Yubang Wang, Chenxi Zhang, Bowen Chen, et al.","summary":"Autonomous agents are increasingly expected to support scientific research, and recent benchmarks report progress in code repair and autonomous experimentation.","foot":"arxiv.org/abs/2603.06739"},"https://arxiv.org/abs/2505.19253":{"kind":"paper","badge":"arXiv","detail":"arXiv:2505.19253 · 2025","title":"DeepResearchGym: A Free, Transparent, and Reproducible Evaluation Sandbox for Deep Research","meta":"João Coelho, Jingjie Ning, Jingyuan He, et al.","summary":"Deep research systems represent an emerging class of agentic information retrieval methods that generate comprehensive and well-supported reports to complex queries.","foot":"arxiv.org/abs/2505.19253"},"https://arxiv.org/abs/2502.16069":{"kind":"paper","badge":"arXiv","detail":"arXiv:2502.16069 · 2025","title":"Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents","meta":"Patrick Tser Jern Kon, Jiachen Liu, Qiuyi Ding, et al.","summary":"Scientific experimentation, a cornerstone of human progress, demands rigor in reliability, methodical control, and interpretability to yield meaningful results.","foot":"arxiv.org/abs/2502.16069"},"https://arxiv.org/abs/2402.04247":{"kind":"paper","badge":"arXiv","detail":"arXiv:2402.04247 · 2024","title":"Risks of AI Scientists: Prioritizing Safeguarding Over Autonomy","meta":"Xiangru Tang, Qiao Jin, Kunlun Zhu, et al.","summary":"AI scientists powered by large language models have demonstrated substantial promise in autonomously conducting experiments and facilitating scientific discoveries across various disciplines.","foot":"arxiv.org/abs/2402.04247"},"https://arxiv.org/abs/2509.08713":{"kind":"paper","badge":"arXiv","detail":"arXiv:2509.08713 · 2025","title":"The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems","meta":"Ziming Luo, Atoosa Kasirzadeh, Nihar B. Shah","summary":"AI scientist systems, capable of autonomously executing the full research workflow from hypothesis generation and experimentation to paper writing, hold significant potential for accelerating scientific discovery.","foot":"arxiv.org/abs/2509.08713"}}</script>
 
 <script>
 function toggleTheme() {
@@ -236,6 +238,215 @@ function toggleTheme() {
 (function() {
   var saved = localStorage.getItem('theme');
   if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+(function() {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  var btn = toc.querySelector('.toc-toggle');
+  var links = Array.prototype.slice.call(toc.querySelectorAll('.toc-list a'));
+  var heads = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('.toc-panel');
+  var current = -1, ticking = false;
+  function setOpen(open) { toc.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function() { setOpen(!toc.classList.contains('is-open')); });
+  links.forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e) { if (!toc.contains(e.target)) setOpen(false); });
+  function spy() {
+    ticking = false;
+    var y = window.innerHeight * 0.3, i = -1;
+    for (var k = 0; k < heads.length; k++) if (heads[k] && heads[k].getBoundingClientRect().top < y) i = k;
+    toc.classList.toggle('is-scrolled', window.scrollY > 300);
+    if (i === current) return;
+    current = i;
+    links.forEach(function(a, k) {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var a = links[i];
+    if (a && list.scrollHeight > list.clientHeight) {
+      var top = a.offsetTop - list.clientHeight / 2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();
+(function() {
+  var dataEl = document.getElementById('link-previews');
+  var root = document.getElementById('post-content');
+  if (!dataEl || !root) return;
+  var map;
+  try { map = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
+  if (!map || !Object.keys(map).length) return;
+
+  var ICONS = {
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  };
+
+  var card = document.createElement('aside');
+  card.className = 'link-preview';
+  card.setAttribute('role', 'tooltip');
+  card.setAttribute('aria-hidden', 'true');
+  card.innerHTML =
+    '<div class="lp-head"><span class="lp-badge"></span><span class="lp-detail"></span></div>' +
+    '<div class="lp-thumb" hidden><img alt="" decoding="async"></div>' +
+    '<div class="lp-body"><a class="lp-title"></a><div class="lp-meta" hidden></div><p class="lp-summary" hidden></p></div>' +
+    '<a class="lp-foot"><span class="lp-url"></span><span class="lp-open"></span></a>';
+  document.body.appendChild(card);
+
+  var elBadge = card.querySelector('.lp-badge');
+  var elDetail = card.querySelector('.lp-detail');
+  var elThumb = card.querySelector('.lp-thumb');
+  var elImg = elThumb.querySelector('img');
+  var elTitle = card.querySelector('.lp-title');
+  var elMeta = card.querySelector('.lp-meta');
+  var elSummary = card.querySelector('.lp-summary');
+  var elFoot = card.querySelector('.lp-foot');
+  var elUrl = card.querySelector('.lp-url');
+  var elOpen = card.querySelector('.lp-open');
+
+  var activeLink = null, showTimer = null, hideTimer = null, lastPoint = null;
+  var openScrollY = 0, enterScrollY = 0;
+  var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+
+  function clearTimers() {
+    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+
+  function pickRect(link, pt) {
+    var rects = link.getClientRects();
+    if (!rects.length) return link.getBoundingClientRect();
+    if (pt) {
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i];
+        if (pt.x >= r.left - 4 && pt.x <= r.right + 4 && pt.y >= r.top - 4 && pt.y <= r.bottom + 4) return r;
+      }
+    }
+    return rects[0];
+  }
+
+  function positionCard(link, pt) {
+    var r = pickRect(link, pt);
+    var cw = card.offsetWidth || 360;
+    var ch = card.offsetHeight || 200;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(12, Math.min(r.left, vw - cw - 12));
+    var top = r.bottom + 8;
+    if (top + ch > vh - 12 && r.top - ch - 8 >= 12) {
+      top = r.top - ch - 8;
+    } else if (top + ch > vh - 12) {
+      top = Math.max(12, vh - ch - 12);
+    }
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+  }
+
+  function render(link, info, pt) {
+    var href = link.getAttribute('href');
+    var ext = /^https?:/.test(href) || /\.pdf($|\?)/i.test(href);
+    var kind = info.kind || 'web';
+    elBadge.setAttribute('data-kind', kind);
+    elBadge.innerHTML = (ICONS[kind] || ICONS.web) + '<span></span>';
+    elBadge.querySelector('span').textContent = info.badge || kind;
+    elDetail.textContent = info.detail || '';
+
+    if (info.image) {
+      elThumb.hidden = false;
+      if (elImg.getAttribute('src') !== info.image) {
+        elImg.onload = function() { if (activeLink === link) positionCard(link, lastPoint); };
+        elImg.setAttribute('src', info.image);
+      }
+    } else {
+      elThumb.hidden = true;
+      elImg.removeAttribute('src');
+    }
+
+    elTitle.textContent = info.title || link.textContent.trim() || href;
+    elTitle.setAttribute('href', href);
+    elFoot.setAttribute('href', href);
+    if (ext) {
+      elTitle.setAttribute('target', '_blank'); elTitle.setAttribute('rel', 'noopener');
+      elFoot.setAttribute('target', '_blank'); elFoot.setAttribute('rel', 'noopener');
+    } else {
+      elTitle.removeAttribute('target'); elTitle.removeAttribute('rel');
+      elFoot.removeAttribute('target'); elFoot.removeAttribute('rel');
+    }
+
+    if (info.meta) { elMeta.hidden = false; elMeta.textContent = info.meta; }
+    else { elMeta.hidden = true; elMeta.textContent = ''; }
+
+    if (info.summary) { elSummary.hidden = false; elSummary.textContent = info.summary; }
+    else { elSummary.hidden = true; elSummary.textContent = ''; }
+
+    elUrl.textContent = info.foot || href;
+    elOpen.textContent = ext ? 'Open \u2197' : 'Read \u2192';
+
+    activeLink = link;
+    openScrollY = window.scrollY;
+    card.classList.add('is-open');
+    card.setAttribute('aria-hidden', 'false');
+    positionCard(link, pt);
+  }
+
+  function hideNow() {
+    clearTimers();
+    activeLink = null;
+    card.classList.remove('is-open');
+    card.setAttribute('aria-hidden', 'true');
+  }
+
+  function scheduleHide() {
+    clearTimers();
+    hideTimer = setTimeout(hideNow, 180);
+  }
+
+  var links = root.querySelectorAll('.prose a[href], .post-tldr a[href]');
+  Array.prototype.forEach.call(links, function(link) {
+    var href = link.getAttribute('href');
+    var info = href && map[href];
+    if (!info) return;
+    if (canHover) {
+      link.addEventListener('mouseenter', function(e) {
+        lastPoint = { x: e.clientX, y: e.clientY };
+        enterScrollY = window.scrollY;
+        clearTimers();
+        if (activeLink === link) return;
+        showTimer = setTimeout(function() { render(link, info, lastPoint); }, 140);
+      });
+      link.addEventListener('mousemove', function(e) {
+        if (!activeLink) lastPoint = { x: e.clientX, y: e.clientY };
+      });
+      link.addEventListener('mouseleave', scheduleHide);
+    }
+    link.addEventListener('focus', function() {
+      if (link.matches && !link.matches(':focus-visible')) return;
+      clearTimers();
+      render(link, info, null);
+    });
+    link.addEventListener('blur', scheduleHide);
+  });
+
+  card.addEventListener('mouseenter', clearTimers);
+  card.addEventListener('mouseleave', scheduleHide);
+  window.addEventListener('scroll', function() {
+    if (showTimer && Math.abs(window.scrollY - enterScrollY) > 40) {
+      clearTimeout(showTimer); showTimer = null;
+    }
+    if (activeLink) {
+      if (Math.abs(window.scrollY - openScrollY) > 60) hideNow();
+      else positionCard(activeLink, null);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function() { if (activeLink) hideNow(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && activeLink) hideNow(); });
 })();
 (function() {
   var theme = document.documentElement.getAttribute('data-theme') || 'light';

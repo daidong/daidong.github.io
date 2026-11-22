@@ -1,0 +1,501 @@
+{
+  "/files/PDSW_26_invited_talk_dai.pdf": {
+    "kind": "pdf",
+    "badge": "PDF slides",
+    "detail": "21 slides · PDSW'26",
+    "title": "Agents in Data Infrastructure: From Telemetry to Optimization",
+    "meta": "Dong Dai · Invited talk at PDSW'26 (SC'26), Nov 16, 2026",
+    "summary": "Full slide deck covering LLM agents for HPC I/O telemetry analysis (missing context, tunnel vision, fork-and-compare) and storage autotuning (knobs, composition, I/O kernels, and optimizer exploration).",
+    "image": "/blog/images/previews/pdsw26-talk-p1.png"
+  },
+  "/files/hpdc23_logchain.pdf": {
+    "kind": "pdf",
+    "badge": "PDF poster",
+    "detail": "2 pages · HPDC'23",
+    "title": "Early Exploration of Using ChatGPT for Log-based Anomaly Detection on Parallel File Systems Logs",
+    "meta": "Di Zhang, Chris Egersdoerfer, Dong Dai · HPDC '23 Poster",
+    "summary": "Early study exploring LLMs for interpretable runtime anomaly detection on parallel file system logs without requiring large expert-labeled training sets.",
+    "image": "/blog/images/previews/hpdc23-logchain-p1.png"
+  },
+  "/blog/files/auto-research-slides.pdf": {
+    "kind": "pdf",
+    "badge": "PDF slides",
+    "detail": "29 slides · ASB East",
+    "title": "Auto Research: Where We Are",
+    "meta": "Dong Dai · Talk slides at the ASB East conference",
+    "summary": "Slide deck accompanying 'Auto Research Is Real. It's Just Not What People Think.' on autonomous research workflows, verification bottlenecks, and scientific judgment.",
+    "image": "/blog/images/previews/auto-research-slides-p1.png"
+  },
+  "https://arxiv.org/abs/2304.03442": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2304.03442 · 2023",
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "meta": "Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, et al.",
+    "summary": "Believable proxies of human behavior can empower interactive applications ranging from immersive environments to rehearsal spaces for interpersonal communication to prototyping tools."
+  },
+  "https://arxiv.org/abs/2305.16291": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2305.16291 · 2023",
+    "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+    "meta": "Guanzhi Wang, Yuqi Xie, Yunfan Jiang, et al.",
+    "summary": "We introduce Voyager, the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention."
+  },
+  "https://arxiv.org/abs/2309.02427": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2309.02427 · 2023",
+    "title": "Cognitive Architectures for Language Agents",
+    "meta": "Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, et al.",
+    "summary": "Recent efforts have augmented large language models (LLMs) with external resources (e.g., the Internet) or internal control flows (e.g., prompt chaining) for tasks requiring grounding or reasoning, leading to a new class of…"
+  },
+  "https://arxiv.org/abs/2310.08560": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2310.08560 · 2023",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "meta": "Charles Packer, Sarah Wooders, Kevin Lin, et al.",
+    "summary": "Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis."
+  },
+  "https://arxiv.org/abs/2402.04247": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2402.04247 · 2024",
+    "title": "Risks of AI Scientists: Prioritizing Safeguarding Over Autonomy",
+    "meta": "Xiangru Tang, Qiao Jin, Kunlun Zhu, et al.",
+    "summary": "AI scientists powered by large language models have demonstrated substantial promise in autonomously conducting experiments and facilitating scientific discoveries across various disciplines."
+  },
+  "https://arxiv.org/abs/2403.15371": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2403.15371 · 2024",
+    "title": "Can large language models explore in-context?",
+    "meta": "Akshay Krishnamurthy, Keegan Harris, Dylan J. Foster, et al.",
+    "summary": "We investigate the extent to which contemporary Large Language Models (LLMs) can engage in exploration, a core capability in reinforcement learning and decision making."
+  },
+  "https://arxiv.org/abs/2404.06654": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2404.06654 · 2024",
+    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "meta": "Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, et al.",
+    "summary": "The needle-in-a-haystack (NIAH) test, which examines the ability to retrieve a piece of information (the \"needle\") from long distractor texts (the \"haystack\"), has been widely adopted to evaluate long-context language models…"
+  },
+  "https://arxiv.org/abs/2406.10149": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2406.10149 · 2024",
+    "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
+    "meta": "Yuri Kuratov, Aydar Bulatov, Petr Anokhin, et al.",
+    "summary": "In recent years, the input context sizes of large language models (LLMs) have increased dramatically. However, existing evaluation methods have not kept pace, failing to comprehensively assess the efficiency of models in handling…"
+  },
+  "https://arxiv.org/abs/2408.06292": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2408.06292 · 2024",
+    "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+    "meta": "Chris Lu, Cong Lu, Robert Tjarko Lange, et al.",
+    "summary": "One of the grand challenges of artificial general intelligence is developing agents capable of conducting scientific research and discovering new knowledge."
+  },
+  "https://arxiv.org/abs/2409.11363": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2409.11363 · 2024",
+    "title": "CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark",
+    "meta": "Zachary S. Siegel, Sayash Kapoor, Nitya Nadgir, et al.",
+    "summary": "AI agents have the potential to aid users on a variety of consequential tasks, including conducting scientific research."
+  },
+  "https://arxiv.org/abs/2410.10813": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2410.10813 · 2024",
+    "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "meta": "Di Wu, Hongwei Wang, Wenhao Yu, et al.",
+    "summary": "Recent large language model (LLM)-driven chat assistant systems have integrated memory components to track user-assistant chat histories, enabling more accurate and personalized responses."
+  },
+  "https://arxiv.org/abs/2501.04227": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2501.04227 · 2025",
+    "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+    "meta": "Samuel Schmidgall, Yusheng Su, Ze Wang, et al.",
+    "summary": "Historically, scientific discovery has been a lengthy and costly process, demanding substantial time and resources from initial conception to final results."
+  },
+  "https://arxiv.org/abs/2501.13956": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2501.13956 · 2025",
+    "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+    "meta": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, et al.",
+    "summary": "We introduce Zep, a novel memory layer service for AI agents that outperforms the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark."
+  },
+  "https://arxiv.org/abs/2502.05167": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2502.05167 · 2025",
+    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+    "meta": "Ali Modarressi, Hanieh Deilamsalehy, Franck Dernoncourt, et al.",
+    "summary": "Recent large language models (LLMs) support long contexts ranging from 128K to 1M tokens. A popular method for evaluating these capabilities is the needle-in-a-haystack (NIAH) test, which involves retrieving a \"needle\" (relevant…"
+  },
+  "https://arxiv.org/abs/2502.16069": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2502.16069 · 2025",
+    "title": "Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents",
+    "meta": "Patrick Tser Jern Kon, Jiachen Liu, Qiuyi Ding, et al.",
+    "summary": "Scientific experimentation, a cornerstone of human progress, demands rigor in reliability, methodical control, and interpretability to yield meaningful results."
+  },
+  "https://arxiv.org/abs/2504.13171": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2504.13171 · 2025",
+    "title": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
+    "meta": "Kevin Lin, Charlie Snell, Yu Wang, et al.",
+    "summary": "Scaling test-time compute has emerged as a key ingredient for enabling large language models (LLMs) to solve difficult problems, but comes with high latency and inference cost."
+  },
+  "https://arxiv.org/abs/2504.19413": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2504.19413 · 2025",
+    "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+    "meta": "Prateek Chhikara, Dev Khant, Saket Aryan, et al.",
+    "summary": "Large Language Models (LLMs) have demonstrated remarkable prowess in generating contextually coherent responses, yet their fixed context windows pose fundamental challenges for maintaining consistency over prolonged multi-session…"
+  },
+  "https://arxiv.org/abs/2505.19253": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2505.19253 · 2025",
+    "title": "DeepResearchGym: A Free, Transparent, and Reproducible Evaluation Sandbox for Deep Research",
+    "meta": "João Coelho, Jingjie Ning, Jingyuan He, et al.",
+    "summary": "Deep research systems represent an emerging class of agentic information retrieval methods that generate comprehensive and well-supported reports to complex queries."
+  },
+  "https://arxiv.org/abs/2505.24785": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2505.24785 · 2025",
+    "title": "EXP-Bench: Can AI Conduct AI Research Experiments?",
+    "meta": "Patrick Tser Jern Kon, Jiachen Liu, Xinyi Zhu, et al.",
+    "summary": "Automating AI research holds immense potential for accelerating scientific progress, yet current AI agents struggle with the complexities of rigorous, end-to-end experimentation."
+  },
+  "https://arxiv.org/abs/2506.13131": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2506.13131 · 2025",
+    "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+    "meta": "Alexander Novikov, Ngân Vũ, Marvin Eisenberger, et al.",
+    "summary": "In this white paper, we present AlphaEvolve, an evolutionary coding agent that substantially enhances capabilities of state-of-the-art LLMs on highly challenging tasks such as tackling open scientific problems or optimizing…"
+  },
+  "https://arxiv.org/abs/2507.05257": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2507.05257 · 2025",
+    "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "meta": "Yuanzhe Hu, Yu Wang, Julian McAuley",
+    "summary": "Recent benchmarks for Large Language Model (LLM) agents primarily focus on evaluating reasoning, planning, and execution capabilities, while another critical component-memory, encompassing how agents memorize, update, and…"
+  },
+  "https://arxiv.org/abs/2508.21433": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2508.21433 · 2025",
+    "title": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+    "meta": "Tobias Lindenbauer, Igor Slinko, Ludwig Felder, et al.",
+    "summary": "Large Language Model (LLM)-based agents solve complex tasks through iterative reasoning, exploration, and tool-use, a process that can result in long, expensive context histories."
+  },
+  "https://arxiv.org/abs/2509.08713": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2509.08713 · 2025",
+    "title": "The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems",
+    "meta": "Ziming Luo, Atoosa Kasirzadeh, Nihar B. Shah",
+    "summary": "AI scientist systems, capable of autonomously executing the full research workflow from hypothesis generation and experimentation to paper writing, hold significant potential for accelerating scientific discovery."
+  },
+  "https://arxiv.org/abs/2509.13313": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2509.13313 · 2025",
+    "title": "ReSum: Unlocking Long-Horizon Search Intelligence via Context Summarization",
+    "meta": "Xixi Wu, Kuan Li, Yida Zhao, et al.",
+    "summary": "Large Language Model (LLM)-based web agents excel at knowledge-intensive tasks but face a fundamental conflict between the need for extensive exploration and the constraints of limited context windows."
+  },
+  "https://arxiv.org/abs/2509.19349": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2509.19349 · 2025",
+    "title": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution",
+    "meta": "Robert Tjarko Lange, Yuki Imajuku, Edoardo Cetin",
+    "summary": "We introduce ShinkaEvolve: a new open-source framework leveraging large language models (LLMs) to advance scientific discovery with state-of-the-art performance and unprecedented efficiency."
+  },
+  "https://arxiv.org/abs/2510.00615": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2510.00615 · 2025",
+    "title": "ACON: Optimizing Context Compression for Long-horizon LLM Agents",
+    "meta": "Minki Kang, Wei-Ning Chen, Dongge Han, et al.",
+    "summary": "Large language models (LLMs) are increasingly deployed as agents in dynamic real-world environments, where success depends on maintaining precise records of actions and observations."
+  },
+  "https://arxiv.org/abs/2510.06189": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2510.06189 · 2025",
+    "title": "Barbarians at the Gate: How AI is Upending Systems Research",
+    "meta": "Audrey Cheng, Shu Liu, Melissa Pan, et al.",
+    "summary": "Artificial Intelligence (AI) is starting to transform the research process as we know it by automating the discovery of new solutions."
+  },
+  "https://arxiv.org/abs/2510.08803": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2510.08803 · 2025",
+    "title": "Man-Made Heuristics Are Dead. Long Live Code Generators!",
+    "meta": "Rohit Dwivedula, Divyanshu Saxena, Aditya Akella, et al.",
+    "summary": "Policy design for various systems controllers has conventionally been a manual process, with domain experts carefully tailoring heuristics for the specific instance in which the policy will be deployed."
+  },
+  "https://arxiv.org/abs/2510.24699": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2510.24699 · 2025",
+    "title": "AgentFold: Long-Horizon Web Agents with Proactive Context Management",
+    "meta": "Rui Ye, Zhongwang Zhang, Kuan Li, et al.",
+    "summary": "LLM-based web agents show immense promise for information seeking, yet their effectiveness on long-horizon tasks is hindered by a fundamental trade-off in context management."
+  },
+  "https://arxiv.org/abs/2602.00015": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2602.00015 · 2026",
+    "title": "G-MemLLM: Gated Latent Memory Augmentation for Long-Context Reasoning in Large Language Models",
+    "meta": "Xun Xu",
+    "summary": "Large Language Models (LLMs) have demonstrated remarkable capabilities in natural language understanding, yet they remain constrained by the finite capacity of their context windows and the inherent difficulty of maintaining…"
+  },
+  "https://arxiv.org/abs/2602.18493": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2602.18493 · 2026",
+    "title": "Learning to Remember: End-to-End Training of Memory Agents for Long-Context Reasoning",
+    "meta": "Kehao Zhang, Shangtong Gui, Sheng Yang, et al.",
+    "summary": "Long-context LLMs and Retrieval-Augmented Generation defer state tracking and evidence consolidation to query time, which is brittle when facts evolve and answers depend on latent states."
+  },
+  "https://arxiv.org/abs/2602.22017": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2602.22017 · 2026",
+    "title": "IOAgent: Democratizing Trustworthy HPC I/O Performance Diagnosis Capability via LLMs",
+    "meta": "Chris Egersdoerfer, Arnav Sareen, Jean Luca Bez, et al.",
+    "summary": "As the complexity of the HPC storage stack rapidly grows, domain scientists face increasing challenges in effectively utilizing HPC storage systems to achieve their desired I/O performance."
+  },
+  "https://arxiv.org/abs/2603.06739": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2603.06739 · 2026",
+    "title": "ResearchEnvBench: Benchmarking Agents on Environment Synthesis for Research Code Execution",
+    "meta": "Yubang Wang, Chenxi Zhang, Bowen Chen, et al.",
+    "summary": "Autonomous agents are increasingly expected to support scientific research, and recent benchmarks report progress in code repair and autonomous experimentation."
+  },
+  "https://arxiv.org/abs/2603.08127": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2603.08127 · 2026",
+    "title": "EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery",
+    "meta": "Yougang Lyu, Xi Zhang, Yuyue Zhao, et al.",
+    "summary": "The increasing adoption of Large Language Models (LLMs) has enabled AI scientists to perform complex end-to-end scientific discovery tasks requiring coordination of specialized roles, including idea generation and experimental…"
+  },
+  "https://arxiv.org/abs/2603.15642": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2603.15642 · 2026",
+    "title": "CraniMem: Cranial Inspired Gated and Bounded Memory for Agentic Systems",
+    "meta": "Pearl Mody, Mihir Panchal, Rishit Kar, et al.",
+    "summary": "Large language model (LLM) agents are increasingly deployed in long running workflows, where they must preserve user and task state across many turns."
+  },
+  "https://arxiv.org/abs/2603.15658": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2603.15658 · 2026",
+    "title": "Did You Check the Right Pocket? Cost-Sensitive Store Routing for Memory-Augmented Agents",
+    "meta": "Madhava Gaikwad",
+    "summary": "Memory-augmented agents maintain multiple specialized stores, yet most systems retrieve from all stores for every query, increasing cost and introducing irrelevant context."
+  },
+  "https://arxiv.org/abs/2604.08224": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2604.08224 · 2026",
+    "title": "Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering",
+    "meta": "Chenyu Zhou, Huacan Chai, Wenteng Chen, et al.",
+    "summary": "Large language model (LLM) agents are increasingly built less by changing model weights than by reorganizing the runtime around them."
+  },
+  "https://arxiv.org/abs/2605.02199": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2605.02199 · 2026",
+    "title": "MEMAUDIT: An Exact Package-Oracle Evaluation Protocol for Budgeted Long-Term LLM Memory Writing",
+    "meta": "Nishant Bhargava, Rodrigo Sobral Barrento",
+    "summary": "Long-term LLM agents must compress streams of past interactions into persistent memory before future queries are known."
+  },
+  "https://arxiv.org/abs/2605.11325": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2605.11325 · 2026",
+    "title": "Structured Belief State and the First Precision-Aware Benchmark for LLM Memory Retrieval",
+    "meta": "Jeffrey Flynt",
+    "summary": "Current LLM memory benchmarks evaluate answer quality rather than retrieval accuracy. Consequently, a system that dumps its entire belief store can achieve perfect recall and mask severe precision failures."
+  },
+  "https://arxiv.org/abs/2605.12978": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2605.12978 · 2026",
+    "title": "Useful Memories Become Faulty When Continuously Updated by LLMs",
+    "meta": "Dylan Zhang, Yanshan Lin, Zhengkun Wu, et al.",
+    "summary": "Learning from past experience benefits from two complementary forms of memory: episodic traces -- raw trajectories of what happened -- and consolidated abstractions distilled across many episodes into reusable, schema-like…"
+  },
+  "https://arxiv.org/abs/2605.20616": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2605.20616 · 2026",
+    "title": "Auto-Dreamer: Learning Offline Memory Consolidation for Language Agents",
+    "meta": "Chongrui Ye, Yuxiang Liu, Yu Wang, et al.",
+    "summary": "Language agents increasingly operate over streams of related tasks, yet existing memory systems struggle to convert accumulated experience into reusable knowledge."
+  },
+  "https://arxiv.org/abs/2605.26596": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2605.26596 · 2026",
+    "title": "AGORA: Adapter-Grounded Observation-Action Retention for Inference-Free Prompt Compression in LLM Agents",
+    "meta": "Haoran Zhang, Zhaohua Sun",
+    "summary": "The token-level extractive compressors widely used for general LM context are structurally inappropriate for LLM agents: across 17 (env, backbone, method) cells spanning two independent token-level method families, every cell…"
+  },
+  "https://arxiv.org/abs/2606.03197": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2606.03197 · 2026",
+    "title": "MemTrain: Self-Supervised Context Memory Training",
+    "meta": "Ziheng Li, Xingrun Xing, Haoqing Wang, et al.",
+    "summary": "Memory is an indispensable capability for long-horizon LLM agents, enabling them to preserve and utilize information accumulated across extended interactions."
+  },
+  "https://arxiv.org/abs/2606.03979": {
+    "kind": "paper",
+    "badge": "arXiv",
+    "detail": "arXiv:2606.03979 · 2026",
+    "title": "Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories",
+    "meta": "Ali Behrouz, Farnoosh Hashemi, Adel Javanmard, et al.",
+    "summary": "The past few decades have witnessed significant advances in the design of machine learning algorithms, from early studies on task-specific shallow models to more general deep Large Language Models (LLMs)."
+  },
+  "https://doi.org/10.1145/2027066.2027068": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "ACM TOS '11",
+    "title": "Understanding and Improving Computational Science Storage Access through Continuous Characterization",
+    "meta": "Philip Carns, Kevin Harms, William Allcock, et al.",
+    "summary": "Introduces Darshan, a lightweight production I/O characterization tool that captures per-job storage access patterns across HPC systems with minimal overhead."
+  },
+  "https://doi.org/10.1145/3721145.3725742": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "ICS '25",
+    "title": "WisIO: Automated I/O Bottleneck Detection with Multi-Perspective Views for HPC Workflows",
+    "meta": "Izzet Yildirim, Hariharan Devarajan, Anthony Kougkas, Kathryn Mohror",
+    "summary": "Automated parallel and distributed I/O analysis tool that examines multi-terabyte workflow performance data from multiple perspectives using metric-driven bottleneck classification."
+  },
+  "https://doi.org/10.1145/3655038.3665950": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "HotStorage '24",
+    "title": "ION: Navigating the HPC I/O Optimization Journey using Large Language Models",
+    "meta": "Chris Egersdoerfer, Arnav Sareen, Jean Luca Bez, Suren Byna, Dong Dai",
+    "summary": "Explores multi-step LLM diagnosis and optimization guidance over HPC I/O traces to help users interpret storage bottlenecks."
+  },
+  "https://doi.org/10.1145/2503210.2503278": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "SC '13",
+    "title": "Taming Parallel I/O Complexity with Auto-Tuning",
+    "meta": "Babak Behzad, Huong Vu Thanh Luu, Joseph Huchette, et al.",
+    "summary": "Presents H5Tuner, searching across HDF5, MPI-IO, and parallel file system parameter spaces and showing how optimal I/O settings vary across applications, platforms, and concurrency."
+  },
+  "https://doi.org/10.1145/3126908.3126951": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "SC '17",
+    "title": "CAPES: Unsupervised Storage Performance Tuning Using Neural Network-Based Deep Reinforcement Learning",
+    "meta": "Yan Li, Kenneth Chang, Oceane Bel, Ethan L. Miller, Darrell D. E. Long",
+    "summary": "Model-less deep Q-learning storage parameter tuner evaluated on Lustre, illustrating reinforcement-learning exploration over live system states."
+  },
+  "https://doi.org/10.1007/s11390-020-9802-0": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "JCST '20",
+    "title": "Mochi: Composing Data Services for High-Performance Computing Environments",
+    "meta": "Robert B. Ross, George Amvrosiadis, Philip Carns, et al.",
+    "summary": "Modular framework of reusable RPC, storage, and data-management microservices for assembling custom HPC data services."
+  },
+  "https://doi.org/10.14778/3659437.3659449": {
+    "kind": "paper",
+    "badge": "Paper",
+    "detail": "PVLDB '24",
+    "title": "GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization",
+    "meta": "Jiale Lao, Yibo Wang, Yufei Li, et al.",
+    "summary": "Extracts structured knob knowledge from DBMS manuals and forums with LLMs to narrow the parameter space and guide coarse-to-fine Bayesian optimization."
+  },
+  "https://github.com/daidong/provcheck-claude": {
+    "kind": "code",
+    "badge": "GitHub",
+    "detail": "daidong/provcheck-claude",
+    "title": "provcheck-claude — Provenance & Support Checker for Claude Code",
+    "meta": "Open-source Claude Code plugin",
+    "summary": "Checks whether an agent's claims in its final report are backed by its own session transcript, files, git state, and captured diffs."
+  },
+  "https://github.com/daidong/provcheck-claude#readme": {
+    "kind": "code",
+    "badge": "GitHub README",
+    "detail": "daidong/provcheck-claude",
+    "title": "provcheck-claude Documentation & Setup",
+    "meta": "README · Installation & /provcheck-claude:check usage",
+    "summary": "Setup instructions, architecture overview, and benchmark details for running deterministic and LLM-assisted claim support checks locally."
+  },
+  "https://github.com/daidong/llmcache-probe": {
+    "kind": "code",
+    "badge": "GitHub",
+    "detail": "daidong/llmcache-probe",
+    "title": "llmcache-probe — Black-box LLM Serving Cache Harness",
+    "meta": "Python (`dccprobe`) · Configs, result logs, and plotting scripts",
+    "summary": "Reproducibility package with provider wrappers, prompt factories, scenario suites, and measurement results for characterizing DeepSeek, OpenAI, and Anthropic prompt caches."
+  },
+  "https://github.com/daidong/PiPilot": {
+    "kind": "code",
+    "badge": "GitHub",
+    "detail": "daidong/PiPilot",
+    "title": "Research Copilot (PiPilot)",
+    "meta": "MIT-licensed · Electron + React + TypeScript",
+    "summary": "Open-source desktop research partner for literature search across Semantic Scholar, arXiv, OpenAlex, and DBLP, verified citations, data analysis, and extensible Markdown skills."
+  },
+  "https://daidong.github.io/PiPilot/": {
+    "kind": "web",
+    "badge": "Project page",
+    "detail": "daidong.github.io/PiPilot",
+    "title": "Research Copilot — Project Homepage",
+    "meta": "Overview, screenshots, and quick-start install",
+    "summary": "Project site for Research Copilot (`npm install -g research-copilot`), showcasing multi-source literature search, verified citations, and customizable research skills."
+  },
+  "https://www.pdsw.org/": {
+    "kind": "web",
+    "badge": "Workshop",
+    "detail": "pdsw.org · Held with SC",
+    "title": "Parallel Data Systems Workshop (PDSW)",
+    "meta": "Annual HPC storage, parallel I/O, and data systems workshop at SC",
+    "summary": "Community venue bringing together researchers and practitioners working on parallel storage, scientific data management, and high-performance I/O."
+  },
+  "https://api-docs.deepseek.com/news/news260424": {
+    "kind": "web",
+    "badge": "API docs",
+    "detail": "api-docs.deepseek.com",
+    "title": "DeepSeek API Release Notes",
+    "meta": "DeepSeek official documentation",
+    "summary": "Release announcement referenced in the post for frontier million-token context window capabilities."
+  },
+  "https://drive.google.com/file/d/1s_xMf5Se367QbZ5IZwT7g8eIvkkgalTW/view?usp=sharing": {
+    "kind": "web",
+    "badge": "Download",
+    "detail": "Google Drive · macOS release",
+    "title": "RAM Desktop Build (v0.3.002)",
+    "meta": "macOS desktop package · 2026-03-14",
+    "summary": "Downloadable macOS preview build of RAM Desktop for decomposing research questions into reviewable rounds with taskboard, evidence, and audit views."
+  }
+}

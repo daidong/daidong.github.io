@@ -126,10 +126,11 @@
   </div>
 </nav>
 
-<main>
+<main id="top">
   <a class="post-back" href="/blog.html">&larr; All posts</a>
-  <div id="post-content"><div class="post-header"><h1>Agent Memory: Accuracy, Cost, and Gaps.</h1><div class="post-meta">23 Jun, 2026 &middot; 21 min read</div></div>
-<section class="post-overview" aria-label="Post overview"><div class="post-overview-card post-tldr-card"><p class="post-overview-title">TL;DR</p><ul class="post-tldr"><li>Long context weakens the old accuracy pitch for memory: when the history fits in the prompt, full context often matches or beats retrieval-style memory.</li><li>The part that clearly works today is cost and latency. Memory trades write-time work for cheaper repeated reads at roughly fixed accuracy.</li><li>The hard promises are still open: updating stale facts, handling contradictions, forgetting safely, learning reusable procedures, and testing memory beyond the effective context window.</li></ul></div><nav class="post-overview-card post-contents-card" aria-label="Table of contents"><p class="post-overview-title"><svg class="post-overview-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</p><ol class="post-contents"><li class="post-contents-level-2"><a class="post-contents-link" href="#first-what-a-memory-system-actually-does"><span class="post-contents-number">1</span><span class="post-contents-text">First, what a memory system actually does</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#the-old-accuracy-argument-is-mostly-gone"><span class="post-contents-number">2</span><span class="post-contents-text">The old accuracy argument is mostly gone</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#what-survived-is-cost"><span class="post-contents-number">3</span><span class="post-contents-text">What survived is cost</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#the-stronger-promises-are-still-gaps"><span class="post-contents-number">4</span><span class="post-contents-text">The stronger promises are still gaps</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#where-the-field-is-pushing-2025-into-2026"><span class="post-contents-number">5</span><span class="post-contents-text">Where the field is pushing, 2025 into 2026</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#the-missing-benchmark-is-more-specific-than-long"><span class="post-contents-number">6</span><span class="post-contents-text">The missing benchmark is more specific than &quot;long&quot;</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li><li class="post-contents-level-2"><a class="post-contents-link" href="#what-this-means-for-builders"><span class="post-contents-number">7</span><span class="post-contents-text">What this means for builders</span><span class="post-contents-arrow" aria-hidden="true">→</span></a></li></ol></nav></section>
+  <div id="post-content"><nav class="toc-rail" id="toc" aria-label="Contents"><button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</button><div class="toc-panel" id="toc-panel"><p class="toc-title">Contents</p><ol class="toc-list"><li><a href="#first-what-a-memory-system-actually-does" title="First, what a memory system actually does"><span class="num">1</span><span class="txt">First, what a memory system actually does</span></a></li><li><a href="#the-old-accuracy-argument-is-mostly-gone" title="The old accuracy argument is mostly gone"><span class="num">2</span><span class="txt">The old accuracy argument is mostly gone</span></a></li><li><a href="#what-survived-is-cost" title="What survived is cost"><span class="num">3</span><span class="txt">What survived is cost</span></a></li><li><a href="#the-stronger-promises-are-still-gaps" title="The stronger promises are still gaps"><span class="num">4</span><span class="txt">The stronger promises are still gaps</span></a></li><li><a href="#where-the-field-is-pushing-2025-into-2026" title="Where the field is pushing, 2025 into 2026"><span class="num">5</span><span class="txt">Where the field is pushing, 2025 into 2026</span></a></li><li><a href="#the-missing-benchmark-is-more-specific-than-long" title="The missing benchmark is more specific than &quot;long&quot;"><span class="num">6</span><span class="txt">The missing benchmark is more specific than &quot;long&quot;</span></a></li><li><a href="#what-this-means-for-builders" title="What this means for builders"><span class="num">7</span><span class="txt">What this means for builders</span></a></li></ol><a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>
+<div class="post-header"><h1>Agent Memory: Accuracy, Cost, and Gaps.</h1><div class="post-meta">23 Jun, 2026 &middot; 21 min read</div></div>
+<section class="post-overview" aria-label="Post overview"><div class="post-overview-card post-tldr-card"><p class="post-overview-title">TL;DR</p><ul class="post-tldr"><li>Long context weakens the old accuracy pitch for memory: when the history fits in the prompt, full context often matches or beats retrieval-style memory.</li><li>The part that clearly works today is cost and latency. Memory trades write-time work for cheaper repeated reads at roughly fixed accuracy.</li><li>The hard promises are still open: updating stale facts, handling contradictions, forgetting safely, learning reusable procedures, and testing memory beyond the effective context window.</li></ul></div></section>
 <div class="prose"><p>Frontier LLMs now advertise million-token context windows. If a model can read the whole history anyway, what is a separate memory system still for?</p>
 <p>My answer came out narrower than I expected. The part that clearly pays off today is <strong>cost</strong>: a memory layer makes a long-running agent cheaper and faster at about the same accuracy. The larger promises, remembering past the window, learning from a history that keeps changing, reconciling facts that contradict each other, are still open. They are real problems, and no current system has shown it solves them.</p>
 <p>That gap is half a methods problem and half a measurement problem. We still have no benchmark that can tell whether an agent has memory in the strong sense, or just a cheaper way to re-read old text.</p>
@@ -362,6 +363,7 @@
 </div>
 
 <footer>&copy; 2025 Dong Dai. University of Delaware.</footer>
+<script type="application/json" id="link-previews">{"https://arxiv.org/abs/2309.02427":{"kind":"paper","badge":"arXiv","detail":"arXiv:2309.02427 · 2023","title":"Cognitive Architectures for Language Agents","meta":"Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, et al.","summary":"Recent efforts have augmented large language models (LLMs) with external resources (e.g., the Internet) or internal control flows (e.g., prompt chaining) for tasks requiring grounding or reasoning, leading to a new class of…","foot":"arxiv.org/abs/2309.02427"},"https://arxiv.org/abs/2304.03442":{"kind":"paper","badge":"arXiv","detail":"arXiv:2304.03442 · 2023","title":"Generative Agents: Interactive Simulacra of Human Behavior","meta":"Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, et al.","summary":"Believable proxies of human behavior can empower interactive applications ranging from immersive environments to rehearsal spaces for interpersonal communication to prototyping tools.","foot":"arxiv.org/abs/2304.03442"},"https://arxiv.org/abs/2310.08560":{"kind":"paper","badge":"arXiv","detail":"arXiv:2310.08560 · 2023","title":"MemGPT: Towards LLMs as Operating Systems","meta":"Charles Packer, Sarah Wooders, Kevin Lin, et al.","summary":"Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis.","foot":"arxiv.org/abs/2310.08560"},"https://arxiv.org/abs/2504.19413":{"kind":"paper","badge":"arXiv","detail":"arXiv:2504.19413 · 2025","title":"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory","meta":"Prateek Chhikara, Dev Khant, Saket Aryan, et al.","summary":"Large Language Models (LLMs) have demonstrated remarkable prowess in generating contextually coherent responses, yet their fixed context windows pose fundamental challenges for maintaining consistency over prolonged multi-session…","foot":"arxiv.org/abs/2504.19413"},"https://arxiv.org/abs/2501.13956":{"kind":"paper","badge":"arXiv","detail":"arXiv:2501.13956 · 2025","title":"Zep: A Temporal Knowledge Graph Architecture for Agent Memory","meta":"Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, et al.","summary":"We introduce Zep, a novel memory layer service for AI agents that outperforms the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark.","foot":"arxiv.org/abs/2501.13956"},"https://arxiv.org/abs/2502.05167":{"kind":"paper","badge":"arXiv","detail":"arXiv:2502.05167 · 2025","title":"NoLiMa: Long-Context Evaluation Beyond Literal Matching","meta":"Ali Modarressi, Hanieh Deilamsalehy, Franck Dernoncourt, et al.","summary":"Recent large language models (LLMs) support long contexts ranging from 128K to 1M tokens. A popular method for evaluating these capabilities is the needle-in-a-haystack (NIAH) test, which involves retrieving a \"needle\" (relevant…","foot":"arxiv.org/abs/2502.05167"},"https://arxiv.org/abs/2404.06654":{"kind":"paper","badge":"arXiv","detail":"arXiv:2404.06654 · 2024","title":"RULER: What's the Real Context Size of Your Long-Context Language Models?","meta":"Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, et al.","summary":"The needle-in-a-haystack (NIAH) test, which examines the ability to retrieve a piece of information (the \"needle\") from long distractor texts (the \"haystack\"), has been widely adopted to evaluate long-context language models…","foot":"arxiv.org/abs/2404.06654"},"https://arxiv.org/abs/2410.10813":{"kind":"paper","badge":"arXiv","detail":"arXiv:2410.10813 · 2024","title":"LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory","meta":"Di Wu, Hongwei Wang, Wenhao Yu, et al.","summary":"Recent large language model (LLM)-driven chat assistant systems have integrated memory components to track user-assistant chat histories, enabling more accurate and personalized responses.","foot":"arxiv.org/abs/2410.10813"},"https://api-docs.deepseek.com/news/news260424":{"kind":"web","badge":"API docs","detail":"api-docs.deepseek.com","title":"DeepSeek API Release Notes","meta":"DeepSeek official documentation","summary":"Release announcement referenced in the post for frontier million-token context window capabilities.","foot":"api-docs.deepseek.com/news/news260424"},"https://arxiv.org/abs/2507.05257":{"kind":"paper","badge":"arXiv","detail":"arXiv:2507.05257 · 2025","title":"Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions","meta":"Yuanzhe Hu, Yu Wang, Julian McAuley","summary":"Recent benchmarks for Large Language Model (LLM) agents primarily focus on evaluating reasoning, planning, and execution capabilities, while another critical component-memory, encompassing how agents memorize, update, and…","foot":"arxiv.org/abs/2507.05257"},"https://arxiv.org/abs/2605.12978":{"kind":"paper","badge":"arXiv","detail":"arXiv:2605.12978 · 2026","title":"Useful Memories Become Faulty When Continuously Updated by LLMs","meta":"Dylan Zhang, Yanshan Lin, Zhengkun Wu, et al.","summary":"Learning from past experience benefits from two complementary forms of memory: episodic traces -- raw trajectories of what happened -- and consolidated abstractions distilled across many episodes into reusable, schema-like…","foot":"arxiv.org/abs/2605.12978"},"https://arxiv.org/abs/2605.20616":{"kind":"paper","badge":"arXiv","detail":"arXiv:2605.20616 · 2026","title":"Auto-Dreamer: Learning Offline Memory Consolidation for Language Agents","meta":"Chongrui Ye, Yuxiang Liu, Yu Wang, et al.","summary":"Language agents increasingly operate over streams of related tasks, yet existing memory systems struggle to convert accumulated experience into reusable knowledge.","foot":"arxiv.org/abs/2605.20616"},"https://arxiv.org/abs/2305.16291":{"kind":"paper","badge":"arXiv","detail":"arXiv:2305.16291 · 2023","title":"Voyager: An Open-Ended Embodied Agent with Large Language Models","meta":"Guanzhi Wang, Yuqi Xie, Yunfan Jiang, et al.","summary":"We introduce Voyager, the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention.","foot":"arxiv.org/abs/2305.16291"},"https://arxiv.org/abs/2504.13171":{"kind":"paper","badge":"arXiv","detail":"arXiv:2504.13171 · 2025","title":"Sleep-time Compute: Beyond Inference Scaling at Test-time","meta":"Kevin Lin, Charlie Snell, Yu Wang, et al.","summary":"Scaling test-time compute has emerged as a key ingredient for enabling large language models (LLMs) to solve difficult problems, but comes with high latency and inference cost.","foot":"arxiv.org/abs/2504.13171"},"https://arxiv.org/abs/2606.03979":{"kind":"paper","badge":"arXiv","detail":"arXiv:2606.03979 · 2026","title":"Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories","meta":"Ali Behrouz, Farnoosh Hashemi, Adel Javanmard, et al.","summary":"The past few decades have witnessed significant advances in the design of machine learning algorithms, from early studies on task-specific shallow models to more general deep Large Language Models (LLMs).","foot":"arxiv.org/abs/2606.03979"},"https://arxiv.org/abs/2603.15642":{"kind":"paper","badge":"arXiv","detail":"arXiv:2603.15642 · 2026","title":"CraniMem: Cranial Inspired Gated and Bounded Memory for Agentic Systems","meta":"Pearl Mody, Mihir Panchal, Rishit Kar, et al.","summary":"Large language model (LLM) agents are increasingly deployed in long running workflows, where they must preserve user and task state across many turns.","foot":"arxiv.org/abs/2603.15642"},"https://arxiv.org/abs/2605.02199":{"kind":"paper","badge":"arXiv","detail":"arXiv:2605.02199 · 2026","title":"MEMAUDIT: An Exact Package-Oracle Evaluation Protocol for Budgeted Long-Term LLM Memory Writing","meta":"Nishant Bhargava, Rodrigo Sobral Barrento","summary":"Long-term LLM agents must compress streams of past interactions into persistent memory before future queries are known.","foot":"arxiv.org/abs/2605.02199"},"https://arxiv.org/abs/2510.24699":{"kind":"paper","badge":"arXiv","detail":"arXiv:2510.24699 · 2025","title":"AgentFold: Long-Horizon Web Agents with Proactive Context Management","meta":"Rui Ye, Zhongwang Zhang, Kuan Li, et al.","summary":"LLM-based web agents show immense promise for information seeking, yet their effectiveness on long-horizon tasks is hindered by a fundamental trade-off in context management.","foot":"arxiv.org/abs/2510.24699"},"https://arxiv.org/abs/2509.13313":{"kind":"paper","badge":"arXiv","detail":"arXiv:2509.13313 · 2025","title":"ReSum: Unlocking Long-Horizon Search Intelligence via Context Summarization","meta":"Xixi Wu, Kuan Li, Yida Zhao, et al.","summary":"Large Language Model (LLM)-based web agents excel at knowledge-intensive tasks but face a fundamental conflict between the need for extensive exploration and the constraints of limited context windows.","foot":"arxiv.org/abs/2509.13313"},"https://arxiv.org/abs/2510.00615":{"kind":"paper","badge":"arXiv","detail":"arXiv:2510.00615 · 2025","title":"ACON: Optimizing Context Compression for Long-horizon LLM Agents","meta":"Minki Kang, Wei-Ning Chen, Dongge Han, et al.","summary":"Large language models (LLMs) are increasingly deployed as agents in dynamic real-world environments, where success depends on maintaining precise records of actions and observations.","foot":"arxiv.org/abs/2510.00615"},"https://arxiv.org/abs/2508.21433":{"kind":"paper","badge":"arXiv","detail":"arXiv:2508.21433 · 2025","title":"The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management","meta":"Tobias Lindenbauer, Igor Slinko, Ludwig Felder, et al.","summary":"Large Language Model (LLM)-based agents solve complex tasks through iterative reasoning, exploration, and tool-use, a process that can result in long, expensive context histories.","foot":"arxiv.org/abs/2508.21433"},"https://arxiv.org/abs/2605.26596":{"kind":"paper","badge":"arXiv","detail":"arXiv:2605.26596 · 2026","title":"AGORA: Adapter-Grounded Observation-Action Retention for Inference-Free Prompt Compression in LLM Agents","meta":"Haoran Zhang, Zhaohua Sun","summary":"The token-level extractive compressors widely used for general LM context are structurally inappropriate for LLM agents: across 17 (env, backbone, method) cells spanning two independent token-level method families, every cell…","foot":"arxiv.org/abs/2605.26596"},"https://arxiv.org/abs/2602.18493":{"kind":"paper","badge":"arXiv","detail":"arXiv:2602.18493 · 2026","title":"Learning to Remember: End-to-End Training of Memory Agents for Long-Context Reasoning","meta":"Kehao Zhang, Shangtong Gui, Sheng Yang, et al.","summary":"Long-context LLMs and Retrieval-Augmented Generation defer state tracking and evidence consolidation to query time, which is brittle when facts evolve and answers depend on latent states.","foot":"arxiv.org/abs/2602.18493"},"https://arxiv.org/abs/2606.03197":{"kind":"paper","badge":"arXiv","detail":"arXiv:2606.03197 · 2026","title":"MemTrain: Self-Supervised Context Memory Training","meta":"Ziheng Li, Xingrun Xing, Haoqing Wang, et al.","summary":"Memory is an indispensable capability for long-horizon LLM agents, enabling them to preserve and utilize information accumulated across extended interactions.","foot":"arxiv.org/abs/2606.03197"},"https://arxiv.org/abs/2602.00015":{"kind":"paper","badge":"arXiv","detail":"arXiv:2602.00015 · 2026","title":"G-MemLLM: Gated Latent Memory Augmentation for Long-Context Reasoning in Large Language Models","meta":"Xun Xu","summary":"Large Language Models (LLMs) have demonstrated remarkable capabilities in natural language understanding, yet they remain constrained by the finite capacity of their context windows and the inherent difficulty of maintaining…","foot":"arxiv.org/abs/2602.00015"},"https://arxiv.org/abs/2603.15658":{"kind":"paper","badge":"arXiv","detail":"arXiv:2603.15658 · 2026","title":"Did You Check the Right Pocket? Cost-Sensitive Store Routing for Memory-Augmented Agents","meta":"Madhava Gaikwad","summary":"Memory-augmented agents maintain multiple specialized stores, yet most systems retrieve from all stores for every query, increasing cost and introducing irrelevant context.","foot":"arxiv.org/abs/2603.15658"},"https://arxiv.org/abs/2604.08224":{"kind":"paper","badge":"arXiv","detail":"arXiv:2604.08224 · 2026","title":"Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering","meta":"Chenyu Zhou, Huacan Chai, Wenteng Chen, et al.","summary":"Large language model (LLM) agents are increasingly built less by changing model weights than by reorganizing the runtime around them.","foot":"arxiv.org/abs/2604.08224"},"https://arxiv.org/abs/2406.10149":{"kind":"paper","badge":"arXiv","detail":"arXiv:2406.10149 · 2024","title":"BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack","meta":"Yuri Kuratov, Aydar Bulatov, Petr Anokhin, et al.","summary":"In recent years, the input context sizes of large language models (LLMs) have increased dramatically. However, existing evaluation methods have not kept pace, failing to comprehensively assess the efficiency of models in handling…","foot":"arxiv.org/abs/2406.10149"},"https://arxiv.org/abs/2605.11325":{"kind":"paper","badge":"arXiv","detail":"arXiv:2605.11325 · 2026","title":"Structured Belief State and the First Precision-Aware Benchmark for LLM Memory Retrieval","meta":"Jeffrey Flynt","summary":"Current LLM memory benchmarks evaluate answer quality rather than retrieval accuracy. Consequently, a system that dumps its entire belief store can achieve perfect recall and mask severe precision failures.","foot":"arxiv.org/abs/2605.11325"}}</script>
 
 <script>
 function toggleTheme() {
@@ -377,6 +379,215 @@ function toggleTheme() {
 (function() {
   var saved = localStorage.getItem('theme');
   if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+(function() {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  var btn = toc.querySelector('.toc-toggle');
+  var links = Array.prototype.slice.call(toc.querySelectorAll('.toc-list a'));
+  var heads = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('.toc-panel');
+  var current = -1, ticking = false;
+  function setOpen(open) { toc.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function() { setOpen(!toc.classList.contains('is-open')); });
+  links.forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e) { if (!toc.contains(e.target)) setOpen(false); });
+  function spy() {
+    ticking = false;
+    var y = window.innerHeight * 0.3, i = -1;
+    for (var k = 0; k < heads.length; k++) if (heads[k] && heads[k].getBoundingClientRect().top < y) i = k;
+    toc.classList.toggle('is-scrolled', window.scrollY > 300);
+    if (i === current) return;
+    current = i;
+    links.forEach(function(a, k) {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var a = links[i];
+    if (a && list.scrollHeight > list.clientHeight) {
+      var top = a.offsetTop - list.clientHeight / 2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();
+(function() {
+  var dataEl = document.getElementById('link-previews');
+  var root = document.getElementById('post-content');
+  if (!dataEl || !root) return;
+  var map;
+  try { map = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
+  if (!map || !Object.keys(map).length) return;
+
+  var ICONS = {
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  };
+
+  var card = document.createElement('aside');
+  card.className = 'link-preview';
+  card.setAttribute('role', 'tooltip');
+  card.setAttribute('aria-hidden', 'true');
+  card.innerHTML =
+    '<div class="lp-head"><span class="lp-badge"></span><span class="lp-detail"></span></div>' +
+    '<div class="lp-thumb" hidden><img alt="" decoding="async"></div>' +
+    '<div class="lp-body"><a class="lp-title"></a><div class="lp-meta" hidden></div><p class="lp-summary" hidden></p></div>' +
+    '<a class="lp-foot"><span class="lp-url"></span><span class="lp-open"></span></a>';
+  document.body.appendChild(card);
+
+  var elBadge = card.querySelector('.lp-badge');
+  var elDetail = card.querySelector('.lp-detail');
+  var elThumb = card.querySelector('.lp-thumb');
+  var elImg = elThumb.querySelector('img');
+  var elTitle = card.querySelector('.lp-title');
+  var elMeta = card.querySelector('.lp-meta');
+  var elSummary = card.querySelector('.lp-summary');
+  var elFoot = card.querySelector('.lp-foot');
+  var elUrl = card.querySelector('.lp-url');
+  var elOpen = card.querySelector('.lp-open');
+
+  var activeLink = null, showTimer = null, hideTimer = null, lastPoint = null;
+  var openScrollY = 0, enterScrollY = 0;
+  var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+
+  function clearTimers() {
+    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+
+  function pickRect(link, pt) {
+    var rects = link.getClientRects();
+    if (!rects.length) return link.getBoundingClientRect();
+    if (pt) {
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i];
+        if (pt.x >= r.left - 4 && pt.x <= r.right + 4 && pt.y >= r.top - 4 && pt.y <= r.bottom + 4) return r;
+      }
+    }
+    return rects[0];
+  }
+
+  function positionCard(link, pt) {
+    var r = pickRect(link, pt);
+    var cw = card.offsetWidth || 360;
+    var ch = card.offsetHeight || 200;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(12, Math.min(r.left, vw - cw - 12));
+    var top = r.bottom + 8;
+    if (top + ch > vh - 12 && r.top - ch - 8 >= 12) {
+      top = r.top - ch - 8;
+    } else if (top + ch > vh - 12) {
+      top = Math.max(12, vh - ch - 12);
+    }
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+  }
+
+  function render(link, info, pt) {
+    var href = link.getAttribute('href');
+    var ext = /^https?:/.test(href) || /\.pdf($|\?)/i.test(href);
+    var kind = info.kind || 'web';
+    elBadge.setAttribute('data-kind', kind);
+    elBadge.innerHTML = (ICONS[kind] || ICONS.web) + '<span></span>';
+    elBadge.querySelector('span').textContent = info.badge || kind;
+    elDetail.textContent = info.detail || '';
+
+    if (info.image) {
+      elThumb.hidden = false;
+      if (elImg.getAttribute('src') !== info.image) {
+        elImg.onload = function() { if (activeLink === link) positionCard(link, lastPoint); };
+        elImg.setAttribute('src', info.image);
+      }
+    } else {
+      elThumb.hidden = true;
+      elImg.removeAttribute('src');
+    }
+
+    elTitle.textContent = info.title || link.textContent.trim() || href;
+    elTitle.setAttribute('href', href);
+    elFoot.setAttribute('href', href);
+    if (ext) {
+      elTitle.setAttribute('target', '_blank'); elTitle.setAttribute('rel', 'noopener');
+      elFoot.setAttribute('target', '_blank'); elFoot.setAttribute('rel', 'noopener');
+    } else {
+      elTitle.removeAttribute('target'); elTitle.removeAttribute('rel');
+      elFoot.removeAttribute('target'); elFoot.removeAttribute('rel');
+    }
+
+    if (info.meta) { elMeta.hidden = false; elMeta.textContent = info.meta; }
+    else { elMeta.hidden = true; elMeta.textContent = ''; }
+
+    if (info.summary) { elSummary.hidden = false; elSummary.textContent = info.summary; }
+    else { elSummary.hidden = true; elSummary.textContent = ''; }
+
+    elUrl.textContent = info.foot || href;
+    elOpen.textContent = ext ? 'Open \u2197' : 'Read \u2192';
+
+    activeLink = link;
+    openScrollY = window.scrollY;
+    card.classList.add('is-open');
+    card.setAttribute('aria-hidden', 'false');
+    positionCard(link, pt);
+  }
+
+  function hideNow() {
+    clearTimers();
+    activeLink = null;
+    card.classList.remove('is-open');
+    card.setAttribute('aria-hidden', 'true');
+  }
+
+  function scheduleHide() {
+    clearTimers();
+    hideTimer = setTimeout(hideNow, 180);
+  }
+
+  var links = root.querySelectorAll('.prose a[href], .post-tldr a[href]');
+  Array.prototype.forEach.call(links, function(link) {
+    var href = link.getAttribute('href');
+    var info = href && map[href];
+    if (!info) return;
+    if (canHover) {
+      link.addEventListener('mouseenter', function(e) {
+        lastPoint = { x: e.clientX, y: e.clientY };
+        enterScrollY = window.scrollY;
+        clearTimers();
+        if (activeLink === link) return;
+        showTimer = setTimeout(function() { render(link, info, lastPoint); }, 140);
+      });
+      link.addEventListener('mousemove', function(e) {
+        if (!activeLink) lastPoint = { x: e.clientX, y: e.clientY };
+      });
+      link.addEventListener('mouseleave', scheduleHide);
+    }
+    link.addEventListener('focus', function() {
+      if (link.matches && !link.matches(':focus-visible')) return;
+      clearTimers();
+      render(link, info, null);
+    });
+    link.addEventListener('blur', scheduleHide);
+  });
+
+  card.addEventListener('mouseenter', clearTimers);
+  card.addEventListener('mouseleave', scheduleHide);
+  window.addEventListener('scroll', function() {
+    if (showTimer && Math.abs(window.scrollY - enterScrollY) > 40) {
+      clearTimeout(showTimer); showTimer = null;
+    }
+    if (activeLink) {
+      if (Math.abs(window.scrollY - openScrollY) > 60) hideNow();
+      else positionCard(activeLink, null);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function() { if (activeLink) hideNow(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && activeLink) hideNow(); });
 })();
 (function() {
   var theme = document.documentElement.getAttribute('data-theme') || 'light';

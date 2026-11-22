@@ -1,6 +1,18 @@
-# The Bottleneck Isn't Reasoning: Agents in Data Infrastructure
+# PDSW'26 Invited Talk: Agents in Data Infrastructure
 
-*Slides from my PDSW'26 invited talk: **[Agents in Data Infrastructure: From Telemetry to Optimization (PDF)](/files/PDSW_26_invited_talk_dai.pdf)**.*
+<div class="pdf-callout">
+  <a class="pdf-card" href="/files/PDSW_26_invited_talk_dai.pdf" target="_blank" rel="noopener" aria-label="Open talk slides PDF: Agents in Data Infrastructure: From Telemetry to Optimization">
+    <span class="pdf-card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span class="pdf-card-badge">PDF</span>
+    </span>
+    <span class="pdf-card-body">
+      <span class="pdf-card-title">Agents in Data Infrastructure: From Telemetry to Optimization</span>
+      <span class="pdf-card-meta">Invited talk slides &middot; PDSW'26 @ SC'26 &middot; PDF (21 slides, 4.3 MB)</span>
+    </span>
+    <span class="pdf-card-cta">Open PDF &#8599;</span>
+  </a>
+</div>
 
 On November 16 I gave the last invited talk at [PDSW'26](https://www.pdsw.org/), the Parallel Data Systems Workshop held with SC'26. PDSW is a small community of people who build and study parallel storage, HPC I/O, and data systems. It is also the community I grew up in, so I used the twenty minutes to say where I think our field fits now that LLM agents are arriving in the software we run every day.
 
