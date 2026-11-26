@@ -1,6 +1,6 @@
 # Agent reliability is a systems problem: checking claims against the work record
 
-<div class="tool-callout" role="note" aria-label="provcheck-claude announcement" style="--sys-accent-primary: #2563eb; --sys-accent-primary-hover: #1d4ed8; --sys-accent-soft-bg: rgba(37,99,235,0.07); --sys-accent-soft-border: rgba(37,99,235,0.24);">
+<div class="tool-callout" role="note" aria-label="provcheck-claude announcement" style="--sys-accent-primary: #2563eb; --sys-accent-primary-hover: #1d4ed8; --sys-accent-soft-bg: rgba(37,99,235,0.07); --sys-accent-soft-border: rgba(37,99,235,0.24); --sys-text-on-accent: #ffffff;">
   <div class="tool-callout-text">
     <span class="tool-callout-label">Open-source plugin</span>
     <strong>provcheck-claude</strong> is the local Claude Code checker discussed in this post. It checks whether an agent's claims are supported by its own transcript, files, git state, and captured diffs.

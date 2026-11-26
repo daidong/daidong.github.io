@@ -4,7 +4,7 @@
 
 If you've tried the app, feel free to leave your thoughts in the comments below — feedback is very welcome.
 
-<span style="color:#1e3a5f;font-size:13px;">If macOS says the app <em>"is damaged and can't be opened"</em>, open Terminal and run these two commands:</span>
+<span style="color:var(--sys-text-secondary);font-size:13px;">If macOS says the app <em>"is damaged and can't be opened"</em>, open Terminal and run these two commands:</span>
 
 ```
 xattr -dr com.apple.quarantine "/Applications/RAM Desktop.app"
@@ -33,7 +33,7 @@ RAM Desktop is currently a macOS app distributed as a direct download. If you ru
 
 如果你试用了，欢迎在下方评论区留下你的想法和意见。
 
-<span style="color:#1e3a5f;font-size:13px;">如果 macOS 提示应用<em>"已损坏，无法打开"</em>，打开 Terminal，依次运行以上两条命令，可以临时解决这个问题。</span>
+<span style="color:var(--sys-text-secondary);font-size:13px;">如果 macOS 提示应用<em>"已损坏，无法打开"</em>，打开 Terminal，依次运行以上两条命令，可以临时解决这个问题。</span>
 
 ---
 

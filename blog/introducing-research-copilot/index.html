@@ -19,9 +19,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/post.css">
   <script type="application/ld+json">
 {
@@ -213,6 +213,8 @@ npm run dev
 <script type="application/json" id="link-previews">{"https://github.com/daidong/PiPilot":{"kind":"code","badge":"GitHub","detail":"daidong/PiPilot","title":"Research Copilot (PiPilot)","meta":"MIT-licensed · Electron + React + TypeScript","summary":"Open-source desktop research partner for literature search across Semantic Scholar, arXiv, OpenAlex, and DBLP, verified citations, data analysis, and extensible Markdown skills.","foot":"github.com/daidong/PiPilot"},"https://daidong.github.io/PiPilot/":{"kind":"web","badge":"Project page","detail":"daidong.github.io/PiPilot","title":"Research Copilot — Project Homepage","meta":"Overview, screenshots, and quick-start install","summary":"Project site for Research Copilot (`npm install -g research-copilot`), showcasing multi-source literature search, verified citations, and customizable research skills.","foot":"daidong.github.io/PiPilot"}}</script>
 
 <script>
+// Giscus has no cream theme; its dimmed dark theme sits close to our slate.
+function giscusTheme(t) { return t === 'dark' ? 'dark_dimmed' : 'light'; }
 function toggleTheme() {
   var html = document.documentElement;
   var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -220,7 +222,7 @@ function toggleTheme() {
   localStorage.setItem('theme', next);
   var frame = document.querySelector('iframe.giscus-frame');
   if (frame) {
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(next) } } }, 'https://giscus.app');
   }
 }
 (function() {
@@ -450,7 +452,7 @@ function toggleTheme() {
   s.setAttribute('data-reactions-enabled', '1');
   s.setAttribute('data-emit-metadata', '0');
   s.setAttribute('data-input-position', 'bottom');
-  s.setAttribute('data-theme', theme);
+  s.setAttribute('data-theme', giscusTheme(theme));
   s.setAttribute('data-lang', 'en');
   s.setAttribute('crossorigin', 'anonymous');
   s.async = true;

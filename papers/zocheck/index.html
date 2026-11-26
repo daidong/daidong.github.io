@@ -21,9 +21,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/papers/report.css">
   <script type="application/ld+json">
 {
@@ -488,6 +488,8 @@
 <footer>&copy; 2025 Dong Dai. University of Delaware.</footer>
 
 <script>
+// Giscus has no cream theme; its dimmed dark theme sits close to our slate.
+function giscusTheme(t) { return t === 'dark' ? 'dark_dimmed' : 'light'; }
 function toggleTheme() {
   var html = document.documentElement;
   var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -495,7 +497,7 @@ function toggleTheme() {
   localStorage.setItem('theme', next);
   var frame = document.querySelector('iframe.giscus-frame');
   if (frame) {
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(next) } } }, 'https://giscus.app');
   }
 }
 (function() {

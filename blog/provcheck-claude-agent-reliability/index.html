@@ -19,9 +19,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/post.css">
   <script type="application/ld+json">
 {
@@ -130,7 +130,7 @@
   <a class="post-back" href="/blog.html">&larr; All posts</a>
   <div id="post-content"><nav class="toc-rail" id="toc" aria-label="Contents"><button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Contents</button><div class="toc-panel" id="toc-panel"><p class="toc-title">Contents</p><ol class="toc-list"><li><a href="#support-vs-correctness" title="Support v.s. Correctness"><span class="num">1</span><span class="txt">Support v.s. Correctness</span></a></li><li><a href="#what-the-checker-does" title="What the checker does"><span class="num">2</span><span class="txt">What the checker does</span></a></li><li><a href="#initial-telbench-results" title="Initial TELBench Results"><span class="num">3</span><span class="txt">Initial TELBench Results</span></a></li><li><a href="#what-the-deployed-plugin-benchmark-showed" title="What the deployed-plugin benchmark showed"><span class="num">4</span><span class="txt">What the deployed-plugin benchmark showed</span></a></li><li><a href="#system-provenance-and-the-missing-parts" title="System Provenance and The Missing Parts"><span class="num">5</span><span class="txt">System Provenance and The Missing Parts</span></a></li><li><a href="#current-limitations" title="Current Limitations"><span class="num">6</span><span class="txt">Current Limitations</span></a></li><li><a href="#what-this-changes-in-agent-system-design" title="What this changes in agent-system design"><span class="num">7</span><span class="txt">What this changes in agent-system design</span></a></li><li><a href="#try-it" title="Try it"><span class="num">8</span><span class="txt">Try it</span></a></li></ol><a class="toc-top" href="#top">&uarr; Back to top</a></div></nav>
 <div class="post-header"><h1>Agent Reliability Is a Systems Problem: Checking Claims Against the Work Record</h1><div class="post-meta">18 Jun, 2026 &middot; 13 min read</div></div>
-<div class="prose"><div class="tool-callout" role="note" aria-label="provcheck-claude announcement" style="--sys-accent-primary: #2563eb; --sys-accent-primary-hover: #1d4ed8; --sys-accent-soft-bg: rgba(37,99,235,0.07); --sys-accent-soft-border: rgba(37,99,235,0.24);">
+<div class="prose"><div class="tool-callout" role="note" aria-label="provcheck-claude announcement" style="--sys-accent-primary: #2563eb; --sys-accent-primary-hover: #1d4ed8; --sys-accent-soft-bg: rgba(37,99,235,0.07); --sys-accent-soft-border: rgba(37,99,235,0.24); --sys-text-on-accent: #ffffff;">
   <div class="tool-callout-text">
     <span class="tool-callout-label">Open-source plugin</span>
     <strong>provcheck-claude</strong> is the local Claude Code checker discussed in this post. It checks whether an agent's claims are supported by its own transcript, files, git state, and captured diffs.
@@ -526,6 +526,8 @@ claude --plugin-dir ./provcheck-claude
 <script type="application/json" id="link-previews">{"https://github.com/daidong/provcheck-claude":{"kind":"code","badge":"GitHub","detail":"daidong/provcheck-claude","title":"provcheck-claude — Provenance & Support Checker for Claude Code","meta":"Open-source Claude Code plugin","summary":"Checks whether an agent's claims in its final report are backed by its own session transcript, files, git state, and captured diffs.","foot":"github.com/daidong/provcheck-claude"},"https://github.com/daidong/provcheck-claude#readme":{"kind":"code","badge":"GitHub README","detail":"daidong/provcheck-claude","title":"provcheck-claude Documentation & Setup","meta":"README · Installation & /provcheck-claude:check usage","summary":"Setup instructions, architecture overview, and benchmark details for running deterministic and LLM-assisted claim support checks locally.","foot":"github.com/daidong/provcheck-claude#readme"},"/blog/black-box-llm-serving-caches/":{"kind":"blog","badge":"Blog post","detail":"6 Jun, 2026 · 47 min read","title":"Black-box Characterization of LLM Serving Caches: Contracts, Asymmetries, and Prompt Design","summary":"A black-box measurement of DeepSeek, OpenAI, and Anthropic prompt caches: why prefix identity matters, where provider contracts differ, and how prompt layout becomes a systems interface.","foot":"daidong.github.io/blog/black-box-llm-serving-caches/"}}</script>
 
 <script>
+// Giscus has no cream theme; its dimmed dark theme sits close to our slate.
+function giscusTheme(t) { return t === 'dark' ? 'dark_dimmed' : 'light'; }
 function toggleTheme() {
   var html = document.documentElement;
   var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -533,7 +535,7 @@ function toggleTheme() {
   localStorage.setItem('theme', next);
   var frame = document.querySelector('iframe.giscus-frame');
   if (frame) {
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(next) } } }, 'https://giscus.app');
   }
 }
 (function() {
@@ -763,7 +765,7 @@ function toggleTheme() {
   s.setAttribute('data-reactions-enabled', '1');
   s.setAttribute('data-emit-metadata', '0');
   s.setAttribute('data-input-position', 'bottom');
-  s.setAttribute('data-theme', theme);
+  s.setAttribute('data-theme', giscusTheme(theme));
   s.setAttribute('data-lang', 'en');
   s.setAttribute('crossorigin', 'anonymous');
   s.async = true;

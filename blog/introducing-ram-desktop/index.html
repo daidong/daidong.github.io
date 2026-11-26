@@ -19,9 +19,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/post.css">
   <script type="application/ld+json">
 {
@@ -132,7 +132,7 @@
 <section class="post-overview" aria-label="Post overview"><div class="post-overview-card post-tldr-card"><p class="post-overview-title">TL;DR</p><ul class="post-tldr"><li>RAM Desktop is a macOS research assistant that decomposes a research question into tasks, gathers evidence, and advances the run in reviewable rounds.</li><li>The interface is built for human-in-the-loop research: Dashboard, Taskboard, Console, Review Inbox, Evidence, and Audit views keep progress and provenance visible.</li><li>It works best on bounded, measurable questions. Because it can write and run code inside the project workspace, use a clean folder and watch the Console for sensitive or first-time runs.</li></ul></div></section>
 <div class="prose"><p><strong>Download:</strong> <a href="https://drive.google.com/file/d/1s_xMf5Se367QbZ5IZwT7g8eIvkkgalTW/view?usp=sharing">RAM Desktop (Google Drive)</a> [03/14/2026-v0.3.002]</p>
 <p>If you've tried the app, feel free to leave your thoughts in the comments below — feedback is very welcome.</p>
-<p><span style="color:#1e3a5f;font-size:13px;">If macOS says the app <em>"is damaged and can't be opened"</em>, open Terminal and run these two commands:</span></p>
+<p><span style="color:var(--sys-text-secondary);font-size:13px;">If macOS says the app <em>"is damaged and can't be opened"</em>, open Terminal and run these two commands:</span></p>
 <pre><code>xattr -dr com.apple.quarantine &quot;/Applications/RAM Desktop.app&quot;
 codesign --force --deep --sign - &quot;/Applications/RAM Desktop.app&quot;
 </code></pre>
@@ -147,7 +147,7 @@ codesign --force --deep --sign - &quot;/Applications/RAM Desktop.app&quot;
 <h1>RAM Desktop — 一个和你协作的研究助手</h1>
 <p><strong>下载:</strong> <a href="https://drive.google.com/file/d/1s_xMf5Se367QbZ5IZwT7g8eIvkkgalTW/view?usp=sharing">RAM Desktop (Google Drive)</a> [03/14/2026-v0.3.002]</p>
 <p>如果你试用了，欢迎在下方评论区留下你的想法和意见。</p>
-<p><span style="color:#1e3a5f;font-size:13px;">如果 macOS 提示应用<em>"已损坏，无法打开"</em>，打开 Terminal，依次运行以上两条命令，可以临时解决这个问题。</span></p>
+<p><span style="color:var(--sys-text-secondary);font-size:13px;">如果 macOS 提示应用<em>"已损坏，无法打开"</em>，打开 Terminal，依次运行以上两条命令，可以临时解决这个问题。</span></p>
 <hr />
 <p>RAM Desktop 是我为 macOS 开发的一款研究助手应用。你给它一个研究问题，它会拆分任务、查找资料、读取文件、整理证据，并一轮一轮推进研究进度——在关键节点暂停，等待你在 Review Inbox 里审核确认，每轮结束时也会给出小结，让你决定是否继续。它的设计出发点是"人在回路"：重要结论不会自动通过，每一步都留有你介入的空间，而不是一个把结果直接抛出来的黑箱。</p>
 <p>应用界面围绕几个核心页面展开：Dashboard 用来发起研究和查看进度；Taskboard 展示当前任务拆分情况；Console 显示代理的实时输出，也支持你随时发消息介入；Review Inbox 是审核确认的入口；Evidence 和 Audit 页面则用来追溯结论的来源。Settings 页面可以配置模型 API Key、上下文限制等参数，但对大多数人来说默认值已经够用，第一次使用不需要改太多。</p>
@@ -165,6 +165,8 @@ codesign --force --deep --sign - &quot;/Applications/RAM Desktop.app&quot;
 <script type="application/json" id="link-previews">{"https://drive.google.com/file/d/1s_xMf5Se367QbZ5IZwT7g8eIvkkgalTW/view?usp=sharing":{"kind":"web","badge":"Download","detail":"Google Drive · macOS release","title":"RAM Desktop Build (v0.3.002)","meta":"macOS desktop package · 2026-03-14","summary":"Downloadable macOS preview build of RAM Desktop for decomposing research questions into reviewable rounds with taskboard, evidence, and audit views.","foot":"drive.google.com/file/d/1s_xMf5Se367QbZ5IZwT7g8eIvkkgalTW/view?usp=sharing"}}</script>
 
 <script>
+// Giscus has no cream theme; its dimmed dark theme sits close to our slate.
+function giscusTheme(t) { return t === 'dark' ? 'dark_dimmed' : 'light'; }
 function toggleTheme() {
   var html = document.documentElement;
   var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -172,7 +174,7 @@ function toggleTheme() {
   localStorage.setItem('theme', next);
   var frame = document.querySelector('iframe.giscus-frame');
   if (frame) {
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(next) } } }, 'https://giscus.app');
   }
 }
 (function() {
@@ -402,7 +404,7 @@ function toggleTheme() {
   s.setAttribute('data-reactions-enabled', '1');
   s.setAttribute('data-emit-metadata', '0');
   s.setAttribute('data-input-position', 'bottom');
-  s.setAttribute('data-theme', theme);
+  s.setAttribute('data-theme', giscusTheme(theme));
   s.setAttribute('data-lang', 'en');
   s.setAttribute('crossorigin', 'anonymous');
   s.async = true;

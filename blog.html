@@ -8,53 +8,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
   <style>
 
-    :root, [data-theme="light"] {
-      --sys-surface-canvas: #ffffff;
-      --sys-surface-panel: #f8f8f8;
-      --sys-surface-raised: #f0f0f0;
-      --sys-surface-hover: rgba(0,0,0,0.03);
-      --sys-text-primary: #1a1a1a;
-      --sys-text-secondary: #4a4a4a;
-      --sys-text-muted: #8a8a8a;
-      --sys-border-default: #e2e2e2;
-      --sys-border-subtle: #ebebeb;
-      --sys-border-strong: #c0c0c0;
-      --sys-accent-primary: #0d9488;
-      --sys-accent-primary-hover: #0f766e;
-      --sys-accent-soft-bg: rgba(13,148,136,0.06);
-      --sys-accent-soft-border: rgba(13,148,136,0.18);
-      --nav-bg: rgba(255,255,255,0.85);
+    :root {
       --max-w: 720px;
       --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 0.75rem;
       --space-lg: 1rem; --space-xl: 1.5rem; --space-2xl: 2rem;
-    }
-    [data-theme="dark"] {
-      --sys-surface-canvas: #0a0a0a;
-      --sys-surface-panel: #141414;
-      --sys-surface-raised: #1c1c1e;
-      --sys-surface-hover: rgba(255,255,255,0.04);
-      --sys-text-primary: #f0f0f0;
-      --sys-text-secondary: #b0b0b0;
-      --sys-text-muted: #707070;
-      --sys-border-default: #252525;
-      --sys-border-subtle: #1e1e1e;
-      --sys-border-strong: #3a3a3a;
-      --sys-accent-primary: #14b8a6;
-      --sys-accent-primary-hover: #0d9488;
-      --sys-accent-soft-bg: rgba(20,184,166,0.08);
-      --sys-accent-soft-border: rgba(20,184,166,0.20);
-      --nav-bg: rgba(10,10,10,0.85);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
-      font-family: 'Source Serif 4', Charter, 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      font-family: var(--font-sans);
       font-size: 14px; line-height: 1.65;
       color: var(--sys-text-primary);
       background: var(--sys-surface-canvas);
@@ -89,7 +57,7 @@
     /* Year group */
     .year-group { margin-bottom: var(--space-xl); }
     .year-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 12px; font-weight: 400;
       color: var(--sys-text-muted);
       margin-bottom: var(--space-sm);

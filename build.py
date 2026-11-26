@@ -330,22 +330,29 @@ FAVICONS = (
     '  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">'
 )
 
+# Shared theme: self-hosted fonts and the light/dark colour tokens live in
+# /theme.css (see that file). The inline script applies a saved theme before
+# first paint, so dark-theme readers do not see a flash of cream paper.
+# Pages link their own layout stylesheet after this.
 FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700'
-    '&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" '
-    'rel="stylesheet">'
+    "<script>try{var t=localStorage.getItem('theme');"
+    "if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}"
+    "catch(e){}</script>\n"
+    '  <link rel="preload" href="/fonts/Inter-Variable-Latin.woff2" as="font" '
+    'type="font/woff2" crossorigin>\n'
+    '  <link rel="stylesheet" href="/theme.css">'
 )
 
-THEME_SCRIPT = """function toggleTheme() {
+THEME_SCRIPT = """// Giscus has no cream theme; its dimmed dark theme sits close to our slate.
+function giscusTheme(t) { return t === 'dark' ? 'dark_dimmed' : 'light'; }
+function toggleTheme() {
   var html = document.documentElement;
   var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   html.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
   var frame = document.querySelector('iframe.giscus-frame');
   if (frame) {
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(next) } } }, 'https://giscus.app');
   }
 }
 (function() {
@@ -1093,7 +1100,7 @@ GISCUS = """(function() {
   s.setAttribute('data-reactions-enabled', '1');
   s.setAttribute('data-emit-metadata', '0');
   s.setAttribute('data-input-position', 'bottom');
-  s.setAttribute('data-theme', theme);
+  s.setAttribute('data-theme', giscusTheme(theme));
   s.setAttribute('data-lang', 'en');
   s.setAttribute('crossorigin', 'anonymous');
   s.async = true;
@@ -1343,7 +1350,7 @@ REDIRECTS = {
 
 STUB_CSS = """
     body { max-width: var(--max-w); margin: 0 auto; padding: 4rem 1rem;
-           font-family: 'Source Serif 4', Georgia, serif; }
+           font-family: var(--font-sans); }
     h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
     p { color: var(--sys-text-secondary); }
     a { color: var(--sys-accent-primary); }
@@ -1361,6 +1368,7 @@ def build_redirect(path, target):
         '  <meta http-equiv="refresh" content="0; url=%s">\n'
         '  <link rel="canonical" href="%s">\n'
         "  <title>Redirecting\u2026</title>\n"
+        '  <link rel="stylesheet" href="/theme.css">\n'
         '  <link rel="stylesheet" href="/post.css">\n'
         "  <style>%s  </style>\n"
         "</head>\n<body>\n"
