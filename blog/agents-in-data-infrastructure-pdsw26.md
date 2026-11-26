@@ -14,15 +14,13 @@
   </a>
 </div>
 
-On November 16 I gave the last invited talk at [PDSW'26](https://www.pdsw.org/), the Parallel Data Systems Workshop held with SC'26. PDSW is a small community of people who build and study parallel storage, HPC I/O, and data systems. It is also the community I grew up in, so I used the twenty minutes to say where I think our field fits now that LLM agents are arriving in the software we run every day.
+On November 16, I gave the last invited talk at [PDSW'26](https://www.pdsw.org/), the Parallel Data Systems Workshop held with SC'26. PDSW is a small community of people who build and study parallel storage, HPC I/O, and data systems. It is also the community I grew up in, so I used the twenty minutes to say where I think our field fits now, as LLM agents arrive in the software we run every day.
 
-This post is the written version of that argument.
-
-> **Agents will become part of the data-infrastructure stack. How well they work will depend less on model reasoning than on what our community knows and has not yet written down: what telemetry means, which reward signal we can trust and afford, and when to bring in a human expert.**
+> **Agents will become part of the data-infrastructure stack. Our community can contribute a lot: what telemetry means, which reward signal we can trust and afford, and when to bring in a human expert.**
 
 ## The loop most of you already know
 
-I organized the talk around the standard picture from reinforcement learning: an agent observes the state of an environment, takes an action, and receives a reward. Data infrastructure fits this picture almost too well.
+I organized the talk around the standard reinforcement learning picture: an agent observes the state of an environment, takes an action, and receives a reward. Future data infrastructure fits this picture almost too well.
 
 ![1.00](blog/images/pdsw26-loop.png)
 
@@ -32,31 +30,31 @@ I organized the talk around the standard picture from reinforcement learning: an
 * The **actions** are knobs, configurations, policies, and eventually code.
 * The **reward** comes from running a workload and comparing it with a baseline on performance, cost, or reliability.
 
-The loop itself is not new. But challenges are still there: **the state arrives without its meaning, and the reward is noisy and expensive.** For example, a [Darshan](https://doi.org/10.1145/2027066.2027068) log (the lightweight per-job I/O summary collected at many HPC facilities) does not tell an agent what a strange combination of counters implies. In addition, a tuning trial is not a cheap simulator step; it is a real job on a real file system, and running the same job twice can give very different numbers. Almost everything we learned over the last two years follows from those two facts.
+The loop itself is not new. But challenges remain. For example, a [Darshan](https://doi.org/10.1145/2027066.2027068) log (the lightweight per-job I/O summary collected at many HPC facilities) does not tell an agent what a strange combination of counters implies. In addition, a tuning trial is not a cheap simulator step; it is a real job on a real file system, and running the same job twice can give very different numbers. Almost everything we learned over the last two years follows from those two facts.
 
 ## The easy half is already here
 
 Start with the good news.
 
-Telemetry analysis is turning from a pattern-recognition task into an agentic one. For more than a decade our community built the collection and diagnostic layer, from Darshan, UMAMI, DXT Explorer, and Drishti to ML-based tools such as AIIO, and that line continues with [WisIO](https://doi.org/10.1145/3721145.3725742) (ICS'25) and DataCrumbs (ProTools@SC'26). Since 2023, many groups have started putting LLMs and agents on top of that layer. On our side, that progression runs from an early [HPDC'23 poster](/files/hpdc23_logchain.pdf) on file-system log anomalies to [ION](https://doi.org/10.1145/3655038.3665950) (HotStorage'24), [IOAgent](https://arxiv.org/abs/2602.22017) (IPDPS'25), and [CIODI-Bench](/papers/ciodi/) (SC'26), alongside recent systems such as EPIC, SMARTTalk, and KORAL in HPC storage and D-Bot and RCACopilot in database and cloud operations. Slide 5 of the deck has the full timeline as a reading list. 
+Telemetry analysis is shifting from a pattern-recognition task to an agentic one. For more than a decade, our community has built the collection and diagnostic layer, from Darshan, UMAMI, DXT Explorer, and Drishti to ML-based tools such as AIIO, and that line continues with [WisIO](https://doi.org/10.1145/3721145.3725742) (ICS'25) and DataCrumbs (ProTools@SC'26). Since 2023, many groups have begun building LLMs and agents on top of that layer. On our side, that progression spans an early [HPDC'23 poster](/files/hpdc23_logchain.pdf) on file-system log anomalies, [ION](https://doi.org/10.1145/3655038.3665950) (HotStorage'24), [IOAgent](https://arxiv.org/abs/2602.22017) (IPDPS'25), and [CIODI-Bench](/papers/ciodi/) (SC'26), as well as recent systems such as EPIC, SMARTTalk, and KORAL in HPC storage, and D-Bot and RCACopilot in database and cloud operations. 
 
 For **well-defined questions** (look something up, join two tables, aggregate a column), frontier models are already strong. Ask "What fraction of monthly node-hours comes from jobs that have Darshan traces?" and a current model, drawing on what it learned about Darshan in training and on its ability to write SQL and Python, already gets most of the way there. In [CIODI-Bench](/papers/ciodi/), the benchmark Chris Egersdoerfer presented in the SC'26 main program, a single GPT-5 agent discovering the schema on its own averaged 73.0% across three runs on data-extraction tasks; giving it a curated schema and a short list of domain conventions raised that to 93.5%. Once someone writes down what the columns mean, extraction is mostly a solved problem.
 
 ## Hard questions are hard to understand
 
-The surprise came from questions that are open-ended or ambiguous, or that depend on unstated relationships across layers of the storage stack.
+The surprise came from open-ended or ambiguous questions, or from questions that depend on unstated relationships across layers of the storage stack.
 
 Across our experiments, the usual remedies did little: switching to stronger models, asking the agent to repeat and recheck, giving it history or extra tools, or building heavier multi-agent pipelines. In CIODI-Bench, the best configuration on open-ended insight questions was a plain single agent at 45.7%; adding planning and review, which helped most on structured analysis tasks, scored 43.7%.
 
-What did help was one sentence from an expert. The clearest example asks which jobs use MPI-IO **data sieving**. Data sieving is an MPI-IO optimization for scattered writes: rather than issuing many small writes, the library reads a large contiguous block, modifies it in memory, and writes the whole block back. Darshan never records "this job used data sieving." An expert infers it across layers. MPI-IO is implemented on top of POSIX, so a file with MPI-IO writes *and* both POSIX reads and POSIX writes is the signature of read–modify–write.
+What did help was one sentence from an expert. The clearest example is when we ask which jobs use MPI-IO **data sieving**. Data sieving is an MPI-IO optimization for scattered writes: rather than issuing many small writes, the library reads a large contiguous block, modifies it in memory, and writes the whole block back. Darshan never records "this job used data sieving." An expert infers it across layers. MPI-IO is implemented on top of POSIX, so a file with MPI-IO writes *and* both POSIX reads and POSIX writes is the signature of read–modify–write.
 
 The agents did not find this test. Even when told, in general terms, that MPI-IO behavior shows up in the POSIX layer, they kept looking only at MPI-IO counters. When we added one targeted clarification per hard task, for this one roughly "use the cross-layer POSIX read+write signature on the same file," accuracy on the hard tasks jumped from about a quarter to 80.7%. A nearly impossible task became routine data extraction.
 
-So the bottleneck on hard questions is not executing a plan. It is coming up with the right plan, and that depends on knowledge the model does not have and the telemetry does not carry.
+So the bottleneck on hard questions is not executing a plan. It is coming up with the right plan, and that depends on knowledge the model does not have, and the telemetry does not carry.
 
-## The agent does not know what it is missing, and it does not ask
+## The agent does not know what it is missing
 
-This is the point I most wanted the PDSW audience to take home.
+This is the point I most wanted the audience to take home.
 
 Missing context is normal. Every new student or technician who joins a facility lacks the small, annoying details of that specific system. The difference is that **people ask and agents don't**.
 
