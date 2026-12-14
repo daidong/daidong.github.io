@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch Panel — Privacy Policy</title>
+  <meta name="description" content="How Dispatch Panel accesses, uses, stores and shares Google user data.">
+  <link rel="canonical" href="https://daidong.github.io/dispatch-panel/privacy.html">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/post.css">
+  <link rel="stylesheet" href="/dispatch-panel/style.css">
+</head>
+<body>
+  <nav><a href="/dispatch-panel/">Dispatch Panel</a><a href="https://daidong.github.io/">Dong Dai</a></nav>
+
+  <h1>Privacy Policy</h1>
+  <p class="sub">Dispatch Panel (shown as “DaiEmail” on Google’s sign-in screen) · Effective December 14, 2026</p>
+
+  <p>Dispatch Panel is a desktop mail client for macOS, made by Dong Dai. This policy explains what data the app accesses, how it uses that data, where the data is stored and with whom it is shared. The app has no server of its own: it runs on your Mac and talks directly to the services listed below.</p>
+
+  <h2>1. Google data the app accesses</h2>
+  <p>When you connect a Google account, you grant the app the following permissions. You can review or revoke them at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+  <table>
+    <tr><th>Permission</th><th>What the app uses it for</th></tr>
+    <tr><td>Read and modify Gmail (<code>gmail.readonly</code>, <code>gmail.modify</code>)</td><td>Download your inbox and sent mail to show, search and organize it; archive messages, mark them read or unread, and move them to Trash when you ask.</td></tr>
+    <tr><td>Send Gmail (<code>gmail.send</code>)</td><td>Send messages, replies and forwards that you write or approve.</td></tr>
+    <tr><td>Basic Gmail settings (<code>gmail.settings.basic</code>)</td><td>Read your send-as addresses and signature so replies use them.</td></tr>
+    <tr><td>Google Calendar (<code>calendar.events</code>, <code>calendar.calendarlist.readonly</code>, <code>calendar.freebusy</code>)</td><td>Show your calendars and events, create and edit events you ask for, and check free/busy times when you schedule.</td></tr>
+    <tr><td>Email address and basic profile (<code>userinfo.email</code>, <code>userinfo.profile</code>)</td><td>Identify which account is connected and show its name.</td></tr>
+  </table>
+
+  <h2>2. Where your data is stored</h2>
+  <ul>
+    <li>Mail, attachments you open, calendar events, drafts, summaries and AI conversations are stored in a database in the app’s data folder on your Mac (<code>~/Library/Application Support/</code>). They are not uploaded to any server run by the developer.</li>
+    <li>Google access tokens are stored in the same local database so the app can stay signed in.</li>
+    <li>The developer cannot see your mail or any other data in the app.</li>
+  </ul>
+
+  <h2>3. When data leaves your Mac</h2>
+  <p>Data is sent only to the following services, and only to provide features you use:</p>
+  <ul>
+    <li><b>Google</b>: to sync, send and change your mail and calendar through the Gmail and Google Calendar APIs.</li>
+    <li><b>Your chosen AI model</b>: when you use AI features (summaries, suggested replies, drafting, or asking questions about your mail), the content of the relevant messages, attachments or calendar entries is sent to the AI model you selected. This is either Anthropic’s Claude, using your own Anthropic account, or an AI server that you configure yourself. AI features are used only when you set up a model, and you can use the rest of the app without them. Anthropic’s handling of that content is governed by your agreement with Anthropic.</li>
+    <li><b>Brave Search</b> (only if you add your own Brave Search key): search queries that the AI assistant writes while answering your question.</li>
+    <li><b>Web pages and images</b>: when you open a link, or when a message contains remote images, your Mac contacts those websites as any mail client would.</li>
+    <li><b>Your phone</b> (only if you turn on the phone companion): your mail is shown on your own phone through your private Tailscale network.</li>
+  </ul>
+
+  <h2>4. What the app does not do</h2>
+  <ul>
+    <li>It does not sell your data or share it with advertisers, data brokers or information resellers.</li>
+    <li>It does not use your data for advertising, credit decisions or lending.</li>
+    <li>It does not use your data to train AI models.</li>
+    <li>It contains no analytics or tracking.</li>
+    <li>No person reads your mail. The developer has no access to it.</li>
+  </ul>
+
+  <h2>5. Google API Services User Data Policy</h2>
+  <p>Dispatch Panel’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>6. Deleting your data</h2>
+  <ul>
+    <li>Removing an account in the app’s settings deletes that account’s mail and tokens from your Mac.</li>
+    <li>Deleting the app’s data folder removes everything the app has stored.</li>
+    <li>Revoking access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> stops the app from reaching your Google account.</li>
+    <li>Content you sent to Anthropic or to your own AI server is subject to that service’s retention and deletion rules.</li>
+  </ul>
+
+  <h2>7. Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about this policy: Dong Dai, <a href="mailto:daidongly@gmail.com">daidongly@gmail.com</a>.</p>
+
+  <footer>© 2026 Dong Dai</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+body { max-width: var(--max-w); margin: 0 auto; padding: 3rem 1.25rem 4rem;
+       font-family: var(--font-sans); line-height: 1.6; }
+h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+p, li { color: var(--sys-text-primary, inherit); }
+.sub { color: var(--sys-text-secondary); margin-top: 0; }
+a { color: var(--sys-accent-primary); }
+nav { margin-bottom: 2rem; font-size: 0.95rem; }
+nav a { margin-right: 1rem; }
+table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem;
+         border-bottom: 1px solid var(--sys-border-default); }
+footer { margin-top: 3rem; font-size: 0.9rem; color: var(--sys-text-secondary); }
